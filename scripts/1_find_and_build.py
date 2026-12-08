@@ -96,6 +96,7 @@ Output ONLY valid JSON in this exact format (no markdown, no explanation):
 
     print(f"[+] New Idea: {slug}\n    {desc}")
     subprocess.run(["python3", "scripts/2_build_tool.py", slug, desc], check=True)
+    subprocess.run(["python3", "scripts/4_build_blog.py", slug, desc], check=False)
     print(f"\n[DONE] Open with: open tools/{slug}/index.html")
 
 if __name__ == "__main__":
