@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSONPath Tester - Real-time In-Browser Evaluation</title>
+    <meta name="description" content="A fast, client-side developer tool to test and evaluate JSONPath expressions against raw JSON data in real-time with instant matching results.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-dark-800/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 p-2 rounded-lg text-white font-bold text-xl shadow-lg shadow-indigo-500/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white">JSONPath Tester</h1>
+                    <p class="text-xs text-slate-400">Client-side JSONPath evaluation tool</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button id="load-sample" class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 rounded-md transition text-slate-200">
+                    Load Sample Data
+                </button>
+                <button id="clear-all" class="px-3 py-1.5 text-xs font-medium bg-rose-900/40 hover:bg-rose-900/60 text-rose-300 rounded-md transition border border-rose-800/50">
+                    Clear All
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Inputs (JSON + Query) -->
+        <section class="lg:col-span-6 flex flex-col space-y-4">
+            <!-- Query Bar -->
+            <div class="bg-dark-800 p-4 rounded-xl border border-slate-700 shadow-sm">
+                <label for="jsonpath-query" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                    JSONPath Expression
+                </label>
+                <div class="relative flex items-center">
+                    <span class="absolute left-3 text-indigo-400 font-mono font-bold">$</span>
+                    <input type="text" id="jsonpath-query" placeholder=".store.books[*].title" 
+                        class="w-full bg-dark-900 border border-slate-700 rounded-lg pl-8 pr-4 py-2.5 text-sm font-mono text-indigo-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition">
+                </div>
+                <div id="query-status" class="mt-2 text-xs text-slate-400 flex items-center justify-between">
+                    <span>Type an expression starting with $</span>
+                    <span id="match-count" class="font-medium text-slate-300">0 matches</span>
+                </div>
+            </div>
+
+            <!-- JSON Input Area -->
+            <div class="bg-dark-800 p-4 rounded-xl border border-slate-700 shadow-sm flex flex-col flex-grow min-h-[350px]">
+                <div class="flex items-center justify-between mb-2">
+                    <label for="json-input" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Input JSON Data
+                    </label>
+                    <div id="json-error" class="text-xs font-medium text-rose-400 hidden">
+                        Invalid JSON Syntax
+                    </div>
+                </div>
+                <textarea id="json-input" placeholder="Paste your raw JSON here..." 
+                    class="w-full flex-grow bg-dark-900 border border-slate-700 rounded-lg p-3 text-xs font-mono text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 resize-none transition min-h-[300px]"></textarea>
+            </div>
+        </section>
+
+        <!-- Right Column: Results -->
+        <section class="lg:col-span-6 flex flex-col space-y-4">
+            <div class="bg-dark-800 p-4 rounded-xl border border-slate-700 shadow-sm flex flex-col flex-grow h-full min-h-[500px]">
+                <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-700">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Evaluation Result</span>
+                        <span id="result-badge" class="px-2 py-0.5 text-[10px] font-semibold bg-slate-700 text-slate-300 rounded">Ready</span>
+                    </div>
+                    <button id="copy-btn" class="flex items-center space-x-1 px-2.5 py-1 text-xs font-medium bg-slate-700 hover:bg-slate-600 text-slate-200 rounded transition disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span id="copy-text">Copy Result</span>
+                    </button>
+                </div>
+                
+                <!-- Output Display -->
+                <div class="relative flex-grow bg-dark-900 border border-slate-700 rounded-lg overflow-hidden flex flex-col">
+                    <pre id="json-output" class="p-4 text-xs font-mono text-emerald-400 overflow-auto flex-grow max-h-[550px] whitespace-pre-wrap select-all">{}</pre>
+                </div>
+
+                <!-- Quick Reference / Help Footer -->
+                <div class="mt-4 pt-3 border-t border-slate-700 text-[11px] text-slate-400">
+                    <span class="font-bold text-slate-300">Quick Syntax:</span> 
+                    <code class="bg-dark-900 px-1 py-0.5 rounded text-indigo-300">.store.book</code> (child), 
+                    <code class="bg-dark-900 px-1 py-0.5 rounded text-indigo-300">..author</code> (recursive), 
+                    <code class="bg-dark-900 px-1 py-0.5 rounded text-indigo-300">.books[0]</code> (index), 
+                    <code class="bg-dark-900 px-1 py-0.5 rounded text-indigo-300">.books[*]</code> (all)
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-dark-800/30 py-4 text-center text-xs text-slate-500">
+        <p>JSONPath Tester — Runs completely inside your browser. No data leaves your machine.</p>
+    </footer>
+
+    <!-- Robust Minimal JSONPath Evaluator Engine -->
+    <script>
+        // Simple and robust recursive JSONPath parser & evaluator engine for common expressions
+        class JSONPathEngine {
+            static evaluate(obj, pathStr) {
+                if (!pathStr || pathStr.trim() === '' || pathStr.trim() === '$') {
+                    return obj;
+                }
+
+                let cleaned = pathStr.trim();
+                if (cleaned.startsWith('$')) {
+                    cleaned = cleaned.substring(1);
+                }
+
+                // Tokenize path segments handling dots and brackets
+                const segments = this.parsePath(cleaned);
+                let currentResults = [obj];
+
+                for (const seg of segments) {
+                    let nextResults = [];
+                    for (const item of currentResults) {
+                        if (item === null || item === undefined) continue;
+
+                        if (seg.type === 'property') {
+                            if (typeof item === 'object' && seg.name in item) {
+                                nextResults.push(item[seg.name]);
+                            }
+                        } else if (seg.type === 'wildcard') {
+                            if (Array.isArray(item)) {
+                                nextResults.push(...item);
+                            } else if (typeof item === 'object' && item !== null) {
+                                nextResults.push(...Object.values(item));
+                            }
+                        } else if (seg.type === 'index') {
+                            if (Array.isArray(item)) {
+                                const idx = seg.index < 0 ? item.length + seg.index : seg.index;
+                                if (item[idx] !== undefined) {
+                                    nextResults.push(item[idx]);
+                                }
+                            }
+                        } else if (seg.type === 'recursive') {
+                            // Deep scan for property name
+                            const found = this.deepSearch(item, seg.name);
+                            nextResults.push(...found);
+                        }
+                    }
+                    currentResults = nextResults;
+                }
+
+                return currentResults;
+            }
+
+            static parsePath(str) {
+                const segments = [];
+                let i = 0;
+                while (i < str.length) {
+                    if (str[i] === '.') {
+                        i++;
+                        if (i < str.length && str[i] === '.') {
+                            // Recursive descent ..property
+                            i++;
+                            let start = i;
+                            while (i < str.length && str[i] !== '.' && str[i] !== '[') {
+                                i++;
+                            }
+                            const name = str.substring(start, i);
+                            if (name) segments.push({ type: 'recursive', name });
+                        } else {
+                            let start = i;
+                            while (i < str.length && str[i] !== '.' && str[i] !== '[') {
+                                i++;
+                            }
+                            const name = str.substring(start, i);
+                            if (name === '*') {
+                                segments.push({ type: 'wildcard' });
+                            } else if (name) {
+                                segments.push({ type: 'property', name });
+                            }
+                        }
+                    } else if (str[i] === '[') {
+                        i++;
+                        let start = i;
+                        while (i < str.length && str[i] !== ']') {
+                            i++;
+                        }
+                        const content = str.substring(start, i).trim();
+                        i++; // skip ']'
+
+                        if (content === '*') {
+                            segments.push({ type: 'wildcard' });
+                        } else if (!isNaN(content)) {
+                            segments.push({ type: 'index', index: parseInt(content, 10) });
+                        } else {
+                            // Handle string keys in brackets like ['key'] or ["key"]
+                            let cleanKey = content.replace(/^['"]|['"]$/g, '');
+                            if (cleanKey) {
+                                segments.push({ type: 'property', name: cleanKey });
+                            }
+                        }
+                    } else {
+                        // Direct property at root without leading dot
+                        let start = i;
+                        while (i < str.length && str[i] !== '.' && str[i] !== '[') {
+                            i++;
+                        }
+                        const name = str.substring(start, i);
+                        if (name === '*') {
+                            segments.push({ type: 'wildcard' });
+                        } else if (name) {
+                            segments.push({ type: 'property', name });
+                        }
+                    }
+                }
+                return segments;
+            }
+
+            static deepSearch(obj, targetKey) {
+                let results = [];
+                if (obj === null || typeof obj !== 'object') return results;
+
+                if (targetKey in obj) {
+                    results.push(obj[targetKey]);
+                }
+
+                for (const key of Object.keys(obj)) {
+                    if (typeof obj[key] === 'object' && obj[key] !== null) {
+                        results.push(...this.deepSearch(obj[key], targetKey));
+                    }
+                }
+                return results;
+            }
+        }
+
+        // Sample Data
+        const sampleData = {
+            "store": {
+                "name": "Downtown Books & Electronics",
+                "keeper": "Alice",
+                "books": [
+                    { "category": "reference", "author": "Nigel Rees", "title": "Sayings of the Century", "price": 8.95 },
+                    { "category": "fiction", "author": "Evelyn Waugh", "title": "Sword of Honour", "price": 12.99 },
+                    { "category": "fiction", "author": "Herman Melville", "title": "Moby Dick", "isbn": "0-553-21311-3", "price": 8.99 },
+                    { "category": "fiction", "author": "J. R. R. Tolkien", "title": "The Lord of the Rings", "isbn": "0-618-26026-3", "price": 22.99 }
+                ],
+                "gadgets": [
+                    { "id": 101, "name": "Wireless Mouse", "price": 25.50 },
+                    { "id": 102, "name": "Mechanical Keyboard", "price": 79.99 }
+                ]
+            }
+        };
+
+        // DOM Elements
+        const jsonInput = document.getElementById('json-input');
+        const queryInput = document.getElementById('jsonpath-query');
+        const jsonOutput = document.getElementById('json-output');
+        const jsonError = document.getElementById('json-error');
+        const queryStatus = document.getElementById('query-status');
+        const matchCount = document.getElementById('match-count');
+        const resultBadge = document.getElementById('result-badge');
+        const copyBtn = document.getElementById('copy-btn');
+        const copyText = document.getElementById('copy-text');
+        const loadSampleBtn = document.getElementById('load-sample');
+        const clearAllBtn = document.getElementById('clear-all');
+
+        // State
+        let evaluatedData = null;
+
+        function processEvaluation() {
+            const rawJson = jsonInput.value.trim();
+            const query = queryInput.value.trim();
+
+            if (!rawJson) {
+                jsonError.classList.add('hidden');
+                jsonOutput.textContent = '{}';
+                matchCount.textContent = '0 matches';
+                resultBadge.textContent = 'Empty';
+                resultBadge.className = 'px-2 py-0.5 text-[10px] font-semibold bg-slate-700 text-slate-300 rounded';
+                evaluatedData = null;
+                return;
+            }
+
+            try {
+                const parsedObj = JSON.parse(rawJson);
+                jsonError.classList.add('hidden');
+                jsonInput.classList.remove('border-rose-500');
+
+                try {
+                    const result = JSONPathEngine.evaluate(parsedObj, query);
+                    evaluatedData = result;
+
+                    jsonOutput.textContent = JSON.stringify(result, null, 2);
+                    
+                    // Count matches format
+                    let count = 0;
+                    if (Array.isArray(result)) {
+                        count = result.length;
+                    } else if (result !== undefined && result !== null) {
+                        count = 1;
+                    }
+
+                    matchCount.textContent = `${count} match${count === 1 ? '' : 'es'}`;
+                    resultBadge.textContent = 'Success';
+                    resultBadge.className = 'px-2 py-0.5 text-[10px] font-semibold bg-emerald-900/60 text-emerald-300 rounded border border-emerald-700/50';
+                } catch (evalErr) {
+                    jsonOutput.textContent = `// Evaluation Error: ${evalErr.message}`;
+                    matchCount.textContent = 'Error';
+                    resultBadge.textContent = 'Query Error';
+                    resultBadge.className = 'px-2 py-0.5 text-[10px] font-semibold bg-amber-900/60 text-amber-300 rounded border border-amber-700/50';
+                    evaluatedData = null;
+                }
+
+            } catch (err) {
+                jsonError.classList.remove('hidden');
+                jsonInput.classList.add('border-rose-500');
+                jsonOutput.textContent = `// Fix JSON syntax to evaluate query`;
+                matchCount.textContent = '0 matches';
+                resultBadge.textContent = 'Invalid JSON';
+                resultBadge.className = 'px-2 py-0.5 text-[10px] font-semibold bg-rose-900/60 text-rose-300 rounded border border-rose-700/50';
+                evaluatedData = null;
+            }
+        }
+
+        // Event Listeners
+        jsonInput.addEventListener('input', processEvaluation);
+        queryInput.addEventListener('input', processEvaluation);
+
+        loadSampleBtn.addEventListener('click', () => {
+            jsonInput.value = JSON.stringify(sampleData, null, 2);
+            queryInput.value = '$.store.books[*].title';
+            processEvaluation();
+        });
+
+        clearAllBtn.addEventListener('click', () => {
+            jsonInput.value = '';
+            queryInput.value = '';
+            processEvaluation();
+        });
+
+        copyBtn.addEventListener('click', () => {
+            if (evaluatedData === null) return;
+            const textToCopy = JSON.stringify(evaluatedData, null, 2);
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                copyText.textContent = 'Copied!';
+                copyBtn.classList.add('bg-emerald-700', 'text-white');
+                setTimeout(() => {
+                    copyText.textContent = 'Copy Result';
+                    copyBtn.classList.remove('bg-emerald-700', 'text-white');
+                }, 2000);
+            });
+        });
+
+        // Initialize with sample on load
+        window.addEventListener('DOMContentLoaded', () => {
+            jsonInput.value = JSON.stringify(sampleData, null, 2);
+            queryInput.value = '$.store.books[*].title';
+            processEvaluation();
+        });
+    </script>
+</body>
+</html>
