@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://auto-tool-factory.vercel.app/sitemap.xml
