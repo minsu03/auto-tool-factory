@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Path Visualizer & Bounding Box Inspector</title>
+    <meta name="description" content="Paste any raw SVG path 'd' string to instantly render it on an interactive grid, calculate bounding boxes, coordinate extremes, and path length statistics in real-time.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Alpine.js for reactive UI state -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        [x-cloak] { display: none !important; }
+        .checkerboard {
+            background-image: 
+                linear-gradient(45deg, #f1f5f9 25%, transparent 25%), 
+                linear-gradient(-45deg, #f1f5f9 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f1f5f9 75%), 
+                linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+        .dark .checkerboard {
+            background-image: 
+                linear-gradient(45deg, #1e293b 25%, transparent 25%), 
+                linear-gradient(-45deg, #1e293b 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #1e293b 75%), 
+                linear-gradient(-45deg, transparent 75%, #1e293b 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+    </style>
+</head>
+<body class="h-full bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col font-sans antialiased selection:bg-brand-500 selection:text-white"
+      x-data="pathVisualizer()" 
+      x-init="init()"
+      @mouseup.window="stopPan()"
+      @mousemove.window="onPan($event)">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 py-4 flex items-center justify-between shrink-0 shadow-sm">
+        <div class="flex items-center space-x-3">
+            <div class="bg-brand-500 text-white p-2.5 rounded-xl shadow-md flex items-center justify-center">
+                <i class="fa-solid fa-vector-square text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight">SVG Path Visualizer & Bounding Box</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Inspect, measure, and analyze SVG <code class="bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded text-brand-600 dark:text-brand-400 font-mono">d</code> attributes instantly</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3">
+            <!-- Preset Selector -->
+            <select x-model="selectedPreset" @change="loadPreset($event.target.value)" 
+                    class="bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-sm rounded-lg px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option value="">-- Load Preset Shape --</option>
+                <template x-for="(preset, key) in presets" :key="key">
+                    <option :value="key" x-text="preset.name"></option>
+                </template>
+            </select>
+            <!-- Theme Toggle -->
+            <button @click="toggleDarkMode()" class="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition text-slate-600 dark:text-slate-300">
+                <i class="fa-solid" :class="isDark ? 'fa-sun' : 'fa-moon'"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+        
+        <!-- Left Sidebar: Controls & Metrics -->
+        <aside class="w-full lg:w-96 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 flex flex-col shrink-0 overflow-y-auto z-10">
+            <div class="p-5 space-y-6">
+                
+                <!-- Input Section -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="pathInput" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">SVG Path <code class="font-mono text-brand-600 dark:text-brand-400">d</code> String</label>
+                        <button @click="clearPath()" class="text-xs text-slate-400 hover:text-red-500 transition">Clear</button>
+                    </div>
+                    <textarea id="pathInput" x-model="pathData" @input="updatePath()" rows="5"
+                              placeholder="M 10 10 L 90 90..."
+                              class="w-full font-mono text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl p-3 focus:ring-2 focus:ring-brand-500 focus:outline-none resize-none shadow-inner"></textarea>
+                    
+                    <!-- Error Message Display -->
+                    <div x-show="errorMessage" x-cloak class="p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs rounded-lg flex items-start space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+                        <span x-text="errorMessage" class="break-all font-mono"></span>
+                    </div>
+                </div>
+
+                <!-- Stats / BBox Metrics -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Geometry & Statistics</h3>
+                        <button @click="copyStats()" :disabled="!hasValidPath" class="text-xs text-brand-600 dark:text-brand-400 hover:underline flex items-center space-x-1 disabled:opacity-50">
+                            <i class="fa-solid fa-copy"></i>
+                            <span x-text="copiedStats ? 'Copied!' : 'Copy Summary'"></span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 p-3 rounded-xl">
+                            <span class="block text-[10px] uppercase font-semibold text-slate-400">Width (dx)</span>
+                            <span class="text-lg font-mono font-bold text-slate-700 dark:text-slate-200" x-text="stats.width">0</span>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 p-3 rounded-xl">
+                            <span class="block text-[10px] uppercase font-semibold text-slate-400">Height (dy)</span>
+                            <span class="text-lg font-mono font-bold text-slate-700 dark:text-slate-200" x-text="stats.height">0</span>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 p-3 rounded-xl">
+                            <span class="block text-[10px] uppercase font-semibold text-slate-400">Min X / Max X</span>
+                            <span class="text-xs font-mono font-bold text-slate-700 dark:text-slate-200 truncate block" x-text="stats.minX + ' / ' + stats.maxX">0 / 0</span>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 p-3 rounded-xl">
+                            <span class="block text-[10px] uppercase font-semibold text-slate-400">Min Y / Max Y</span>
+                            <span class="text-xs font-mono font-bold text-slate-700 dark:text-slate-200 truncate block" x-text="stats.minY + ' / ' + stats.maxY">0 / 0</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 p-3 rounded-xl space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400 font-semibold">Path Length (Approx):</span>
+                            <span class="font-mono font-bold" x-text="stats.length">0 px</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400 font-semibold">Normalized ViewBox:</span>
+                            <span class="font-mono text-brand-600 dark:text-brand-400 cursor-pointer hover:underline" @click="copyNormalizedViewBox()" x-text="stats.viewBox" title="Click to copy"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Display Options -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">View Options</h3>
+                    <div class="space-y-2 text-xs">
+                        <label class="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-900 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-800">
+                            <span class="font-medium">Show Bounding Box</span>
+                            <input type="checkbox" x-model="options.showBBox" class="rounded text-brand-600 focus:ring-brand-500 w-4 h-4">
+                        </label>
+                        <label class="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-900 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-800">
+                            <span class="font-medium">Show Coordinate Grid</span>
+                            <input type="checkbox" x-model="options.showGrid" class="rounded text-brand-600 focus:ring-brand-500 w-4 h-4">
+                        </label>
+                        <label class="flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-900 rounded-lg cursor-pointer border border-slate-200 dark:border-slate-800">
+                            <span class="font-medium">Show Origin Axes (0,0)</span>
+                            <input type="checkbox" x-model="options.showAxes" class="rounded text-brand-600 focus:ring-brand-500 w-4 h-4">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Path Styling -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Appearance</h3>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="block text-slate-400 mb-1">Stroke Color</label>
+                            <div class="flex items-center space-x-2">
+                                <input type="color" x-model="style.stroke" class="w-8 h-8 rounded border border-slate-300 dark:border-slate-700 bg-transparent cursor-pointer">
+                                <input type="text" x-model="style.stroke" class="font-mono bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 w-full">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">Stroke Width</label>
+                            <input type="number" min="0.5" max="20" step="0.5" x-model="style.strokeWidth" class="font-mono bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2.5 py-1.5 w-full">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1 text-xs">Fill Color</label>
+                        <div class="flex items-center space-x-2 text-xs">
+                            <input type="color" x-model="style.fill" class="w-8 h-8 rounded border border-slate-300 dark:border-slate-700 bg-transparent cursor-pointer">
+                            <input type="text" x-model="style.fill" class="font-mono bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 w-full">
+                            <button @click="style.fill = 'none'" class="px-2 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 rounded font-medium">None</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Right Viewport: Interactive Canvas -->
+        <section class="flex-1 relative flex flex-col checkerboard overflow-hidden"
+                 @mousedown="startPan($event)"
+                 @wheel.prevent="onWheel($event)">
+            
+            <!-- Floating Canvas Action Bar -->
+            <div class="absolute top-4 right-4 z-20 flex items-center space-x-2 bg-white/90 dark:bg-slate-800/90 backdrop-blur border border-slate-200 dark:border-slate-700 p-1.5 rounded-xl shadow-lg">
+                <button @click="zoomIn()" title="Zoom In" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
+                <button @click="zoomOut()" title="Zoom Out" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+                <div class="w-px h-4 bg-slate-200 dark:bg-slate-700"></div>
+                <button @click="resetZoom()" title="Reset View" class="px-2.5 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-xs font-mono font-medium text-slate-600 dark:text-slate-300 transition">
+                    <span x-text="Math.round(zoom * 100) + '%'"></span>
+                </button>
+                <button @click="centerOnPath()" title="Center Path" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </button>
+            </div>
+
+            <!-- Hint overlay -->
+            <div class="absolute bottom-4 left-4 z-20 pointer-events-none bg-slate-900/70 backdrop-blur text-white text-[11px] px-3 py-1.5 rounded-lg shadow flex items-center space-x-2">
+                <i class="fa-solid fa-hand text-brand-400"></i>
+                <span>Click & Drag to pan • Scroll to zoom</span>
+            </div>
+
+            <!-- SVG Container Viewport -->
+            <svg class="w-full h-full cursor-grab active:cursor-grabbing" 
+                 x-ref="svgCanvas"
+                 xmlns="http://www.w3.org/2000/svg">
+                
+                <g :transform="`translate(${panX}, ${panY}) scale(${zoom})`" x-ref="viewportGroup">
+                    
+                    <!-- Background Grid Pattern -->
+                    <template x-if="options.showGrid">
+                        <g>
+                            <defs>
+                                <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+                                    <path d="M 50 0 L 0 0 0 50" fill="none" stroke="currentColor" stroke-width="0.5" class="text-slate-200 dark:text-slate-700/60" />
+                                </pattern>
+                                <pattern id="subgrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                                    <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.25" class="text-slate-200/50 dark:text-slate-800/40" />
+                                </pattern>
+                            </defs>
+                            <rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#subgrid)" />
+                            <rect x="-10000" y="-10000" width="20000" height="20000" fill="url(#grid)" />
+                        </g>
+                    </template>
+
+                    <!-- Origin Axes (0,0) -->
+                    <template x-if="options.showAxes">
+                        <g class="text-slate-400 dark:text-slate-600">
+                            <!-- X Axis -->
+                            <line x1="-10000" y1="0" x2="10000" y2="0" stroke="currentColor" stroke-width="1" stroke-dasharray="4" />
+                            <!-- Y Axis -->
+                            <line x1="0" y1="-10000" x2="0" y2="10000" stroke="currentColor" stroke-width="1" stroke-dasharray="4" />
+                            <circle cx="0" cy="0" r="3" fill="currentColor" />
+                            <text x="5" y="-5" class="text-[10px] font-mono fill-current">(0,0)</text>
+                        </g>
+                    </template>
+
+                    <!-- User SVG Path -->
+                    <path x-ref="renderPath"
+                          :d="pathData" 
+                          :stroke="style.stroke" 
+                          :stroke-width="style.strokeWidth" 
+                          :fill="style.fill"
+                          stroke-linecap="round" 
+                          stroke-linejoin="round" />
+
+                    <!-- Bounding Box Outline & Handles -->
+                    <template x-if="options.showBBox && hasValidPath">
+                        <g class="pointer-events-none">
+                            <rect :x="bbox.x" :y="bbox.y" :width="bbox.width" :height="bbox.height" 
+                                  fill="none" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3,3" />
+                            
+                            <!-- BBox Corners -->
+                            <circle :cx="bbox.x" :cy="bbox.y" r="3" fill="#22c55e" />
+                            <circle :cx="bbox.x + bbox.width" :cy="bbox.y" r="3" fill="#22c55e" />
+                            <circle :cx="bbox.x" :cy="bbox.y + bbox.height" r="3" fill="#22c55e" />
+                            <circle :cx="bbox.x + bbox.width" :cy="bbox.y + bbox.height" r="3" fill="#22c55e" />
+
+                            <!-- BBox Dimensions Badge -->
+                            <text :x="bbox.x" :y="bbox.y - 6" class="text-[10px] font-mono font-bold fill-brand-600 dark:fill-brand-400"
+                                  x-text="`BBox: [${Math.round(bbox.x)}, ${Math.round(bbox.y)}, ${Math.round(bbox.width)}, ${Math.round(bbox.height)}]`">
+                            </text>
+                        </g>
+                    </template>
+
+                </g>
+            </svg>
+        </section>
+    </main>
+
+    <!-- Application Script -->
+    <script>
+        function pathVisualizer() {
+            return {
+                isDark: false,
+                pathData: 'M 50 150 C 50 50, 150 50, 150 150 C 150 250, 250 250, 250 150',
+                errorMessage: '',
+                hasValidPath: true,
+                copiedStats: false,
+                
+                // Canvas transformation state
+                zoom: 1,
+                panX: 0,
+                panY: 0,
+                isPanning: false,
+                startX: 0,
+                startY: 0,
+
+                // Display Options
+                options: {
+                    showBBox: true,
+                    showGrid: true,
+                    showAxes: true
+                },
+
+                // Styling state
+                style: {
+                    stroke: '#22c55e',
+                    strokeWidth: 2,
+                    fill: 'none'
+                },
+
+                // Calculated stats
+                bbox: { x: 0, y: 0, width: 0, height: 0 },
+                stats: {
+                    minX: 0,
+                    maxX: 0,
+                    minY: 0,
+                    maxY: 0,
+                    width: 0,
+                    height: 0,
+                    length: '0',
+                    viewBox: '0 0 100 100'
+                },
+
+                presets: {
+                    heart: {
+                        name: 'Heart Shape',
+                        d: 'M 100 200 C 50 150, 0 100, 0 50 A 50 50 0 0 1 100 50 A 50 50 0 0 1 200 50 C 200 100, 150 150, 100 200 Z'
+                    },
+                    star: {
+                        name: '5-Pointed Star',
+                        d: 'M 100 10 L 125 75 L 195 75 L 140 115 L 160 180 L 100 140 L 40 180 L 60 115 L 5 75 L 75 75 Z'
+                    },
+                    spiral: {
+                        name: 'Spiral Arc',
+                        d: 'M 100 100 m -75 0 a 75 75 0 1 0 150 0 a 65 65 0 1 0 -130 0 a 55 55 0 1 0 110 0 a 45 45 0 1 0 -90 0'
+                    },
+                    blob: {
+                        name: 'Organic Blob',
+                        d: 'M150,50Q200,90,220,150Q240,210,180,240Q120,270,80,230Q40,190,50,130Q60,70,150,50Z'
+                    },
+                    wave: {
+                        name: 'Smooth Sine Wave',
+                        d: 'M 10 80 Q 52.5 10, 95 80 T 180 80 T 265 80 T 350 80'
+                    }
+                },
+
+                init() {
+                    // Check dark mode preference
+                    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        this.isDark = true;
+                        document.documentElement.classList.add('dark');
+                    }
+                    this.$nextTick(() => {
+                        this.updatePath();
+                        this.centerOnPath();
+                    });
+                },
+
+                toggleDarkMode() {
+                    this.isDark = !this.isDark;
+                    document.documentElement.classList.toggle('dark', this.isDark);
+                },
+
+                loadPreset(key) {
+                    if (!key || !this.presets[key]) return;
+                    this.pathData = this.presets[key].d;
+                    this.updatePath();
+                    this.centerOnPath();
+                    this.selectedPreset = '';
+                },
+
+                clearPath() {
+                    this.pathData = '';
+                    this.updatePath();
+                },
+
+                updatePath() {
+                    this.errorMessage = '';
+                    if (!this.pathData || !this.pathData.trim()) {
+                        this.hasValidPath = false;
+                        this.resetStats();
+                        return;
+                    }
+
+                    // Defer calculation slightly to let DOM render path element
+                    this.$nextTick(() => {
+                        try {
+                            const pathEl = this.$refs.renderPath;
+                            if (!pathEl || typeof pathEl.getTotalLength !== 'function') {
+                                throw new Error('Invalid path element');
+                            }
+
+                            // Test if path string is valid by calling SVG native methods
+                            const length = pathEl.getTotalLength();
+                            const bbox = pathEl.getBBox();
+
+                            if (isNaN(bbox.width) || isNaN(bbox.height)) {
+                                throw new Error('Could not evaluate bounding box');
+                            }
+
+                            this.hasValidPath = true;
+                            this.bbox = {
+                                x: bbox.x,
+                                y: bbox.y,
+                                width: bbox.width,
+                                height: bbox.height
+                            };
+
+                            this.stats = {
+                                minX: Number(bbox.x.toFixed(2)),
+                                maxX: Number((bbox.x + bbox.width).toFixed(2)),
+                                minY: Number(bbox.y.toFixed(2)),
+                                maxY: Number((bbox.y + bbox.height).toFixed(2)),
+                                width: Number(bbox.width.toFixed(2)),
+                                height: Number(bbox.height.toFixed(2)),
+                                length: length.toFixed(2),
+                                viewBox: `${Math.floor(bbox.x)} ${Math.floor(bbox.y)} ${Math.ceil(bbox.width || 1)} ${Math.ceil(bbox.height || 1)}`
+                            };
+
+                        } catch (err) {
+                            this.hasValidPath = false;
+                            this.errorMessage = 'Invalid SVG path syntax or formatting.';
+                            this.resetStats();
+                        }
+                    });
+                },
+
+                resetStats() {
+                    this.bbox = { x: 0, y: 0, width: 0, height: 0 };
+                    this.stats = { minX: 0, maxX: 0, minY: 0, maxY: 0, width: 0, height: 0, length: '0', viewBox: '0 0 100 100' };
+                },
+
+                centerOnPath() {
+                    if (!this.hasValidPath) {
+                        this.zoom = 1;
+                        this.panX = 0;
+                        this.panY = 0;
+                        return;
+                    }
+                    const canvas = this.$refs.svgCanvas;
+                    const cWidth = canvas.clientWidth || 600;
+                    const cHeight = canvas.clientHeight || 500;
+
+                    const padding = 60;
+                    const targetW = Math.max(this.bbox.width, 20);
+                    const targetH = Math.max(this.bbox.height, 20);
+
+                    const scaleX = (cWidth - padding * 2) / targetW;
+                    const scaleY = (cHeight - padding * 2) / targetH;
+                    
+                    this.zoom = Math.min(Math.max(Math.min(scaleX, scaleY), 0.1), 10);
+                    
+                    // Center transform around bbox center
+                    const centerX = this.bbox.x + this.bbox.width / 2;
+                    const centerY = this.bbox.y + this.bbox.height / 2;
+
+                    this.panX = (cWidth / 2) - (centerX * this.zoom);
+                    this.panY = (cHeight / 2) - (centerY * this.zoom);
+                },
+
+                zoomIn() {
+                    this.zoom = Math.min(this.zoom * 1.25, 20);
+                },
+
+                zoomOut() {
+                    this.zoom = Math.max(this.zoom / 1.25, 0.05);
+                },
+
+                resetZoom() {
+                    this.zoom = 1;
+                    this.centerOnPath();
+                },
+
+                startPan(event) {
+                    // Only start panning if clicking on background canvas or viewport wrapper
+                    if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA' || event.target.tagName === 'BUTTON' || event.target.tagName === 'SELECT') return;
+                    this.isPanning = true;
+                    this.startX = event.clientX - this.panX;
+                    this.startY = event.clientY - this.panY;
+                },
+
+                onPan(event) {
+                    if (!this.isPanning) return;
+                    this.panX = event.clientX - this.startX;
+                    this.panY = event.clientY - this.startY;
+                },
+
+                stopPan() {
+                    this.isPanning = false;
+                },
+
+                onWheel(event) {
+                    const zoomFactor = 1.15;
+                    let newZoom = event.deltaY < 0 ? this.zoom * zoomFactor : this.zoom / zoomFactor;
+                    newZoom = Math.min(Math.max(newZoom, 0.05), 20);
+
+                    const canvas = this.$refs.svgCanvas;
+                    const rect = canvas.getBoundingClientRect();
+                    const mouseX = event.clientX - rect.left;
+                    const mouseY = event.clientY - rect.top;
+
+                    // Zoom towards mouse pointer position
+                    this.panX = mouseX - (mouseX - this.panX) * (newZoom / this.zoom);
+                    this.panY = mouseY - (mouseY - this.panY) * (newZoom / this.zoom);
+                    this.zoom = newZoom;
+                },
+
+                copyStats() {
+                    if (!this.hasValidPath) return;
+                    const summary = `SVG Path Statistics:
+- Path D: ${this.pathData}
+- Bounding Box: x=${this.bbox.x}, y=${this.bbox.y}, width=${this.bbox.width}, height=${this.bbox.height}
+- Min/Max X: [${this.stats.minX}, ${this.stats.maxX}]
+- Min/Max Y: [${this.stats.minY}, ${this.stats.maxY}]
+- Path Length: ${this.stats.length}px
+- ViewBox: ${this.stats.viewBox}`;
+
+                    navigator.clipboard.writeText(summary).then(() => {
+                        this.copiedStats = true;
+                        setTimeout(() => this.copiedStats = false, 2000);
+                    });
+                },
+
+                copyNormalizedViewBox() {
+                    navigator.clipboard.writeText(this.stats.viewBox).then(() => {
+                        alert('Copied ViewBox to clipboard: ' + this.stats.viewBox);
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
