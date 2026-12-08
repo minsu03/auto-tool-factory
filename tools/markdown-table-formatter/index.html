@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Table Formatter | Clean & Aligned Tables Instantly</title>
+    <meta name="description" content="Convert messy pasted data, CSVs, or tab-separated text into clean, perfectly aligned markdown tables instantly. Customize column alignments easily.">
+    <meta property="og:title" content="Markdown Table Formatter | Clean & Aligned Tables Instantly">
+    <meta property="og:description" content="Convert messy pasted data, CSVs, or tab-separated text into clean, perfectly aligned markdown tables instantly. Customize column alignments easily.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="/" class="text-slate-600 hover:text-indigo-600 font-medium text-sm flex items-center gap-2 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> All Tools
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">Markdown Utility</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tool Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Markdown Table Formatter</h1>
+            <p class="text-slate-600 text-base sm:text-lg">Paste messy data, CSV, or tab-separated values below and instantly generate clean, perfectly aligned Markdown tables.</p>
+        </div>
+
+        <!-- Tool Interface -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+            
+            <!-- Input Panel -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <label for="input-data" class="font-semibold text-slate-700 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-file-import text-indigo-600"></i> Raw Input Data
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-sample" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium px-2.5 py-1 rounded transition-colors">
+                            Load Sample
+                        </button>
+                        <button id="btn-clear" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 font-medium px-2.5 py-1 rounded transition-colors">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                <textarea id="input-data" rows="12" class="w-full flex-grow font-mono text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all placeholder:text-slate-400" placeholder="Paste CSV, TSV, or comma/tab separated text here...
+Name, Age, Role
+Alice, 30, Developer
+Bob, 25, Designer"></textarea>
+                
+                <!-- Controls bar -->
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <label for="delimiter-select" class="text-xs font-medium text-slate-600">Delimiter:</label>
+                        <select id="delimiter-select" class="text-xs bg-slate-50 border border-slate-200 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                            <option value="auto">Auto-detect</option>
+                            <option value="comma">Comma (,)</option>
+                            <option value="tab">Tab (\t)</option>
+                            <option value="pipe">Pipe (|)</option>
+                            <option value="semicolon">Semicolon (;)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="align-select" class="text-xs font-medium text-slate-600">Default Alignment:</label>
+                        <select id="align-select" class="text-xs bg-slate-50 border border-slate-200 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                            <option value="left">Left</option>
+                            <option value="center">Center</option>
+                            <option value="right">Right</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <label for="output-data" class="font-semibold text-slate-700 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-code text-indigo-600"></i> Formatted Markdown
+                    </label>
+                    <button id="btn-copy" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+                        <i class="fa-regular fa-copy"></i> Copy Result
+                    </button>
+                </div>
+                <div class="relative flex-grow flex flex-col">
+                    <textarea id="output-data" readonly rows="12" class="w-full flex-grow font-mono text-xs sm:text-sm bg-slate-900 text-slate-100 border border-slate-800 rounded-xl p-3 focus:outline-none transition-all placeholder:text-slate-600" placeholder="Formatted markdown will appear here..."></textarea>
+                    
+                    <!-- Notification Toast inside output -->
+                    <div id="copy-toast" class="absolute bottom-4 right-4 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-check"></i> Copied to clipboard!
+                    </div>
+                </div>
+                
+                <!-- Live Preview hint -->
+                <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span id="stats-info">0 rows, 0 columns</span>
+                    <span class="flex items-center gap-1"><i class="fa-solid fa-bolt text-amber-500"></i> Instant conversion</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="w-full bg-slate-200/60 border border-dashed border-slate-300 rounded-2xl h-24 flex items-center justify-center text-slate-400 text-sm font-medium mb-12">
+            Advertisement Space (Future Monetization)
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 max-w-4xl mx-auto space-y-8 text-slate-600 leading-relaxed">
+            
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-3">How to Use the Markdown Table Formatter</h2>
+                <p class="mb-3">
+                    Creating markdown tables manually using pipes (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono text-indigo-600">|</code>) and hyphens (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono text-indigo-600">-</code>) can be tedious and prone to alignment errors. This tool automates the entire process in three simple steps:
+                </p>
+                <ol class="list-decimal list-inside space-y-2 pl-2">
+                    <li><strong class="text-slate-800">Paste your raw data:</strong> Copy rows and columns from Excel, Google Sheets, a CSV export, or plain text notes, then paste them directly into the input box.</li>
+                    <li><strong class="text-slate-800">Choose your delimiter:</strong> Leave it on auto-detection or manually select how your data is separated (comma, tab, semicolon, or pipe).</li>
+                    <li><strong class="text-slate-800">Copy output:</strong> Click the "Copy Result" button to instantly grab clean, padding-aligned markdown syntax ready to paste into GitHub READMEs, Notion, Obsidian, or static site generators.</li>
+                </ol>
+            </div>
+
+            <hr class="border-slate-100">
+
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-3">Key Features</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <h3 class="font-semibold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i> Smart Auto-Detection</h3>
+                        <p class="text-sm">The parser automatically figures out whether your text uses tabs, commas, or other delimiters to split columns accurately.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <h3 class="font-semibold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-align-left text-indigo-600"></i> Perfect Alignment</h3>
+                        <p class="text-sm">Padded spaces are automatically injected so your markdown code remains readable even in raw source view files.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <h3 class="font-semibold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-indigo-600"></i> 100% Client-Side Privacy</h3>
+                        <p class="text-sm">All processing happens directly within your browser. Your sensitive spreadsheets and data never get sent to any external server.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <h3 class="font-semibold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-bolt text-indigo-600"></i> Zero Latency Speed</h3>
+                        <p class="text-sm">Instant real-time formatting updates every keystroke or selection change for lightning-fast workflow efficiency.</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-slate-100">
+
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="font-semibold text-slate-800 mb-1">Can I copy data directly from Microsoft Excel or Google Sheets?</h3>
+                        <p class="text-sm">Yes! When you copy cells from Excel or Google Sheets, they are automatically placed on your clipboard as tab-separated values. Simply paste them directly into the input area.</p>
+                    </div>
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="font-semibold text-slate-800 mb-1">How do I align text to the center or right?</h3>
+                        <p class="text-sm">You can set a default alignment using the dropdown selector below the input panel. Markdown formatting uses colons in the header separator row (e.g., <code class="bg-slate-100 px-1 py-0.5 rounded text-xs font-mono text-indigo-600">:---:</code> for center) to dictate column alignment.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-slate-800 mb-1">Is there a limit on how much data I can format?</h3>
+                        <p class="text-sm">There is no hardcoded software limit. However, extremely massive datasets with thousands of rows might slow down your browser's DOM rendering during live updates.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            &copy; <span id="current-year"></span> Markdown Table Formatter. Built for developers, writers, and data nerds. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const inputData = document.getElementById('input-data');
+        const outputData = document.getElementById('output-data');
+        const delimiterSelect = document.getElementById('delimiter-select');
+        const alignSelect = document.getElementById('align-select');
+        const btnSample = document.getElementById('btn-sample');
+        const btnClear = document.getElementById('btn-clear');
+        const btnCopy = document.getElementById('btn-copy');
+        const copyToast = document.getElementById('copy-toast');
+        const statsInfo = document.getElementById('stats-info');
+
+        const sampleText = `Product, Category, Price, Stock
+MacBook Pro 16", Laptop, $2,499, 14
+Dell UltraSharp 27", Monitor, $450, 32
+Ergonomic Chair, Furniture, $299, 8
+Mechanical Keyboard, Accessory, $120, 50`;
+
+        // Load sample data on start
+        inputData.value = sampleText;
+
+        function detectDelimiter(text) {
+            const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+            if (lines.length === 0) return ',';
+            
+            const firstLine = lines[0];
+            const counts = {
+                ',': (firstLine.match(/,/g) || []).length,
+                '\t': (firstLine.match(/\t/g) || []).length,
+                '|': (firstLine.match(/\|/g) || []).length,
+                ';': (firstLine.match(/;/g) || []).length
+            };
+
+            let best = ',';
+            let maxCount = -1;
+            for (const [delim, count] of Object.entries(counts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    best = delim;
+                }
+            }
+            return maxCount > 0 ? best : ',';
+        }
+
+        function parseRow(line, delimiter) {
+            // Basic CSV / Delimiter splitter handling basic quotes if needed, 
+            // but keeping it robust and safe against errors.
+            if (delimiter === 'tab') delimiter = '\t';
+            
+            // Simple split for general cases
+            let cells = line.split(delimiter).map(cell => cell.trim());
+            // Clean up leading/trailing pipes if piped format
+            if (delimiter === '|') {
+                if (cells[0] === '') cells.shift();
+                if (cells[cells.length - 1] === '') cells.pop();
+            }
+            return cells;
+        }
+
+        function formatMarkdownTable() {
+            const raw = inputData.value;
+            if (!raw.trim()) {
+                outputData.value = '';
+                statsInfo.textContent = '0 rows, 0 columns';
+                return;
+            }
+
+            const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
+            let delimiter = delimiterSelect.value;
+            if (delimiter === 'auto') {
+                delimiter = detectDelimiter(raw);
+            } else if (delimiter === 'comma') {
+                delimiter = ',';
+            } else if (delimiter === 'tab') {
+                delimiter = '\t';
+            } else if (delimiter === 'pipe') {
+                delimiter = '|';
+            } else if (delimiter === 'semicolon') {
+                delimiter = ';';
+            }
+
+            const rows = lines.map(line => parseRow(line, delimiter));
+            if (rows.length === 0) {
+                outputData.value = '';
+                statsInfo.textContent = '0 rows, 0 columns';
+                return;
+            }
+
+            // Normalize column counts
+            let maxCols = Math.max(...rows.map(r => r.length));
+            
+            // Ensure header row and proper structure
+            let header = rows[0];
+            while (header.length < maxCols) header.push('');
+
+            let bodyRows = rows.slice(1);
+            bodyRows = bodyRows.map(row => {
+                while (row.length < maxCols) row.push('');
+                return row;
+            });
+
+            // Calculate max width for each column
+            const colWidths = Array(maxCols).fill(3); // minimum width 3 for markdown dashes ---
+            
+            [header, ...bodyRows].forEach(row => {
+                row.forEach((cell, colIdx) => {
+                    if (cell.length > colWidths[colIdx]) {
+                        colWidths[colIdx] = cell.length;
+                    }
+                });
+            });
+
+            const defaultAlign = alignSelect.value;
+            
+            // Build separator format
+            const separatorCells = colWidths.map(width => {
+                let dashes = '-'.repeat(Math.max(width, 3));
+                if (defaultAlign === 'center') return `:${dashes}:`;
+                if (defaultAlign === 'right') return `${dashes}:`;
+                return `:${dashes}`; // Default left or standard markdown
+            });
+
+            // Helper to format row string
+            const makeRowString = (row) => {
+                const paddedCells = row.map((cell, idx) => {
+                    return cell.padEnd(colWidths[idx], ' ');
+                });
+                return `| ${paddedCells.join(' | ')} |`;
+            };
+
+            const markdownLines = [];
+            markdownLines.push(makeRowString(header));
+            markdownLines.push(`| ${separatorCells.join(' | ')} |`);
+            
+            bodyRows.forEach(row => {
+                markdownLines.push(makeRowString(row));
+            });
+
+            outputData.value = markdownLines.join('\n');
+            statsInfo.textContent = `${rows.length} rows, ${maxCols} columns`;
+        }
+
+        // Event Listeners
+        inputData.addEventListener('input', formatMarkdownTable);
+        delimiterSelect.addEventListener('change', formatMarkdownTable);
+        alignSelect.addEventListener('change', formatMarkdownTable);
+
+        btnSample.addEventListener('click', () => {
+            inputData.value = sampleText;
+            formatMarkdownTable();
+        });
+
+        btnClear.addEventListener('click', () => {
+            inputData.value = '';
+            formatMarkdownTable();
+            inputData.focus();
+        });
+
+        btnCopy.addEventListener('click', () => {
+            if (!outputData.value.trim()) return;
+            navigator.clipboard.writeText(outputData.value).then(() => {
+                copyToast.classList.remove('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    copyToast.classList.add('opacity-0', 'pointer-events-none');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        });
+
+        // Initial run
+        formatMarkdownTable();
+    </script>
+</body>
+</html>
