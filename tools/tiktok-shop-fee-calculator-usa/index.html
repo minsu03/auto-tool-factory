@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Shop Fee & Profit Calculator USA (2026)</title>
+    <meta name="description" content="Free TikTok Shop fee and profit calculator for USA sellers. Instantly calculate marketplace referral fees, transaction fees, net payout, and profit margins.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="TikTok Shop Fee & Profit Calculator USA (2026)">
+    <meta property="og:description" content="Calculate your exact TikTok Shop net payouts, referral commission, and profit margins instantly.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tiktokDark: '#010101',
+                        tiktokCyan: '#FE2C55',
+                        tiktokBlue: '#25F4EE'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-tiktokCyan selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full bg-slate-900 border-b border-slate-800 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-slate-400 hover:text-white transition flex items-center gap-2">
+                <span>←</span> All Tools
+            </a>
+            <span class="text-xs uppercase tracking-widest text-tiktokCyan font-bold bg-tiktokCyan/10 px-2.5 py-1 rounded-full border border-tiktokCyan/20">USA 2026 Rates</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tool Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
+                TikTok Shop Fee & <span class="text-transparent bg-clip-text bg-gradient-to-r from-tiktokCyan to-tiktokBlue">Profit Calculator</span>
+            </h1>
+            <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">
+                Instantly calculate marketplace referral fees, standard transaction processing fees, net payouts, and actual profit margins for selling on TikTok Shop USA.
+            </p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Controls (7 cols) -->
+            <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl backdrop-blur">
+                <h2 class="text-xl font-semibold mb-6 flex items-center gap-2 text-slate-200">
+                    <span class="w-3 h-3 rounded-full bg-tiktokCyan"></span> Product & Pricing Details
+                </h2>
+
+                <div class="space-y-5">
+                    <!-- Listing Price -->
+                    <div>
+                        <label for="listingPrice" class="block text-sm font-medium text-slate-300 mb-1.5">Item Listing Price ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold">$</span>
+                            <input type="number" id="listingPrice" value="39.99" min="0.01" step="0.01" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-8 pr-4 text-slate-100 focus:outline-none focus:border-tiktokCyan transition font-semibold text-lg">
+                        </div>
+                    </div>
+
+                    <!-- Category Selection -->
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-slate-300 mb-1.5">Product Category</label>
+                        <select id="category" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-slate-100 focus:outline-none focus:border-tiktokCyan transition font-medium">
+                            <option value="0.06">Beauty & Personal Care (6%)</option>
+                            <option value="0.05">Apparel & Accessories (5%)</option>
+                            <option value="0.05" selected>Home & Kitchen (5%)</option>
+                            <option value="0.05">Sports & Outdoors (5%)</option>
+                            <option value="0.08">Consumer Electronics (8%)</option>
+                            <option value="0.05">Toys & Hobbies (5%)</option>
+                            <option value="0.06">Health & Wellness (6%)</option>
+                            <option value="0.05">Standard / Other Categories (5%)</option>
+                        </select>
+                        <p class="text-xs text-slate-500 mt-1">Based on current TikTok Shop USA marketplace commission structures.</p>
+                    </div>
+
+                    <!-- Item Cost of Goods Sold (COGS) -->
+                    <div>
+                        <label for="cogs" class="block text-sm font-medium text-slate-300 mb-1.5">Item Cost of Goods Sold / COGS ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold">$</span>
+                            <input type="number" id="cogs" value="10.00" min="0.00" step="0.01" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-8 pr-4 text-slate-100 focus:outline-none focus:border-tiktokCyan transition font-semibold">
+                        </div>
+                    </div>
+
+                    <!-- Shipping Charged to Customer vs Actual Cost -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800/80">
+                        <div>
+                            <label for="shippingCharged" class="block text-sm font-medium text-slate-300 mb-1.5">Shipping Charged to Buyer ($)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold">$</span>
+                                <input type="number" id="shippingCharged" value="0.00" min="0.00" step="0.01" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-8 pr-4 text-slate-100 focus:outline-none focus:border-tiktokCyan transition font-semibold">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="actualShippingCost" class="block text-sm font-medium text-slate-300 mb-1.5">Actual Shipping Cost / Postage ($)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold">$</span>
+                                <input type="number" id="actualShippingCost" value="4.50" min="0.00" step="0.01" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-8 pr-4 text-slate-100 focus:outline-none focus:border-tiktokCyan transition font-semibold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Ad / Affiliate Commission Estimate -->
+                    <div class="pt-2 border-t border-slate-800/80">
+                        <label for="affiliateRate" class="block text-sm font-medium text-slate-300 mb-1.5">Estimated Creator Affiliate Commission (%)</label>
+                        <div class="relative">
+                            <input type="number" id="affiliateRate" value="10" min="0" max="100" step="1" class="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-4 pr-10 text-slate-100 focus:outline-none focus:border-tiktokCyan transition font-semibold">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold">%</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Average commission paid to TikTok creators for video/livestream sales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel (5 cols) -->
+            <div class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-900/90 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-semibold mb-6 flex items-center gap-2 text-slate-200">
+                        <span class="w-3 h-3 rounded-full bg-tiktokBlue"></span> Financial Breakdown
+                    </h2>
+
+                    <!-- Big Net Payout Display -->
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 mb-6 text-center">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block mb-1">Estimated Net Payout</span>
+                        <span id="resNetPayout" class="text-4xl font-black text-tiktokBlue">$0.00</span>
+                        <span class="text-xs text-slate-500 block mt-1">Amount deposited to bank per sale</span>
+                    </div>
+
+                    <!-- Breakdown List -->
+                    <div class="space-y-3.5 text-sm">
+                        <div class="flex justify-between pb-2 border-b border-slate-800">
+                            <span class="text-slate-400">Gross Order Revenue:</span>
+                            <span id="resGrossRevenue" class="font-semibold text-slate-200">$0.00</span>
+                        </div>
+                        <div class="flex justify-between pb-2 border-b border-slate-800">
+                            <span id="resReferralLabel" class="text-slate-400">Marketplace Referral Fee:</span>
+                            <span id="resReferralFee" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between pb-2 border-b border-slate-800">
+                            <span class="text-slate-400" title="Standard payment processing (~2.9% + $0.30)">Transaction Processing Fee:</span>
+                            <span id="resTxFee" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between pb-2 border-b border-slate-800">
+                            <span class="text-slate-400">Creator Affiliate Payout:</span>
+                            <span id="resAffiliateFee" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between pb-2 border-b border-slate-800">
+                            <span class="text-slate-400">Net Shipping Expense:</span>
+                            <span id="resShippingNet" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between pb-2 border-b border-slate-800">
+                            <span class="text-slate-400">Item COGS:</span>
+                            <span id="resCogs" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Profit Summary Footer Inside Panel -->
+                <div class="mt-8 pt-6 border-t border-slate-800">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-base font-bold text-slate-200">Net Profit / Unit:</span>
+                        <span id="resNetProfit" class="text-2xl font-black text-emerald-400">$0.00</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs uppercase font-semibold text-slate-400">Profit Margin:</span>
+                        <span id="resProfitMargin" class="text-sm font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-800/50 px-2.5 py-0.5 rounded-md">0.0%</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- AD_SLOT -->
+    <div class="max-w-6xl mx-auto px-4 my-8 w-full">
+        <div class="bg-slate-900/40 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-600">
+            Sponsored Advertisement Area
+        </div>
+    </div>
+
+    <!-- SEO & Informational Section -->
+    <section class="bg-slate-900 border-t border-slate-800 py-12 px-4 mt-auto">
+        <div class="max-w-4xl mx-auto space-y-8 text-slate-300 text-sm leading-relaxed">
+            
+            <div>
+                <h2 class="text-xl font-bold text-white mb-3">How to Use the TikTok Shop Fee & Profit Calculator USA</h2>
+                <p>
+                    Navigating ecommerce fees on TikTok Shop can be challenging with changing referral commissions and affiliate incentives. This calculator is tailored specifically for USA-based sellers in 2026. Simply input your product's listing price, select the correct category to apply accurate marketplace referral rates, enter your item's Cost of Goods Sold (COGS), postage expenses, and expected creator commission. The tool calculates your net payout and absolute profit margins in real time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                <div class="bg-slate-950/50 border border-slate-800 p-5 rounded-xl">
+                    <h3 class="font-bold text-white mb-2 text-base">Key Features</h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-400">
+                        <li><strong>Category-Specific Rates:</strong> Preloaded with accurate USA referral commissions for Beauty, Apparel, Electronics, Home & Kitchen, and more.</li>
+                        <li><strong>Payment Processing Inclusion:</strong> Automatically factors standard merchant transaction fees (~2.9% + $0.30).</li>
+                        <li><strong>Affiliate Integration:</strong> Easily account for TikTok creator commission splits from video and live shopping sales.</li>
+                        <li><strong>Instant Live Updates:</strong> No reload required; calculations update instantly as you adjust input values.</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-slate-950/50 border border-slate-800 p-5 rounded-xl">
+                    <h3 class="font-bold text-white mb-2 text-base">TikTok Shop USA Seller Tips</h3>
+                    <p class="text-slate-400">
+                        To maximize profit on TikTok Shop, balance your creator commission rates with your gross margin. Many top-selling merchants allocate 10% to 20% for affiliate commissions to leverage creator short-form video traffic without heavy upfront ad spend. Always verify your shipping weight brackets with TikTok Shipping Services to avoid unexpected carrier surcharges.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="pt-6 border-t border-slate-800">
+                <h3 class="text-lg font-bold text-white mb-4">Frequently Asked Questions (FAQ)</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-slate-200">What are the current TikTok Shop referral fees in the USA?</h4>
+                        <p class="text-slate-400 mt-1">TikTok Shop referral fees generally range between 5% and 8% depending on the product category. For example, Home & Kitchen and Apparel typically carry a 5% commission, while Beauty & Personal Care and Health categories average around 6%, and Consumer Electronics may reach 8%.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-slate-200">How is the transaction processing fee calculated?</h4>
+                        <p class="text-slate-400 mt-1">TikTok Shop payment processing covers secure checkout transactions, typically mirroring standard merchant processing rates around 2.9% plus a $0.30 flat fee per completed order.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-slate-200">Does this calculator account for TikTok Creator Affiliate commissions?</h4>
+                        <p class="text-slate-400 mt-1">Yes! You can input your estimated creator affiliate commission percentage. This amount is automatically deducted from your gross revenue to help you project exact net profitability when working with influencers.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-600">
+        <p>&copy; 2026 TikTok Shop Fee Calculator USA. Client-side utility tool for informational purposes.</p>
+    </footer>
+
+    <!-- Calculation Script -->
+    <script>
+        const listingPriceInput = document.getElementById('listingPrice');
+        const categorySelect = document.getElementById('category');
+        const cogsInput = document.getElementById('cogs');
+        const shippingChargedInput = document.getElementById('shippingCharged');
+        const actualShippingCostInput = document.getElementById('actualShippingCost');
+        const affiliateRateInput = document.getElementById('affiliateRate');
+
+        const resNetPayout = document.getElementById('resNetPayout');
+        const resGrossRevenue = document.getElementById('resGrossRevenue');
+        const resReferralLabel = document.getElementById('resReferralLabel');
+        const resReferralFee = document.getElementById('resReferralFee');
+        const resTxFee = document.getElementById('resTxFee');
+        const resAffiliateFee = document.getElementById('resAffiliateFee');
+        const resShippingNet = document.getElementById('resShippingNet');
+        const resCogs = document.getElementById('resCogs');
+        const resNetProfit = document.getElementById('resNetProfit');
+        const resProfitMargin = document.getElementById('resProfitMargin');
+
+        function formatCurrency(amount) {
+            return '$' + amount.toFixed(2);
+        }
+
+        function calculate() {
+            const price = parseFloat(listingPriceInput.value) || 0;
+            const referralRate = parseFloat(categorySelect.value) || 0.05;
+            const cogs = parseFloat(cogsInput.value) || 0;
+            const shippingCharged = parseFloat(shippingChargedInput.value) || 0;
+            const actualShipping = parseFloat(actualShippingCostInput.value) || 0;
+            const affiliateRate = (parseFloat(affiliateRateInput.value) || 0) / 100;
+
+            // Gross Revenue = Item Price + Shipping Charged to Buyer
+            const grossRevenue = price + shippingCharged;
+
+            // Referral Fee (usually calculated on Item Price + sometimes shipping depending on policy, standard practice is on item price or gross order total)
+            const referralFee = price * referralRate;
+
+            // Transaction Fee (~2.9% + $0.30 on gross order total)
+            const txFee = (grossRevenue * 0.029) + 0.30;
+
+            // Affiliate Fee (calculated on listing price)
+            const affiliateFee = price * affiliateRate;
+
+            // Net Shipping Cost (Actual Shipping Cost minus Shipping Charged collected from customer)
+            const netShipping = Math.max(0, actualShipping - shippingCharged);
+
+            // Total Deductions
+            const totalDeductions = referralFee + txFee + affiliateFee + netShipping + cogs;
+
+            // Net Payout to Seller (Gross Revenue minus marketplace fees & shipping, before COGS)
+            const netPayout = grossRevenue - referralFee - txFee - affiliateFee - (actualShipping > shippingCharged ? actualShipping - shippingCharged : 0);
+            
+            // Wait, net payout to bank is typically Gross Revenue minus Marketplace Fees (referral + tx + affiliate) minus seller-paid shipping portion.
+            // Let's refine Net Payout definition: Total cash deposited into seller account = Gross Revenue - Referral Fee - Tx Fee - Affiliate Fee - (Actual Shipping if paid by seller).
+            let actualSellerShippingPaid = actualShipping; // Assuming seller absorbs shipping or buys label through platform
+            // If buyer paid shipping, platform collects it and passes it to shipping label.
+            const platformNetPayout = grossRevenue - referralFee - txFee - affiliateFee - actualShipping;
+
+            // Net Profit = Platform Net Payout minus COGS
+            const netProfit = platformNetPayout - cogs;
+
+            // Profit Margin = (Net Profit / Gross Revenue) * 100 (or on listing price)
+            const profitMargin = grossRevenue > 0 ? (netProfit / grossRevenue) * 100 : 0;
+
+            // Update UI elements
+            resGrossRevenue.textContent = formatCurrency(grossRevenue);
+            
+            const selectedCatText = categorySelect.options[categorySelect.selectedIndex].text;
+            resReferralLabel.textContent = `Marketplace Referral Fee (${selectedCatText.match(/\((.*?)\)/)[1]}):`;
+            resReferralFee.textContent = `-${formatCurrency(referralFee)}`;
+            
+            resTxFee.textContent = `-${formatCurrency(txFee)}`;
+            resAffiliateFee.textContent = `-${formatCurrency(affiliateFee)}`;
+            
+            if (actualShipping >= shippingCharged) {
+                resShippingNet.textContent = `-${formatCurrency(actualShipping - shippingCharged)}`;
+                resShippingNet.title = `Actual shipping ($${actualShipping.toFixed(2)}) minus charged ($${shippingCharged.toFixed(2)})`;
+            } else {
+                resShippingNet.textContent = `+$${(shippingCharged - actualShipping).toFixed(2)} (Profit)`;
+                resShippingNet.title = `Shipping profit subsidy`;
+            }
+
+            resCogs.textContent = `-${formatCurrency(cogs)}`;
+            
+            resNetPayout.textContent = formatCurrency(platformNetPayout >= 0 ? platformNetPayout : 0);
+            resNetProfit.textContent = formatCurrency(netProfit);
+            
+            resProfitMargin.textContent = profitMargin.toFixed(1) + '%';
+            
+            if (netProfit >= 0) {
+                resNetProfit.className = 'text-2xl font-black text-emerald-400';
+                resProfitMargin.className = 'text-sm font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-800/50 px-2.5 py-0.5 rounded-md';
+            } else {
+                resNetProfit.className = 'text-2xl font-black text-red-400';
+                resProfitMargin.className = 'text-sm font-bold text-red-400 bg-red-950/50 border border-red-800/50 px-2.5 py-0.5 rounded-md';
+            }
+        }
+
+        // Attach event listeners for instant calculation
+        [listingPriceInput, categorySelect, cogsInput, shippingChargedInput, actualShippingCostInput, affiliateRateInput].forEach(element => {
+            element.addEventListener('input', calculate);
+            element.addEventListener('change', calculate);
+        });
+
+        // Run on initial page load
+        calculate();
+    </script>
+</body>
+</html>
