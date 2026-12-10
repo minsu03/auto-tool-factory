@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Payoff Calculator with Extra Payments | Free Financial Tool</title>
+    <meta name="description" content="Calculate your exact debt-free date and total interest saved by adding extra monthly payments to your credit card balance. Free, instant, and secure client-side calculator.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Credit Card Payoff Calculator with Extra Payments">
+    <meta property="og:description" content="Find out how fast you can become debt-free and how much interest you'll save with extra payments.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1 transition-colors">
+                <span>←</span> All Tools
+            </a>
+            <span class="text-xs font-semibold tracking-wide uppercase text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">Finance Utility</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tool Title -->
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Credit Card Payoff Calculator</h1>
+            <p class="text-slate-600 text-sm sm:text-base">See the massive impact of extra monthly payments on your debt-free timeline and total interest charges.</p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+            
+            <!-- Input Form Card -->
+            <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-900 mb-5 pb-3 border-b border-slate-100">Enter Your Debt Details</h2>
+                
+                <form id="payoffForm" class="space-y-5" onsubmit="return false;">
+                    <div>
+                        <label for="balance" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Current Balance ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                            <input type="number" id="balance" value="5000" min="1" step="any" required
+                                class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-900 text-sm font-medium transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="apr" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Interest Rate (APR %)</label>
+                        <div class="relative">
+                            <input type="number" id="apr" value="19.99" min="0" max="100" step="0.01" required
+                                class="w-full pl-4 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-900 text-sm font-medium transition-all">
+                            <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400">%</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="minPayment" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Minimum Monthly Payment ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                            <input type="number" id="minPayment" value="150" min="1" step="any" required
+                                class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-900 text-sm font-medium transition-all">
+                        </div>
+                        <p id="minPaymentWarning" class="text-xs text-amber-600 mt-1 hidden">Warning: Minimum payment is too low to cover monthly interest!</p>
+                    </div>
+
+                    <div>
+                        <label for="extraPayment" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Extra Monthly Payment ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                            <input type="number" id="extraPayment" value="100" min="0" step="any"
+                                class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white text-slate-900 text-sm font-medium transition-all">
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Output Dashboard -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- Summary Highlight Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Accelerated Plan Card -->
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-700 text-white p-6 rounded-2xl shadow-md relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-blue-100">With Extra Payments</span>
+                            <div class="mt-2 flex items-baseline gap-2">
+                                <span id="accelTime" class="text-3xl font-extrabold tracking-tight">--</span>
+                            </div>
+                            <p class="text-xs text-blue-100 mt-1">Debt-Free Date: <span id="accelDate" class="font-bold underline">--</span></p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/20 flex justify-between items-center text-sm">
+                            <span class="text-blue-100">Total Interest:</span>
+                            <span id="accelInterest" class="font-bold text-lg">$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Baseline Plan Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Minimum Only (Baseline)</span>
+                            <div class="mt-2 flex items-baseline gap-2">
+                                <span id="baseTime" class="text-3xl font-extrabold text-slate-800 tracking-tight">--</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Debt-Free Date: <span id="baseDate" class="font-medium text-slate-700">--</span></p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center text-sm">
+                            <span class="text-slate-500">Total Interest:</span>
+                            <span id="baseInterest" class="font-bold text-slate-800 text-lg">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Savings Banner -->
+                <div id="savingsBanner" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-lg shrink-0">✓</div>
+                        <div>
+                            <h3 class="text-sm font-bold text-emerald-900">Your Extra Payment Impact</h3>
+                            <p id="savingsText" class="text-xs text-emerald-700 mt-0.5">By adding extra monthly payments, you save time and money.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Month-by-Month Schedule Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-16">
+            <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Amortization Schedule (Accelerated Plan)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Month-by-month breakdown showing balance reduction with extra payments.</p>
+                </div>
+                <div class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+                    Total Months: <span id="tableTotalMonths" class="font-bold text-slate-900">0</span>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto max-h-96">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider sticky top-0 border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4 font-semibold">Month</th>
+                            <th class="py-3 px-4 font-semibold">Payment</th>
+                            <th class="py-3 px-4 font-semibold">Principal</th>
+                            <th class="py-3 px-4 font-semibold">Interest</th>
+                            <th class="py-3 px-4 font-semibold text-right">Remaining Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody" class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-8">
+            <div class="w-full bg-slate-200 rounded-xl p-4 text-center text-xs text-slate-500 tracking-wider uppercase">
+                Advertisement Space
+            </div>
+        </div>
+
+        <!-- SEO Content & FAQ Section -->
+        <section class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 space-y-8">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-3">Master Your Debt with Smart Extra Payments</h2>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Credit cards are convenient financial tools, but carrying a revolving balance can become incredibly expensive due to daily compounding interest rates (APR). When you pay only the minimum required by credit card issuers, the vast majority of your payment goes toward accrued interest rather than shrinking your core principle. By calculating your exact debt trajectory and injecting targeted extra funds every single month, you can shatter your repayment timeline and keep thousands of dollars in your pocket.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                <div>
+                    <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs">1</span>
+                        How to Use This Tool
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Input your current credit card balance, your annual percentage rate (APR), your issuer's required minimum payment, and the specific extra amount you can comfortably contribute each month. The calculator instantly evaluates your payoff dates side-by-side against making minimum payments alone.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs">2</span>
+                        Key Features & Benefits
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Enjoy real-time calculations without page reloads, precise monthly compounding interest algorithms, clear visualization of total interest saved, and a complete month-by-month amortization schedule tracking your exact path to financial freedom.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ Accordion / List -->
+            <div class="pt-6 border-t border-slate-100 space-y-6">
+                <h3 class="text-lg font-bold text-slate-900">Frequently Asked Questions</h3>
+                
+                <div class="space-y-4">
+                    <div class="bg-slate-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-sm text-slate-900 mb-1">How does adding extra payments reduce total interest so drastically?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Interest is calculated directly against your active remaining principal balance every month. When you add extra money, you reduce the principal faster. This lowers the base upon which the next month's interest is calculated, creating a powerful compounding savings snowball.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-sm text-slate-900 mb-1">What happens if my minimum payment is lower than the monthly interest?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">If your minimum payment fails to cover the monthly interest charge, your balance will grow instead of shrinking, making it impossible to pay off the debt. Our calculator warns you if your entered minimum payment is insufficient so you can adjust accordingly.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-sm text-slate-900 mb-1,">Are extra payments applied directly to the principal balance?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">In most standard credit card agreements, any amount paid over the required minimum is applied directly to the balance carrying the highest interest rate (or distributed proportionally if rates are uniform), directly reducing your principal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; <span id="currentYear"></span> Credit Card Payoff Calculator. 100% Client-Side Calculation Tool.</p>
+        </div>
+    </footer>
+
+    <!-- Client-Side Calculation Script -->
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const balanceInput = document.getElementById('balance');
+        const aprInput = document.getElementById('apr');
+        const minPaymentInput = document.getElementById('minPayment');
+        const extraPaymentInput = document.getElementById('extraPayment');
+        
+        const minPaymentWarning = document.getElementById('minPaymentWarning');
+        const accelTimeEl = document.getElementById('accelTime');
+        const accelDateEl = document.getElementById('accelDate');
+        const accelInterestEl = document.getElementById('accelInterest');
+        
+        const baseTimeEl = document.getElementById('baseTime');
+        const baseDateEl = document.getElementById('baseDate');
+        const baseInterestEl = document.getElementById('baseInterest');
+        
+        const savingsText = document.getElementById('savingsText');
+        const scheduleBody = document.getElementById('scheduleBody');
+        const tableTotalMonths = document.getElementById('tableTotalMonths');
+
+        function formatCurrency(amount) {
+            return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatTime(months) {
+            if (months === Infinity || isNaN(months) || months <= 0) return 'Never / Too Low';
+            const yrs = Math.floor(months / 12);
+            const mos = Math.round(months % 12);
+            if (yrs === 0) return `${mos} mo${mos !== 1 ? 's' : ''}`;
+            if (mos === 0) return `${yrs} yr${yrs !== 1 ? 's' : ''}`;
+            return `${yrs} yr${yrs !== 1 ? 's' : ''} ${mos} mo${mos !== 1 ? 's' : ''}`;
+        }
+
+        function addMonthsToDate(date, months) {
+            const d = new Date(date);
+            d.setMonth(d.getMonth() + Math.round(months));
+            return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        }
+
+        function calculatePayoff(balance, apr, baseMin, extra) {
+            const monthlyRate = (apr / 100) / 12;
+            
+            // Check if minimum payment covers first month's interest
+            const firstMonthInterest = balance * monthlyRate;
+            if (baseMin <= firstMonthInterest && apr > 0) {
+                return { months: Infinity, totalInterest: Infinity, schedule: [] };
+            }
+
+            let currentBalance = balance;
+            let totalInterest = 0;
+            let months = 0;
+            let schedule = [];
+
+            const maxMonths = 1200; // 100 year safety cap
+
+            while (currentBalance > 0.01 && months < maxMonths) {
+                months++;
+                let interestCharge = currentBalance * monthlyRate;
+                totalInterest += interestCharge;
+
+                // Typical credit card rule: min payment is either fixed or percentage + interest, 
+                // here we use user defined minimum + extra payment, but payment can't exceed remaining balance + interest.
+                let payment = baseMin + extra;
+                let principalPayment = payment - interestCharge;
+
+                if (principalPayment < 0) {
+                    // Should not happen if baseMin validation passed, but safety check
+                    return { months: Infinity, totalInterest: Infinity, schedule: [] };
+                }
+
+                if (currentBalance + interestCharge <= payment) {
+                    payment = currentBalance + interestCharge;
+                    principalPayment = currentBalance;
+                    currentBalance = 0;
+                } else {
+                    currentBalance -= principalPayment;
+                }
+
+                schedule.push({
+                    month: months,
+                    payment: payment,
+                    principal: principalPayment,
+                    interest: interestCharge,
+                    balance: Math.max(0, currentBalance)
+                });
+            }
+
+            return { months, totalInterest, schedule };
+        }
+
+        function updateCalculator() {
+            const balance = parseFloat(balanceInput.value) || 0;
+            const apr = parseFloat(aprInput.value) || 0;
+            let minPayment = parseFloat(minPaymentInput.value) || 0;
+            const extraPayment = parseFloat(extraPaymentInput.value) || 0;
+
+            const monthlyRate = (apr / 100) / 12;
+            const initialInterest = balance * monthlyRate;
+
+            // Check warning
+            if (minPayment <= initialInterest && apr > 0 && balance > 0) {
+                minPaymentWarning.classList.remove('hidden');
+            } else {
+                minPaymentWarning.classList.add('hidden');
+            }
+
+            // Calculate Baseline (min payment only)
+            const baselineResult = calculatePayoff(balance, apr, minPayment, 0);
+            
+            // Calculate Accelerated (min payment + extra)
+            const accelResult = calculatePayoff(balance, apr, minPayment, extraPayment);
+
+            const today = new Date();
+
+            // Render Baseline
+            if (baselineResult.months === Infinity) {
+                baseTimeEl.textContent = 'Infinite';
+                baseDateEl.textContent = 'Never';
+                baseInterestEl.textContent = 'N/A';
+            } else {
+                baseTimeEl.textContent = formatTime(baselineResult.months);
+                baseDateEl.textContent = addMonthsToDate(today, baselineResult.months);
+                baseInterestEl.textContent = formatCurrency(baselineResult.totalInterest);
+            }
+
+            // Render Accelerated
+            if (accelResult.months === Infinity) {
+                accelTimeEl.textContent = 'Infinite';
+                accelDateEl.textContent = 'Never';
+                accelInterestEl.textContent = 'N/A';
+                savingsText.textContent = 'Please increase your minimum payment to cover monthly interest charges.';
+            } else {
+                accelTimeEl.textContent = formatTime(accelResult.months);
+                accelDateEl.textContent = addMonthsToDate(today, accelResult.months);
+                accelInterestEl.textContent = formatCurrency(accelResult.totalInterest);
+
+                if (baselineResult.months !== Infinity) {
+                    const monthsSaved = baselineResult.months - accelResult.months;
+                    const interestSaved = baselineResult.totalInterest - accelResult.totalInterest;
+                    savingsText.innerHTML = `You will become debt-free <strong class="text-emerald-900">${formatTime(monthsSaved)} faster</strong> and save <strong class="text-emerald-900">${formatCurrency(interestSaved)}</strong> in total interest!`;
+                } else {
+                    savingsText.textContent = `Extra payments allow you to successfully pay off this balance!`;
+                }
+            }
+
+            // Render Amortization Schedule Table
+            scheduleBody.innerHTML = '';
+            tableTotalMonths.textContent = accelResult.schedule.length;
+
+            if (accelResult.schedule.length === 0 || accelResult.months === Infinity) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="5" class="py-6 px-4 text-center text-slate-400 italic">No amortization schedule available. Please check inputs.</td>`;
+                scheduleBody.appendChild(tr);
+            } else {
+                // Render table rows (limit DOM strain if schedule is massive, e.g. cap at 360 rows or render all if reasonable)
+                const renderLimit = Math.min(accelResult.schedule.length, 360);
+                for (let i = 0; i < renderLimit; i++) {
+                    const row = accelResult.schedule[i];
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50 transition-colors';
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-medium text-slate-900">${row.month}</td>
+                        <td class="py-3 px-4">${formatCurrency(row.payment)}</td>
+                        <td class="py-3 px-4 text-emerald-600 font-medium">${formatCurrency(row.principal)}</td>
+                        <td class="py-3 px-4 text-rose-600">${formatCurrency(row.interest)}</td>
+                        <td class="py-3 px-4 text-right font-medium text-slate-900">${formatCurrency(row.balance)}</td>
+                    `;
+                    scheduleBody.appendChild(tr);
+                }
+                if (accelResult.schedule.length > 360) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td colspan="5" class="py-4 px-4 text-center text-slate-400 italic">Showing first 360 months of ${accelResult.schedule.length} total months...</td>`;
+                    scheduleBody.appendChild(tr);
+                }
+            }
+        }
+
+        // Event Listeners
+        [balanceInput, aprInput, minPaymentInput, extraPaymentInput].forEach(input => {
+            input.addEventListener('input', updateCalculator);
+        });
+
+        // Initial calculation on load
+        updateCalculator();
+    </script>
+</body>
+</html>
