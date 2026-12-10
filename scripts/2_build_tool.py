@@ -63,6 +63,17 @@ def main():
     slug = sys.argv[1]
     desc = sys.argv[2]
 
+    try:
+        from notify_discord import COLORS, send_discord
+        send_discord(
+            title=f"🛠️ 툴 생성 시작: {slug.replace('-', ' ').title()}",
+            description=desc,
+            color=COLORS["tool_start"],
+            fields=[{"name": "Slug", "value": f"`{slug}`", "inline": True}],
+        )
+    except Exception:
+        pass
+
     with open("templates/SYSTEM_PROMPT.md", "r", encoding="utf-8") as f:
         system_prompt = f.read()
 

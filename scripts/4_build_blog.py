@@ -80,6 +80,17 @@ def main():
     slug = sys.argv[1]
     desc = sys.argv[2] if len(sys.argv) > 2 else slug.replace("-", " ").title()
 
+    try:
+        from notify_discord import COLORS, send_discord
+        send_discord(
+            title=f"✍️ 블로그 글 생성 시작: {slug.replace('-', ' ').title()}",
+            description="연계 SEO 블로그 가이드 HTML을 생성하고 있습니다.",
+            color=COLORS["blog_start"],
+            fields=[{"name": "Slug", "value": f"`{slug}`", "inline": True}],
+        )
+    except Exception:
+        pass
+
     html = ""
     for attempt in range(1, 4):
         print(f"[*] Generating blog post for '{slug}' (attempt {attempt}/3)...")
