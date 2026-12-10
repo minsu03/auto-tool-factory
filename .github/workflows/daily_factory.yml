@@ -2,7 +2,7 @@ name: Daily Micro-Tool Factory
 
 on:
   schedule:
-    - cron: '0 0 * * *' # 매일 오전 9시 (KST) 자동 실행
+    - cron: '13 0 * * *' # 매일 오전 9시 13분 (KST) — UTC 정각 트래픽 혼잡 회피
   workflow_dispatch:     # 수동 테스트 버튼 활성화
 
 permissions:
@@ -37,6 +37,7 @@ jobs:
           git add .
           if ! git diff --staged --quiet; then
             git commit -m "auto: add new micro tool"
+            git pull --rebase --autostash origin main
             git push
             python3 scripts/notify_discord.py --event uploaded
           fi

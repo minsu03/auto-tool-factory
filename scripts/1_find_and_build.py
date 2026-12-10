@@ -32,7 +32,11 @@ def fetch_google_suggestions():
             continue
     return list(dict.fromkeys(suggestions))
 
-def call_gemini(api_key, prompt, use_search=True):
+def call_gemini(api_key, prompt, use_search=True, max_retries=5):
+    import http.client
+    import time
+    import urllib.error
+
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -41,14 +45,31 @@ def call_gemini(api_key, prompt, use_search=True):
     if use_search:
         payload["tools"] = [{"google_search": {}}]
 
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    retryable = {429, 500, 502, 503, 504}
+    for attempt in range(1, max_retries + 1):
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in retryable and attempt < max_retries:
+                wait = min(10 * (2 ** (attempt - 1)), 60)
+                print(f"[!] Gemini API HTTP {e.code} (attempt {attempt}/{max_retries}), retrying in {wait}s...")
+                time.sleep(wait)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException, OSError) as e:
+            if attempt < max_retries:
+                wait = min(10 * (2 ** (attempt - 1)), 60)
+                print(f"[!] Network error ({e}) (attempt {attempt}/{max_retries}), retrying in {wait}s...")
+                time.sleep(wait)
+                continue
+            raise
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY")
