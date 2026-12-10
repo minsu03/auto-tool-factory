@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsy Fee Calculator UK 2026 | Calculate Profits & Fees Instantly</title>
+    <meta name="description" content="Free UK Etsy Fee Calculator for 2026. Instantly calculate listing fees, 6.5% transaction fees, payment processing, net profit, and profit margins in GBP.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Etsy Fee Calculator UK 2026">
+    <meta property="og:description" content="Calculate your exact UK Etsy selling fees, net profit, and margins with the 2026 fee structure.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 py-3 px-6 shadow-sm">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-sm font-semibold text-orange-600 hover:text-orange-700 flex items-center gap-1 transition-colors">
+                ← All Tools
+            </a>
+            <span class="text-xs uppercase tracking-wider font-bold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">UK Edition 2026</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <!-- Hero Title -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Etsy Fee Calculator UK <span class="text-orange-600">2026</span></h1>
+            <p class="text-slate-600 mt-2 max-w-xl mx-auto text-sm sm:text-base">Precisely calculate your item listing fees, transaction charges, payment processing fees, and true net profit in British Pounds (£).</p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Form (7 Cols) -->
+            <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Item & Pricing Details</h2>
+                
+                <div>
+                    <label for="itemPrice" class="block text-sm font-medium text-slate-700 mb-1">Item Price (£)</label>
+                    <div class="relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">£</div>
+                        <input type="number" id="itemPrice" value="25.00" step="0.01" min="0" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-slate-900 font-medium">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="shippingCharged" class="block text-sm font-medium text-slate-700 mb-1">Shipping Charged to Buyer (£)</label>
+                    <div class="relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">£</div>
+                        <input type="number" id="shippingCharged" value="3.50" step="0.01" min="0" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-slate-900 font-medium">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="giftWrapCharged" class="block text-sm font-medium text-slate-700 mb-1">Gift Wrap Charged (£)</label>
+                        <div class="relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">£</div>
+                            <input type="number" id="giftWrapCharged" value="0.00" step="0.01" min="0" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-slate-900 font-medium">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="itemCost" class="block text-sm font-medium text-slate-700 mb-1">Item Cost / Materials (£)</label>
+                        <div class="relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">£</div>
+                            <input type="number" id="itemCost" value="8.00" step="0.01" min="0" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-slate-900 font-medium">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                    <div>
+                        <label for="shippingCost" class="block text-sm font-medium text-slate-700 mb-1">Actual Postage Cost (£)</label>
+                        <div class="relative rounded-md shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">£</div>
+                            <input type="number" id="shippingCost" value="3.00" step="0.01" min="0" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-slate-900 font-medium">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="vatRate" class="block text-sm font-medium text-slate-700 mb-1">VAT on Etsy Fees (%)</label>
+                        <input type="number" id="vatRate" value="20" step="1" min="0" max="100" class="block w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 text-slate-900 font-medium">
+                        <p class="text-xs text-slate-400 mt-1">Standard UK VAT is 20% on fees</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Output (5 Cols) -->
+            <div class="lg:col-span-5 bg-slate-900 text-white p-6 sm:p-8 rounded-2xl shadow-xl flex flex-col justify-between space-y-6">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-100 border-b border-slate-800 pb-3 mb-4">Financial Summary</h2>
+                    
+                    <!-- Primary Metric: Net Profit -->
+                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700/50 mb-6">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Net Profit</span>
+                        <div id="netProfit" class="text-3xl sm:text-4xl font-extrabold text-emerald-400">£0.00</div>
+                        <div class="flex justify-between items-center mt-3 pt-3 border-t border-slate-700/60 text-sm">
+                            <span class="text-slate-300">Profit Margin:</span>
+                            <span id="profitMargin" class="font-bold text-white">0.0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Fee Breakdown List -->
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Total Revenue:</span>
+                            <span id="totalRevenue" class="font-semibold text-white">£0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Listing Fee:</span>
+                            <span id="outListingFee" class="font-semibold text-slate-200">£0.20</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Transaction Fee (6.5%):</span>
+                            <span id="outTransactionFee" class="font-semibold text-slate-200">£0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Payment Processing (4% + 20p):</span>
+                            <span id="outProcessingFee" class="font-semibold text-slate-200">£0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Estimated VAT on Fees (20%):</span>
+                            <span id="outVat" class="font-semibold text-slate-200">£0.00</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-slate-800 text-slate-200 font-medium">
+                            <span>Total Etsy Deductions:</span>
+                            <span id="totalFees" class="font-bold text-orange-400">£0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-slate-400 text-center bg-slate-800/40 py-2.5 px-3 rounded-lg border border-slate-800">
+                    Based on official UK Etsy 2026 fee specifications.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-12 w-full bg-slate-100 border border-slate-200 rounded-xl p-4 text-center text-slate-400 text-sm">
+            Advertisement Space
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="mt-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 text-slate-700">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-3">Understanding UK Etsy Fees in 2026</h2>
+                <p class="leading-relaxed text-sm sm:text-base">
+                    Selling handmade goods, vintage items, or craft supplies on Etsy in the UK requires careful pricing strategy. Our 2026 UK Etsy Fee Calculator helps you determine your exact take-home profit by accounting for every deduction made by the platform. For UK-based sellers, Etsy structures its baseline fees across listing creation, final sale commissions, payment gateway processing, and applicable Value Added Tax (VAT).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                <div>
+                    <h3 class="font-semibold text-slate-900 mb-2">How to Use This Calculator</h3>
+                    <ol class="list-decimal list-inside space-y-1.5 text-sm">
+                        <li>Enter your target <strong class="text-slate-800">Item Price</strong> in British Pounds (£).</li>
+                        <li>Add any <strong class="text-slate-800">Shipping Charged</strong> to your buyer and optional gift wrap fees.</li>
+                        <li>Input your direct <strong class="text-slate-800">Item Cost</strong> (materials) and actual <strong class="text-slate-800">Postage Cost</strong>.</li>
+                        <li>Review your net profit and margin instantly update in real-time.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Key 2026 Fee Structures Included</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-sm">
+                        <li><strong class="text-slate-800">Listing Fee:</strong> £0.20 per item listed or renewed.</li>
+                        <li><strong class="text-slate-800">Transaction Fee:</strong> 6.5% applied to the total order amount (Item + Shipping + Gift Wrap).</li>
+                        <li><strong class="text-slate-800">Payment Processing:</strong> 4% + £0.20 per transaction for UK sellers using Etsy Payments.</li>
+                        <li><strong class="text-slate-800">VAT:</strong> Standard 20% calculation applied directly to Etsy's service fees.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-100">
+                <h3 class="font-semibold text-slate-900 mb-3">Frequently Asked Questions (FAQ)</h3>
+                
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <h4 class="font-medium text-slate-900">Are Etsy transaction fees charged on shipping costs?</h4>
+                        <p class="text-slate-600 mt-0.5">Yes. Etsy charges its 6.5% transaction fee on the total amount paid by the buyer, which includes the item price, any shipping charges, and optional gift wrapping fees.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-slate-900">What is the UK payment processing fee for Etsy?</h4>
+                        <p class="text-slate-600 mt-0.5">For UK sellers utilizing Etsy Payments, the processing rate is 4% of the total sale amount plus a fixed fee of £0.20 per completed transaction.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-slate-900">Do I need to pay VAT on my Etsy fees in the UK?</h4>
+                        <p class="text-slate-600 mt-0.5">Yes, UK sellers are subject to standard VAT (typically 20%) on all fees charged by Etsy unless you provide a valid registered VAT ID to Etsy directly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 mt-auto">
+        <p>Independent financial tool designed for UK Etsy sellers. Not officially affiliated with Etsy, Inc.</p>
+    </footer>
+
+    <!-- Calculator Logic Script -->
+    <script>
+        function calculateEtsyFees() {
+            // Retrieve inputs
+            const itemPrice = parseFloat(document.getElementById('itemPrice').value) || 0;
+            const shippingCharged = parseFloat(document.getElementById('shippingCharged').value) || 0;
+            const giftWrapCharged = parseFloat(document.getElementById('giftWrapCharged').value) || 0;
+            const itemCost = parseFloat(document.getElementById('itemCost').value) || 0;
+            const shippingCost = parseFloat(document.getElementById('shippingCost').value) || 0;
+            const vatRate = (parseFloat(document.getElementById('vatRate').value) || 0) / 100;
+
+            // Total Revenue from buyer
+            const totalRevenue = itemPrice + shippingCharged + giftWrapCharged;
+
+            // Fee calculations
+            const listingFee = 0.20; // £0.20 per listing
+            const transactionFee = totalRevenue * 0.065; // 6.5%
+            const processingFee = (totalRevenue * 0.04) + 0.20; // 4% + £0.20
+
+            // Subtotal of base fees before VAT
+            const baseFees = listingFee + transactionFee + processingFee;
+
+            // VAT on Etsy fees (UK standard 20% on service fees)
+            const vatOnFees = baseFees * vatRate;
+
+            // Total deductions by Etsy
+            const totalFees = baseFees + vatOnFees;
+
+            // Total out-of-pocket production & shipping costs
+            const totalDirectCosts = itemCost + shippingCost;
+
+            // Net Profit calculation
+            const netProfit = totalRevenue - totalFees - totalDirectCosts;
+
+            // Profit Margin calculation
+            const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+
+            // Update DOM outputs
+            document.getElementById('totalRevenue').textContent = `£${totalRevenue.toFixed(2)}`;
+            document.getElementById('outListingFee').textContent = `£${listingFee.toFixed(2)}`;
+            document.getElementById('outTransactionFee').textContent = `£${transactionFee.toFixed(2)}`;
+            document.getElementById('outProcessingFee').textContent = `£${processingFee.toFixed(2)}`;
+            document.getElementById('outVat').textContent = `£${vatOnFees.toFixed(2)}`;
+            document.getElementById('totalFees').textContent = `£${totalFees.toFixed(2)}`;
+            
+            const netProfitEl = document.getElementById('netProfit');
+            netProfitEl.textContent = `£${netProfit.toFixed(2)}`;
+            if (netProfit < 0) {
+                netProfitEl.classList.remove('text-emerald-400');
+                netProfitEl.classList.add('text-rose-400');
+            } else {
+                netProfitEl.classList.remove('text-rose-400');
+                netProfitEl.classList.add('text-emerald-400');
+            }
+
+            document.getElementById('profitMargin').textContent = `${profitMargin.toFixed(1)}%`;
+        }
+
+        // Attach event listeners to all inputs for real-time calculation
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateEtsyFees);
+        });
+
+        // Run calculation on initial load
+        window.addEventListener('DOMContentLoaded', calculateEtsyFees);
+    </script>
+</body>
+</html>
