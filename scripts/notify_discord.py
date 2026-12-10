@@ -3,6 +3,7 @@ import datetime
 import json
 import os
 import subprocess
+import urllib.error
 import urllib.request
 
 BASE_URL = "https://auto-tool-factory.vercel.app"
@@ -18,6 +19,7 @@ COLORS = {
 def send_discord(title, description="", color=0x5865F2, fields=None):
     webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not webhook_url:
+        print(f"[!] DISCORD_WEBHOOK_URL is not set; skipping Discord notification ({title}).")
         return False
 
     embed = {
@@ -39,13 +41,22 @@ def send_discord(title, description="", color=0x5865F2, fields=None):
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Content-Type": "application/json",
-            "User-Agent": "AutoToolFactory/1.0",
+            "User-Agent": "DiscordBot (https://github.com/minsu03/auto-tool-factory, 1.0)",
         },
         method="POST",
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
+            print(f"[+] Discord notification sent (HTTP {resp.status}): {title}")
             return 200 <= resp.status < 300
+    except urllib.error.HTTPError as e:
+        body = ""
+        try:
+            body = e.read().decode("utf-8", errors="ignore")[:300]
+        except Exception:
+            pass
+        print(f"[!] Discord notification failed (HTTP {e.code}): {body}")
+        return False
     except Exception as e:
         print(f"[!] Discord notification failed (non-fatal): {e}")
         return False
