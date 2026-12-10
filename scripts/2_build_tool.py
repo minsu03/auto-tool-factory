@@ -2,9 +2,13 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
-def generate_html(api_key, system_prompt, slug, desc):
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+
+def generate_html(api_key, system_prompt, slug, desc, max_retries=5):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     payload = {
         "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -14,14 +18,32 @@ def generate_html(api_key, system_prompt, slug, desc):
             "maxOutputTokens": 8192
         }
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    data = None
+    for attempt in range(1, max_retries + 1):
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                break
+        except urllib.error.HTTPError as e:
+            if e.code in RETRYABLE_STATUS_CODES and attempt < max_retries:
+                wait = min(10 * (2 ** (attempt - 1)), 60)
+                print(f"[!] Gemini API HTTP {e.code} (retry {attempt}/{max_retries}), waiting {wait}s...")
+                time.sleep(wait)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt < max_retries:
+                wait = min(10 * (2 ** (attempt - 1)), 60)
+                print(f"[!] Network error ({e}) (retry {attempt}/{max_retries}), waiting {wait}s...")
+                time.sleep(wait)
+                continue
+            raise
 
     raw = data["candidates"][0]["content"]["parts"][0]["text"].strip()
     raw = re.sub(r"^```(?:html)?\s*", "", raw, flags=re.IGNORECASE)
