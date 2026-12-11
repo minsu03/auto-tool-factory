@@ -2,8 +2,10 @@ name: Daily Micro-Tool Factory
 
 on:
   schedule:
-    - cron: '13 0 * * *' # 매일 오전 9시 13분 (KST) — UTC 정각 트래픽 혼잡 회피
-  workflow_dispatch:     # 수동 테스트 버튼 활성화
+    - cron: '37 21 * * *' # 매일 오전 6시 37분 (KST) — 글로벌 한산 시간대 1차 실행
+    - cron: '19 22 * * *' # 매일 오전 7시 19분 (KST) — 2차 백업
+    - cron: '41 22 * * *' # 매일 오전 7시 41분 (KST) — 3차 백업
+  workflow_dispatch:      # 수동 테스트 버튼 활성화
 
 permissions:
   contents: write
@@ -14,13 +16,32 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+
+      - name: Check if already generated today (scheduled only)
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TODAY_KST=$(TZ=Asia/Seoul date +%Y-%m-%d)
+            LAST_AUTO_KST=$(TZ=Asia/Seoul git log -n 1 --grep="^auto: add new micro tool" --format="%cd" --date=format-local:"%Y-%m-%d" || true)
+            echo "Today (KST): $TODAY_KST / Last auto commit (KST): $LAST_AUTO_KST"
+            if [ "$TODAY_KST" = "$LAST_AUTO_KST" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "Already generated today. Skipping backup schedule."
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
+        if: steps.check.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Generate new tool and update index
+        if: steps.check.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -29,6 +50,7 @@ jobs:
           python3 scripts/3_build_index.py
 
       - name: Commit and push changes
+        if: steps.check.outputs.skip != 'true'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
