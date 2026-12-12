@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Tip Split Calculator - Instant Restaurant Tip Pooling Tool</title>
+    <meta name="description" content="Free employee tip split calculator for restaurant managers. Easily calculate and distribute pooled tips based on hours worked and customizable role multipliers.">
+    <meta property="og:title" content="Employee Tip Split Calculator">
+    <meta property="og:description" content="Instantly distribute pooled tips among front-of-house staff by hours worked and role weight.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js for lightweight reactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between" x-data="tipCalculator()">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-slate-600 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+                <span>←</span> All Tools
+            </a>
+            <span class="text-xs font-semibold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">Restaurant Management</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 w-full flex-grow">
+        
+        <!-- Header / Intro -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="text-3xl font-extxl font-bold tracking-tight text-slate-900 sm:text-4xl mb-3">Employee Tip Split Calculator</h1>
+            <p class="text-slate-600 text-sm sm:text-base">Quickly and accurately distribute pooled tips among your shift staff based on hours worked and customizable role weight multipliers.</p>
+        </div>
+
+        <!-- Tool Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            
+            <!-- Left 2 Cols: Inputs & Settings -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Tip Pool & Settings Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-lg font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Shift Pool & Role Weights
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Total Tip Pool ($)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                                <input type="number" step="0.01" min="0" x-model.number="tipPool" class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 font-semibold" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Calculation Method</label>
+                            <div class="py-2.5 px-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-700 text-sm font-medium flex items-center justify-between">
+                                <span>Weighted Hours Distribution</span>
+                                <span class="text-xs text-indigo-600 font-semibold bg-indigo-50 px-2 py-0.5 rounded">Active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Role Multipliers (Optional adjustment) -->
+                    <div class="border-t border-slate-100 pt-5">
+                        <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Role Weight Multipliers</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <template x-for="(mult, role) in roleMultipliers" :key="role">
+                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <label class="block text-xs font-medium text-slate-700 capitalize mb-1" x-text="role"></label>
+                                    <input type="number" step="0.1" min="0.1" x-model.number="roleMultipliers[role]" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-800 focus:ring-1 focus:ring-indigo-500">
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employees Roster Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            Shift Staff (<span x-text="employees.length"></span>)
+                        </h2>
+                        <button @click="addEmployee" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl transition-colors shadow-sm">
+                            <span>+</span> Add Employee
+                        </button>
+                    </div>
+
+                    <!-- Employee Table / List -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                                    <th class="py-3 px-2">Name</th>
+                                    <th class="py-3 px-2">Role</th>
+                                    <th class="py-3 px-2">Hours Worked</th>
+                                    <th class="py-3 px-2 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <template x-for="(emp, index) in employees" :key="emp.id">
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3 px-2">
+                                            <input type="text" x-model="emp.name" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white" placeholder="Employee Name">
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select x-model="emp.role" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white capitalize">
+                                                <template x-for="r in Object.keys(roleMultipliers)">
+                                                    <option :value="r" x-text="r"></option>
+                                                </template>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <input type="number" step="0.25" min="0" x-model.number="emp.hours" class="w-24 px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-sm text-slate-900 focus:bg-white">
+                                        </td>
+                                        <td class="py-3 px-2 text-right">
+                                            <button @click="removeEmployee(index)" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="Remove">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Col: Instant Results Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-slate-900 text-white rounded-2xl shadow-xl p-6 sticky top-20">
+                    <h2 class="text-lg font-semibold mb-4 text-slate-100 flex items-center justify-between">
+                        <span>Payout Summary</span>
+                        <span class="text-xs font-normal text-slate-400" x-text="totalHours + ' Total Hours'"></span>
+                    </h2>
+
+                    <!-- Total Stats -->
+                    <div class="bg-slate-800/80 rounded-xl p-4 mb-6 border border-slate-700/60">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Total Tip Pool</span>
+                            <span class="text-xl font-bold text-emerald-400" x-text="formatCurrency(tipPool)"></span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-400">Total Weighted Units</span>
+                            <span class="font-semibold text-slate-200" x-text="totalWeightedUnits.toFixed(2)"></span>
+                        </div>
+                    </div>
+
+                    <!-- Individual Payout breakdown -->
+                    <div class="space-y-3 max-h-[350px] overflow-y-auto pr-1 mb-6">
+                        <template x-for="item in results" :key="item.id">
+                            <div class="bg-slate-800/40 border border-slate-700/50 p-3.5 rounded-xl">
+                                <div class="flex justify-between items-start mb-1">
+                                    <div>
+                                        <h4 class="font-semibold text-sm text-white" x-text="item.name || 'Unnamed Staff'"></h4>
+                                        <span class="text-[11px] text-indigo-300 bg-indigo-950/60 border border-indigo-800/50 px-2 py-0.5 rounded capitalize" x-text="item.role + ' (' + item.hours + 'h)'"></span>
+                                    </div>
+                                    <span class="text-base font-bold text-emerald-400" x-text="formatCurrency(item.payout)"></span>
+                                </div>
+                                <div class="text-[11px] text-slate-400 text-right mt-1">
+                                    Rate: <span x-text="formatCurrency(item.hourlyRate)"></span> / weighted hr
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-2">
+                        <button @click="resetForm" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl text-xs transition-colors border border-slate-700">
+                            Reset Form
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-12 p-6 bg-slate-100 rounded-2xl border border-dashed border-slate-300 text-center text-slate-400 text-sm">
+            Advertisement / Sponsor Space
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="mt-16 max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-slate-700">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">How to Use the Employee Tip Split Calculator</h2>
+            <p class="mb-4 text-sm leading-relaxed">
+                Distributing tips fairly and transparently is critical for maintaining high team morale in any restaurant or bar environment. This calculator streamlines tip pooling by factoring in both total hours worked and customizable role multipliers (such as rewarding hosts, bussers, food runners, or servers proportionally). 
+            </p>
+            <p class="mb-6 text-sm leading-relaxed">
+                Simply input your total tip pool collected for the shift, adjust role multipliers if your establishment uses a tiered tipping structure, and enter each employee's name, role, and hours worked. The calculator instantly computes exact individual payouts and hourly rates in real time.
+            </p>
+
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">Key Features</h3>
+            <ul class="list-disc pl-5 space-y-2 text-sm mb-6">
+                <li><strong>Instant Calculation:</strong> All payout figures update automatically as you type or adjust hours and tips.</li>
+                <li><strong>Role Multipliers:</strong> Assign weighted values to different positions to reflect varying contribution levels in the tip pool.</li>
+                <li><strong>Responsive & Client-Side:</strong> Works instantly on tablets, phones, or desktop terminals right at the manager's station without requiring logins or external apps.</li>
+            </ul>
+
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">Frequently Asked Questions</h3>
+            <div class="space-y-4 text-sm">
+                <div>
+                    <h4 class="font-semibold text-slate-900">How do tip pool weight multipliers work?</h4>
+                    <p class="text-slate-600 mt-1">Multipliers allow certain roles to earn a higher or lower proportion per hour relative to others. For example, if a server has a multiplier of 1.0 and a busser has 0.8, the busser receives 80% of the base hourly tip rate per hour worked.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-slate-900">Are tip pooling laws standardized?</h4>
+                    <p class="text-slate-600 mt-1">Tip pooling regulations vary by jurisdiction (such as FLSA guidelines in the United States). Always ensure your establishment's tip distribution policy complies with local labor laws and that managers/supervisors are excluded where prohibited.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-slate-900  ">Can I add custom roles?</h4>
+                    <p class="text-slate-600 mt-1">Currently, the tool supports standard Front-of-House roles including Servers, Bussers, Runners, and Hosts with fully customizable weight numbers.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
+        <p>&copy; <script>document.write(new Date().getFullYear())</script> Employee Tip Split Calculator. All rights reserved. Client-side utility.</p>
+    </footer>
+
+    <!-- Alpine.js Application Logic -->
+    <script>
+        function tipCalculator() {
+            return {
+                tipPool: 350.00,
+                roleMultipliers: {
+                    server: 1.0,
+                    busser: 0.7,
+                    runner: 0.8,
+                    host: 0.5
+                },
+                employees: [
+                    { id: 1, name: 'Alice Smith', role: 'server', hours: 6.5 },
+                    { id: 2, name: 'Bob Jones', role: 'server', hours: 6.0 },
+                    { id: 3, name: 'Charlie Brown', role: 'busser', hours: 5.5 },
+                    { id: 4, name: 'Diana Prince', role: 'runner', hours: 4.0 }
+                ],
+                nextId: 5,
+                
+                addEmployee() {
+                    this.employees.push({
+                        id: this.nextId++,
+                        name: 'New Staff',
+                        role: 'server',
+                        hours: 5.0
+                    });
+                },
+
+                removeEmployee(index) {
+                    this.employees.splice(index, 1);
+                },
+
+                resetForm() {
+                    this.tipPool = 0;
+                    this.employees = [];
+                },
+
+                get totalHours() {
+                    return this.employees.reduce((sum, emp) => sum + (Number(emp.hours) || 0), 0).toFixed(2);
+                },
+
+                get totalWeightedUnits() {
+                    return this.employees.reduce((sum, emp) => {
+                        const mult = this.roleMultipliers[emp.role] || 1.0;
+                        const hrs = Number(emp.hours) || 0;
+                        return sum + (hrs * mult);
+                    }, 0);
+                },
+
+                get results() {
+                    const pool = Number(this.tipPool) || 0;
+                    const totalUnits = this.totalWeightedUnits;
+                    
+                    // Base value per 1.0 weighted unit
+                    const baseUnitValue = totalUnits > 0 ? pool / totalUnits : 0;
+
+                    return this.employees.map(emp => {
+                        const mult = this.roleMultipliers[emp.role] || 1.0;
+                        const hrs = Number(emp.hours) || 0;
+                        const weightedHours = hrs * mult;
+                        const payout = weightedHours * baseUnitValue;
+                        const hourlyRate = hrs > 0 ? payout / hrs : 0;
+
+                        return {
+                            id: emp.id,
+                            name: emp.name,
+                            role: emp.role,
+                            hours: hrs,
+                            payout: isNaN(payout) ? 0 : payout,
+                            hourlyRate: isNaN(hourlyRate) ? 0 : hourlyRate
+                        };
+                    });
+                },
+
+                formatCurrency(amount) {
+                    return '$' + (Number(amount) || 0).toFixed(2);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
