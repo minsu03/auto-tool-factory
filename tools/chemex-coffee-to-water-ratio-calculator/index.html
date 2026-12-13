@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemex Coffee-to-Water Ratio Calculator | Pour-Over Master Tool</title>
+    <meta name="description" content="Calculate the exact coffee beans and water needed for your Chemex. Features adjustable ratios, volume units in grams or ounces, and a precise 4-pour blooming guide.">
+    
+    <!-- Open Graph -->
+    <meta property="O:title" content="Chemex Coffee-to-Water Ratio Calculator">
+    <meta property="O:description" content="Get the perfect Chemex brew every time with precise bean-to-water ratios and a step-by-step 4-pour breakdown.">
+    <meta property="O:type" content="website">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        chemex: {
+                            50: '#fcfbfa',
+                            100: '#f5f2ed',
+                            200: '#e8e0d5',
+                            300: '#d4c7b5',
+                            600: '#8c7355',
+                            700: '#6e5941',
+                            800: '#544432',
+                            900: '#3d3124'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chemex-50 text-chemex-900 flex flex-col min-h-full font-sans antialiased">
+
+    <!-- Navigation Bar -->
+    <header class="bg-white border-b border-chemex-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-sm font-semibold text-chemex-700 hover:text-chemex-900 flex items-center gap-1 transition-colors">
+                <span>←</span> All Tools
+            </a>
+            <span class="text-xs tracking-wider uppercase font-bold text-chemex-600 bg-chemex-100 px-2.5 py-1 rounded-full">Pour-Over Suite</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tool Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-chemex-900 tracking-tight">Chemex Ratio Calculator</h1>
+            <p class="mt-2 text-chemex-700 text-sm sm:text-base max-w-lg mx-auto">Calculate your exact coffee grounds and water breakdown with our step-by-step 4-pour blooming guide.</p>
+        </div>
+
+        <!-- Calculator Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-chemex-200 p-6 sm:p-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Input Section -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-chemex-800 mb-2">Target Brewed Volume</label>
+                        <div class="flex gap-3">
+                            <input type="number" id="volumeInput" value="500" min="50" max="2000" step="10" 
+                                class="w-full bg-chemex-50 border border-chemex-300 rounded-xl px-4 py-3 text-lg font-bold text-chemex-900 focus:outline-none focus:ring-2 focus:ring-chemex-600 transition-all">
+                            <select id="unitInput" class="bg-chemex-100 border border-chemex-300 rounded-xl px-4 py-3 font-semibold text-chemex-800 focus:outline-none focus:ring-2 focus:ring-chemex-600 transition-all cursor-pointer">
+                                <option value="g">Grams (ml)</option>
+                                <option value="oz">Ounces (fl oz)</option>
+                                <option value="cups">Cups (US)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-bold text-chemex-800">Brew Strength Ratio</label>
+                            <span id="ratioDisplay" class="text-sm font-bold text-chemex-600 bg-chemex-100 px-2.5 py-0.5 rounded-md">1 : 16.6 (Golden)</span>
+                        </div>
+                        <input type="range" id="ratioInput" min="15" max="18" step="0.1" value="16.6" 
+                            class="w-full accent-chemex-700 cursor-pointer h-2 bg-chemex-200 rounded-lg">
+                        <div class="flex justify-between text-xs text-chemex-600 mt-1 font-medium">
+                            <span>1:15 (Stronger)</span>
+                            <span>1:16.6 (Golden)</span>
+                            <span>1:18 (Lighter)</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-chemex-200 bg-chemex-50 -mx-6 -mb-6 p-6 rounded-b-2xl">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-white p-3 rounded-xl border border-chemex-200">
+                                <span class="block text-xs font-semibold text-chemex-600 uppercase tracking-wider">Coffee Beans</span>
+                                <span id="coffeeOutput" class="text-2xl font-black text-chemex-900">30.1 g</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-chemex-200">
+                                <span class="block text-xs font-semibold text-chemex-600 uppercase tracking-wider">Total Water</span>
+                                <span id="waterOutput" class="text-2xl font-black text-chemex-900">500 g</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pour Breakdown Section -->
+                <div class="flex flex-col justify-between bg-chemex-50 rounded-xl p-6 border border-chemex-200">
+                    <div>
+                        <h3 class="text-base font-bold text-chemex-900 mb-1">Step-by-Step Pour Guide</h3>
+                        <p class="text-xs text-chemex-600 mb-4">Target cumulative scale weights for each stage of brewing.</p>
+                        
+                        <div class="space-y-3" id="pourSteps">
+                            <!-- Injected dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-chemex-200 text-xs text-chemex-700 font-medium flex items-center justify-between">
+                        <span>Total Brew Time: ~3:30 mins</span>
+                        <span class="text-chemex-600">Medium-Coarse Grind</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-8 w-full bg-chemex-100 border border-dashed border-chemex-300 rounded-2xl p-6 text-center text-chemex-600 text-sm">
+            Advertisement Space
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-chemex-200 p-6 sm:p-8 space-y-6 text-chemex-800">
+            <div>
+                <h2 class="text-2xl font-bold text-chemex-900 mb-3">How to Master Your Chemex Brew</h2>
+                <p class="text-chemex-700 leading-relaxed text-sm sm:text-base">
+                    The Chemex is legendary for producing an exceptionally clean, crisp cup of coffee due to its proprietary bonded paper filters, which trap most sediment and bitter oils. However, achieving perfection requires precision. Our Chemex coffee-to-water ratio calculator takes the guesswork out of your morning routine by balancing coffee mass against liquid output instantly.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-chemex-200">
+                <div>
+                    <h3 class="text-lg font-semibold text-chemex-900 mb-2">Key Features</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-sm text-chemex-700">
+                        <li><strong>Flexible Units:</strong> Input your target volume in grams (milliliters), ounces, or standard US cups.</li>
+                        <li><strong>Custom Ratios:</strong> Adjust freely between 1:15 (bold) and 1:18 (light), featuring the industry-standard 1:16.6 golden ratio.</li>
+                        <li><strong>Precision Pouring:</strong> Automated 4-pour breakdown ensures proper blooming and optimal extraction distribution.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-chemex-900 mb-2">Pro Chemex Tips</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-sm text-chemex-700">
+                        <li><strong>Filter Placement:</strong> Always place the thick, multi-layer side of the Chemex filter against the pouring spout.</li>
+                        <li><strong>Rinse Filter:</strong> Pour hot water through the filter to eliminate paper taste and pre-heat the glass vessel.</li>
+                        <li><strong>Water Temperature:</strong> Aim for water between 200°F–205°F (93°C–96°C) for ideal extraction.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-chemex-200">
+                <h3 class="text-lg font-semibold text-chemex-900 mb-4">Frequently Asked Questions</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold text-sm sm:text-base text-chemex-900">What is the best coffee-to-water ratio for a Chemex?</h4>
+                        <p class="text-xs sm:text-sm text-chemex-700 mt-1">The widely accepted golden ratio for Chemex is 1:16.6 (about 60 grams of coffee per 1000 grams of water), yielding a remarkably balanced, clean cup.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm sm:text-base text-chemex-900">Why is a blooming phase necessary?</h4>
+                        <p class="text-xs sm:text-sm text-chemex-700 mt-1">Blooming releases trapped carbon dioxide (CO2) from freshly roasted coffee beans, allowing water to penetrate the grounds evenly for superior extraction.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm sm:text-base text-chemex-900">What grind size should I use for a Chemex?</h4>
+                        <p class="text-xs sm:text-sm text-chemex-700 mt-1">Use a medium-coarse grind, resembling sea salt or rough sand. If your brew stalls or takes too long, grind coarser; if it runs too fast, grind finer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-chemex-200 py-6 text-center text-xs text-chemex-600 mt-12">
+        <p>&copy; <span id="currentYear"></span> Pour-Over Tools. Brew better coffee every day.</p>
+    </footer>
+
+    <!-- Client-Side Calculation Script -->
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const volumeInput = document.getElementById('volumeInput');
+        const unitInput = document.getElementById('unitInput');
+        const ratioInput = document.getElementById('ratioInput');
+        const ratioDisplay = document.getElementById('ratioDisplay');
+        const coffeeOutput = document.getElementById('coffeeOutput');
+        const waterOutput = document.getElementById('waterOutput');
+        const pourSteps = document.getElementById('pourSteps');
+
+        function calculate() {
+            let rawVolume = parseFloat(volumeInput.value) || 0;
+            const unit = unitInput.value;
+            const ratio = parseFloat(ratioInput.value);
+
+            // Convert volume to grams (ml) of water
+            let waterGrams = rawVolume;
+            if (unit === 'oz') {
+                waterGrams = rawVolume * 29.5735; // fluid oz to ml/grams
+            } else if (unit === 'cups') {
+                waterGrams = rawVolume * 240; // standard US cup in coffee brewing
+            }
+
+            // Calculate coffee beans needed in grams
+            const coffeeGrams = waterGrams / ratio;
+
+            // Update ratio badge text
+            if (Math.abs(ratio - 16.6) < 0.05) {
+                ratioDisplay.textContent = `1 : ${ratio.toFixed(1)} (Golden)`;
+            } else if (ratio < 16) {
+                ratioDisplay.textContent = `1 : ${ratio.toFixed(1)} (Strong)`;
+            } else {
+                ratioDisplay.textContent = `1 : ${ratio.toFixed(1)} (Light)`;
+            }
+
+            // Display main outputs
+            coffeeOutput.textContent = `${coffeeGrams.toFixed(1)} g`;
+            waterOutput.textContent = `${Math.round(waterGrams)} g`;
+
+            // Calculate 4-pour breakdown
+            // Step 1: Bloom (approx 2x coffee weight, min 45g or up to target bloom)
+            const bloomWater = Math.min(waterGrams * 0.20, Math.max(coffeeGrams * 2, 40));
+            
+            // Remaining water split into 3 equal pours
+            const remainingWater = waterGrams - bloomWater;
+            const pourIncrement = remainingWater / 3;
+
+            const step2Target = bloomWater + pourIncrement;
+            const step3Target = step2Target + pourIncrement;
+            const step4Target = waterGrams;
+
+            pourSteps.innerHTML = `
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-chemex-200">
+                    <div class="text-xs">
+                        <span class="font-bold text-chemex-900 block">1. Bloom Phase (0:00 - 0:45)</span>
+                        <span class="text-chemex-600">Saturate grounds, swirl gently</span>
+                    </div>
+                    <span class="font-mono font-bold text-sm text-chemex-800">${Math.round(bloomWater)} g</span>
+                </div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-chemex-200">
+                    <div class="text-xs">
+                        <span class="font-bold text-chemex-900 block">2. First Pour (0:45 - 1:15)</span>
+                        <span class="text-chemex-600">Spiral pour to center</span>
+                    </div>
+                    <span class="font-mono font-bold text-sm text-chemex-800">${Math.round(step2Target)} g</span>
+                </div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-chemex-200">
+                    <div class="text-xs">
+                        <span class="font-bold text-chemex-900 block">3. Second Pour (1:15 - 1:45)</span>
+                        <span class="text-chemex-600">Steady spiral to maintain level</span>
+                    </div>
+                    <span class="font-mono font-bold text-sm text-chemex-800">${Math.round(step3Target)} g</span>
+                </div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-chemex-200">
+                    <div class="text-xs">
+                        <span class="font-bold text-chemex-900 block">4. Final Pour (1:45 - 2:15)</span>
+                        <span class="text-chemex-600">Top off to target weight</span>
+                    </div>
+                    <span class="font-mono font-bold text-sm text-chemex-800">${Math.round(step4Target)} g</span>
+                </div>
+            `;
+        }
+
+        // Event Listeners
+        volumeInput.addEventListener('input', calculate);
+        unitInput.addEventListener('change', calculate);
+        ratioInput.addEventListener('input', calculate);
+
+        // Initial calculation on load
+        calculate();
+    </script>
+</body>
+</html>
