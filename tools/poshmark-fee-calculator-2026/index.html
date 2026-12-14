@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poshmark Fee Calculator 2026 - Instant Profit & Earnings Estimator</title>
+    <meta name="description" content="Calculate your exact Poshmark earnings, platform fees, and profit margins for 2026. Features updated flat $2.95 fee for items under $15 and 20% commission for $15+." />
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Poshmark Fee Calculator 2026 - Instant Profit Estimator">
+    <meta property="og:description" content="Accurately calculate Poshmark net earnings and profit margins with the updated 2026 fee structure. Free, instant, and easy to use.">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        posh: {
+                            DEFAULT: '#79001b',
+                            dark: '#580013',
+                            light: '#a31d34',
+                            bg: '#fbf8f8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full bg-slate-50 text-slate-800 flex flex-col justify-between font-sans antialiased">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 py-3 px-4 sm:px-8">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-slate-600 hover:text-posh transition flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                All Tools
+            </a>
+            <span class="text-xs font-semibold uppercase tracking-wider bg-posh/10 text-posh px-2.5 py-1 rounded-full">2026 Updated</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow py-8 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Tool Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Poshmark Fee Calculator 2026</h1>
+                <p class="mt-2 text-slate-600 max-w-xl mx-auto text-sm sm:text-base">Calculate your net earnings, Poshmark platform commission, and actual profit margin instantly with the latest fee structure.</p>
+            </div>
+
+            <!-- Calculator Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                
+                <!-- Inputs Section -->
+                <div class="md:col-span-6 space-y-5">
+                    <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">Item Details</h2>
+                    
+                    <!-- Listing Price -->
+                    <div>
+                        <label for="listingPrice" class="block text-sm font-medium text-slate-700 mb-1">Listing Price ($)</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">$</div>
+                            <input type="number" id="listingPrice" step="0.01" min="0" value="45.00" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-posh focus:border-posh text-slate-900 font-semibold text-lg transition">
+                        </div>
+                    </div>
+
+                    <!-- Item Cost -->
+                    <div>
+                        <label for="itemCost" class="block text-sm font-medium text-slate-700 mb-1">Item Cost / COGS ($)</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-medium">$</div>
+                            <input type="number" id="itemCost" step="0.01" min="0" value="10.00" class="block w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-posh focus:border-posh text-slate-900 font-semibold text-lg transition">
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">What you originally paid for the item (optional for profit calculation).</p>
+                    </div>
+
+                    <!-- Shipping Discount (Optional seller concession) -->
+                    <div>
+                        <label for="shippingDiscount" class="block text-sm font-medium text-slate-700 mb-1">Seller Shipping Discount</label>
+                        <select id="shippingDiscount" class="block w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-posh focus:border-posh text-slate-900 text-sm transition">
+                            <option value="0">None (Buyer pays full shipping)</option>
+                            <option value="1.50">Discount: $7.45 (Reduced to $5.95)</option>
+                            <option value="2.95">Discount: $7.45 (Reduced to $4.50)</option>
+                            <option value="4.95">Discount: $7.45 (Reduced to $2.50)</option>
+                            <option value="7.45">Free Shipping ($7.45 paid by seller)</option>
+                        </select>
+                        <p class="text-xs text-slate-500 mt-1">Cost absorbed by you if you offer discounted shipping to buyers.</p>
+                    </div>
+
+                    <!-- Notice Box -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-3.5 text-xs text-amber-800 flex items-start gap-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <div>
+                            <span class="font-semibold block mb-0.5">2026 Fee Structure Active</span>
+                            Sales under $15 incur a flat $2.95 fee. Sales of $15 or more incur a 20% commission fee.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="md:col-span-6 bg-slate-900 text-white rounded-xl p-6 sm:p-7 flex flex-col justify-between shadow-inner">
+                    <div>
+                        <h2 class="text-lg font-bold border-b border-slate-800 pb-2 mb-6 text-slate-200">Financial Breakdown</h2>
+                        
+                        <div class="space-y-4">
+                            <!-- Net Earnings -->
+                            <div class="flex justify-between items-center bg-slate-800/80 p-3.5 rounded-lg border border-slate-700">
+                                <span class="text-sm font-medium text-slate-300">Net Earnings</span>
+                                <span id="resNetEarnings" class="text-2xl font-black text-emerald-400">$26.05</span>
+                            </div>
+
+                            <!-- Net Profit -->
+                            <div class="flex justify-between items-center px-2">
+                                <span class="text-sm text-slate-400">Net Profit (after item cost)</span>
+                                <span id="resNetProfit" class="text-lg font-bold text-white">$16.05</span>
+                            </div>
+
+                            <!-- Platform Fee -->
+                            <div class="flex justify-between items-center px-2">
+                                <span id="feeLabel" class="text-sm text-slate-400">Poshmark Commission (20%)</span>
+                                <span id="resFee" class="text-base font-semibold text-rose-400">-$9.00</span>
+                            </div>
+
+                            <!-- Shipping Discount Cost -->
+                            <div class="flex justify-between items-center px-2">
+                                <span class="text-sm text-slate-400">Shipping Discount Paid</span>
+                                <span id="resShipping" class="text-base font-semibold text-rose-400">$0.00</span>
+                            </div>
+
+                            <!-- Profit Margin -->
+                            <div class="flex justify-between items-center px-2">
+                                <span class="text-sm text-slate-400">Profit Margin</span>
+                                <span id="resMargin" class="text-base font-semibold text-sky-400">35.7%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-800 text-center">
+                        <p class="text-xs text-slate-400">Calculated instantly according to official 2026 Poshmark guidelines.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- AD_SLOT -->
+            <div class="my-10 w-full bg-slate-100 border border-dashed border-slate-300 rounded-xl p-4 text-center text-slate-400 text-sm">
+                Advertisement Space
+            </div>
+
+            <!-- SEO & Informational Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6 text-slate-700 text-sm leading-relaxed">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 mb-3">How to Use the 2026 Poshmark Fee Calculator</h2>
+                    <p>
+                        Calculating your resale profits accurately is vital for building a sustainable business on Poshmark. Simply enter your anticipated <strong>Listing Price</strong> and your <strong>Item Cost (COGS)</strong>. If you decide to offer your buyer a shipping discount, select the appropriate concession option. Our calculator instantly factors in the updated 2026 fee model to reveal your exact net payout and true net profit in real time.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Key Features of This Tool</h3>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+                        <li><strong>Up-to-Date 2026 Rules:</strong> Automatically applies the flat $2.95 fee for sales under $15 or the standard 20% rate for sales of $15 and above.</li>
+                        <li><strong>Real-Time Calculations:</strong> Instantly updates numbers as you type or adjust dropdown values—no page reloads or submit buttons required.</li>
+                        <li><strong>Shipping Discount Integration:</strong> Easily account for partial or full shipping discounts offered to incentivize buyers.</li>
+                        <li><strong>Profit Margin Analysis:</strong> Understand your true return on investment (ROI) after subtracting your item acquisition costs.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Frequently Asked Questions (FAQ)</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-slate-900">1. What is the Poshmark commission structure for 2026?</h4>
+                            <p class="mt-1 text-slate-600">For sales under $15, Poshmark charges a flat fee of $2.95. For sales of $15 or more, Poshmark takes a flat 20% commission from the final listing price, while you keep the remaining 80%.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-slate-900">2. Who pays for shipping on Poshmark?</h4>
+                            <p class="mt-1 text-slate-600">By default, the buyer pays a standard flat shipping fee of $7.45 for up to 5 lbs. However, sellers can choose to offer discounted shipping or free shipping, which deducts the difference directly from the seller's net earnings.</p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-slate-900">3. Are there any listing or hidden fees?</h4>
+                            <p class="mt-1 text-slate-600">No. Listing items on Poshmark is completely free. Fees are only deducted automatically when your item successfully sells and ships to the buyer.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto px-4">
+            <p>&copy; 2026 Poshmark Fee Calculator. Independent tool designed to help resellers maximize profits.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        const listingPriceInput = document.getElementById('listingPrice');
+        const itemCostInput = document.getElementById('itemCost');
+        const shippingDiscountSelect = document.getElementById('shippingDiscount');
+
+        const resNetEarnings = document.getElementById('resNetEarnings');
+        const resNetProfit = document.getElementById('resNetProfit');
+        const resFee = document.getElementById('resFee');
+        const resShipping = document.getElementById('resShipping');
+        const resMargin = document.getElementById('resMargin');
+        const feeLabel = document.getElementById('feeLabel');
+
+        function calculateFees() {
+            const price = parseFloat(listingPriceInput.value) || 0;
+            const cost = parseFloat(itemCostInput.value) || 0;
+            const shippingDiscount = parseFloat(shippingDiscountSelect.value) || 0;
+
+            let platformFee = 0;
+            let feeDescription = '';
+
+            if (price < 15 && price > 0) {
+                platformFee = 2.95;
+                feeDescription = 'Poshmark Flat Fee (Under $15)';
+            } else {
+                platformFee = price * 0.20;
+                feeDescription = 'Poshmark Commission (20%)';
+            }
+
+            // Ensure fee doesn't exceed price
+            if (platformFee > price) {
+                platformFee = price;
+            }
+
+            const netEarnings = price - platformFee - shippingDiscount;
+            const netProfit = netEarnings - cost;
+            
+            // Profit margin based on listing price (or net earnings, standard is net profit / listing price or net earnings)
+            let margin = 0;
+            if (price > 0) {
+                margin = (netProfit / price) * 100;
+            }
+
+            // Update UI
+            feeLabel.textContent = feeDescription;
+            resNetEarnings.textContent = `$${netEarnings.toFixed(2)}`;
+            resNetProfit.textContent = `$${netProfit.toFixed(2)}`;
+            resFee.textContent = `-$${platformFee.toFixed(2)}`;
+            resShipping.textContent = shippingDiscount > 0 ? `-$${shippingDiscount.toFixed(2)}` : '$0.00';
+            resMargin.textContent = `${margin.toFixed(1)}%`;
+
+            // Color coding profit
+            if (netProfit < 0) {
+                resNetProfit.classList.remove('text-white');
+                resNetProfit.classList.add('text-rose-400');
+            } else {
+                resNetProfit.classList.remove('text-rose-400');
+                resNetProfit.classList.add('text-white');
+            }
+        }
+
+        // Event Listeners
+        listingPriceInput.addEventListener('input', calculateFees);
+        itemCostInput.addEventListener('input', calculateFees);
+        shippingDiscountSelect.addEventListener('change', calculateFees);
+
+        // Run on load
+        calculateFees();
+    </script>
+</body>
+</html>
