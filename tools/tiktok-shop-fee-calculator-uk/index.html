@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Shop Fee Calculator UK (2026) | Net Profit & Margin Tool</title>
+    <meta name="description" content="Calculate your exact net profit, TikTok Shop commission fees, shipping margins, and ROI instantly with our free UK TikTok Shop Fee Calculator for e-commerce sellers.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="TikTok Shop Fee Calculator UK | Net Profit & Margin Tool">
+    <meta property="og:description" content="Accurately calculate TikTok Shop UK selling fees, net payouts, profit margins, and ROI in real-time.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tiktok: {
+                            black: '#010101',
+                            pink: '#FE2C55',
+                            cyan: '#25F4EE',
+                            dark: '#121212',
+                            card: '#1E1E1E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col font-sans antialiased selection:bg-tiktok-pink selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-gray-800 bg-gray-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-gray-400 hover:text-white transition flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                All Tools
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="bg-tiktok-pink/10 text-tiktok-pink text-xs font-semibold px-2.5 py-1 rounded-full border border-tiktok-pink/20">UK Edition 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+        
+        <!-- Hero Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
+                TikTok Shop Fee Calculator <span class="text-tiktok-pink">UK</span>
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base">
+                Instantly calculate marketplace referral fees, transaction costs, net payouts, true profit margins, and ROI for your UK TikTok Shop products.
+            </p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Form Card -->
+            <div class="lg:col-span-6 bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg font-semibold mb-5 flex items-center gap-2 text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-tiktok-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    Product & Pricing Details
+                </h2>
+
+                <div class="space-y-4">
+                    <!-- Selling Price -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider mb-1">Item Selling Price (£)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex itemsord-center pointer-events-none text-gray-500">£</span>
+                            <input type="number" id="sellingPrice" value="24.99" step="0.01" min="0" 
+                                class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-8 pr-4 py-2.5 text-white focus:outline-none focus:border-tiktok-pink transition">
+                        </div>
+                    </div>
+
+                    <!-- Item Cost -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider mb-1">Item Cost / COGS (£)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">£</span>
+                            <input type="number" id="itemCost" value="6.50" step="0.01" min="0" 
+                                class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-8 pr-4 py-2.5 text-white focus:outline-none focus:border-tiktok-pink transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Shipping Charged to Buyer -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider mb-1">Shipping Charged (£)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">£</span>
+                                <input type="number" id="shippingCharged" value="2.99" step="0.01" min="0" 
+                                    class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-8 pr-4 py-2.5 text-white focus:outline-none focus:border-tiktok-pink transition">
+                            </div>
+                        </div>
+
+                        <!-- Actual Shipping Cost -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider mb-1">Actual Shipping Cost (£)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">£</span>
+                                <input type="number" id="shippingCost" value="3.50" step="0.01" min="0" 
+                                    class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-8 pr-4 py-2.5 text-white focus:outline-none focus:border-tiktok-pink transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TikTok Commission Rate -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider">TikTok Commission Rate (%)</label>
+                            <span id="commissionValLabel" class="text-xs text-tiktok-pink font-bold">5.0%</span>
+                        </div>
+                        <input type="range" id="commissionRate" min="0" max="15" step="0.5" value="5.0" 
+                            class="w-full accent-tiktok-pink bg-gray-950 cursor-pointer h-2 rounded-lg">
+                        <p class="text-[11px] text-gray-500 mt-1">Standard UK categories range from 5% to 6% + transaction fees.</p>
+                    </div>
+
+                    <!-- Additional Costs (VAT/Packaging) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider mb-1">Other Costs / Prep (£)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">£</span>
+                                <input type="number" id="otherCosts" value="0.50" step="0.01" min="0" 
+                                    class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-8 pr-4 py-2.5 text-white focus:outline-none focus:border-tiktok-pink transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-300 uppercase tracking-wider mb-1">VAT on Sale (%)</label>
+                            <input type="number" id="vatRate" value="20" step="1" min="0" max="20" 
+                                class="w-full bg-gray-950 border border-gray-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-tiktok-pink transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="lg:col-span-6 bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold mb-5 flex items-center gap-2 text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-tiktok-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        Financial Breakdown
+                    </h2>
+
+                    <!-- Primary Net Profit Display -->
+                    <div class="bg-gradient-to-br from-gray-950 to-gray-900 border border-gray-800 rounded-xl p-5 mb-6 text-center">
+                        <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold">Net Profit Per Sale</span>
+                        <div id="netProfitDisplay" class="text-4xl font-black text-emerald-400 my-1">£0.00</div>
+                        <div class="flex justify-center gap-4 text-xs text-gray-400 mt-2">
+                            <span>Margin: <strong id="marginDisplay" class="text-white">0%</strong></span>
+                            <span>•</span>
+                            <span>ROI: <strong id="roiDisplay" class="text-white">0%</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Breakdown Stats -->
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between py-2 border-b border-gray-800">
+                            <span class="text-gray-400">Total Order Revenue:</span>
+                            <span id="totalRevenue" class="font-medium text-white">£0.00</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-gray-800">
+                            <span class="text-gray-400">TikTok Referral Fee:</span>
+                            <span id="referralFee" class="font-medium text-red-400">£0.00</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-gray-800">
+                            <span class="text-gray-400">Estimated VAT Deduction:</span>
+                            <span id="vatAmount" class="font-medium text-red-400">£0.00</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-gray-800">
+                            <span class="text-gray-400">Net Marketplace Payout:</span>
+                            <span id="netPayout" class="font-medium text-tiktok-cyan">£0.00</span>
+                        </div>
+                        <div class="flex justify-between py-2 border-b border-gray-800">
+                            <span class="text-gray-400">Total Item & Shipping Outflow:</span>
+                            <span id="totalOutflow" class="font-medium text-red-400">£0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-800 text-xs text-gray-500 text-center">
+                    Calculations update instantly. Values are estimates based on standard UK TikTok Shop merchant terms.
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- AD_SLOT -->
+    <div class="max-w-4xl mx-auto px-4 my-8">
+        <div class="bg-gray-900 border border-dashed border-gray-800 rounded-xl p-6 text-center text-gray-500 text-xs">
+            Advertisement / Sponsored Placement
+        </div>
+    </div>
+
+    <!-- SEO Content Section -->
+    <section class="max-w-4xl mx-auto px-4 py-12 border-t border-gray-900 text-gray-300 text-sm leading-relaxed">
+        <h2 class="text-xl font-bold text-white mb-4">Mastering UK TikTok Shop Margins in 2026</h2>
+        <p class="mb-4">
+            Selling on TikTok Shop UK offers massive live-streaming and short-form video sales potential, but keeping track of marketplace commissions, transaction fees, shipping variances, and VAT can quickly eat into profit margins. Our dedicated <strong>TikTok Shop Fee Calculator UK</strong> helps e-commerce sellers accurately forecast unit economics before launching scaling campaigns.
+        </p>
+
+        <h3 class="text-base font-semibold text-white mt-6 mb-2">How to Use the Calculator</h3>
+        <ol class="list-decimal pl-5 space-y-1 mb-4 text-gray-400">
+            <li><strong>Item Selling Price:</strong> Enter the total price the customer pays for the product.</li>
+            <li><strong>Item Cost:</strong> Input your manufacturing or wholesale cost (COGS).</li>
+            <li><strong>Shipping:</strong> Specify what you charge the buyer alongside your actual fulfillment/courier cost.</li>
+            <li><strong>Commission Rate:</strong> Adjust the slider to match your specific product category's TikTok referral fee (typically around 5% to 6% in the UK).</li>
+        </ol>
+
+        <h3 class="text-base font-semibold text-white mt-6 mb-2">Key Features</h3>
+        <ul class="list-disc pl-5 space-y-1 mb-6 text-gray-400">
+            <li><strong>Real-Time Computation:</strong> Instantly inspect profits as you adjust pricing or supplier costs.</li>
+            <li><strong>Shipping Variance Handling:</strong> Accounts for discrepancies between shipping charged to buyers and actual courier expenses.</li>
+            <li><strong>ROI & Profit Margins:</strong> Automatically calculates return on investment and net margins to ensure healthy cash flow.</li>
+        </ul>
+
+        <h3 class="text-base font-semibold text-white mb-2">Frequently Asked Questions (FAQ)</h3>
+        
+        <div class="space-y-4 mt-4">
+            <div>
+                <h4 class="font-semibold text-white">What is the standard TikTok Shop commission fee in the UK?</h4>
+                <p class="text-gray-400 text-xs mt-1">TikTok Shop UK generally charges a referral commission fee between 5% and 6% of the total order value (including shipping paid by the buyer), depending on the specific retail category.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white">How is Net Payout calculated?</h4>
+                <p class="text-gray-400 text-xs mt-1">Net payout is your total order revenue minus TikTok's referral commission and applicable UK VAT deductions before subtracting your physical item and shipping expenses.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white">Does this calculator include VAT?</h4>
+                <p class="text-gray-400 text-xs mt-1">Yes, you can configure the standard UK VAT rate (e.g., 20%) to properly deduct tax obligations from your top-line revenue figures.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-900 bg-gray-950 py-6 text-center text-xs text-gray-500">
+        <p>&copy; 2026 TikTok Shop Fee Calculator UK. Built for UK E-commerce Sellers.</p>
+    </footer>
+
+    <!-- Client-side Calculation Script -->
+    <script>
+        const sellingPriceInput = document.getElementById('sellingPrice');
+        const itemCostInput = document.getElementById('itemCost');
+        const shippingChargedInput = document.getElementById('shippingCharged');
+        const shippingCostInput = document.getElementById('shippingCost');
+        const commissionRateInput = document.getElementById('commissionRate');
+        const commissionValLabel = document.getElementById('commissionValLabel');
+        const otherCostsInput = document.getElementById('otherCosts');
+        const vatRateInput = document.getElementById('vatRate');
+
+        const netProfitDisplay = document.getElementById('netProfitDisplay');
+        const marginDisplay = document.getElementById('marginDisplay');
+        const roiDisplay = document.getElementById('roiDisplay');
+        const totalRevenueEl = document.getElementById('totalRevenue');
+        const referralFeeEl = document.getElementById('referralFee');
+        const vatAmountEl = document.getElementById('vatAmount');
+        const netPayoutEl = document.getElementById('netPayout');
+        const totalOutflowEl = document.getElementById('totalOutflow');
+
+        function formatGBP(amount) {
+            return '£' + amount.toFixed(2);
+        }
+
+        function calculateFees() {
+            const sellingPrice = parseFloat(sellingPriceInput.value) || 0;
+            const itemCost = parseFloat(itemCostInput.value) || 0;
+            const shippingCharged = parseFloat(shippingChargedInput.value) || 0;
+            const shippingCost = parseFloat(shippingCostInput.value) || 0;
+            const commissionRate = parseFloat(commissionRateInput.value) || 0;
+            const otherCosts = parseFloat(otherCostsInput.value) || 0;
+            const vatRate = parseFloat(vatRateInput.value) || 0;
+
+            commissionValLabel.textContent = commissionRate.toFixed(1) + '%';
+
+            // Total revenue paid by customer
+            const totalRevenue = sellingPrice + shippingCharged;
+
+            // TikTok referral fee usually applies to item price + shipping charged
+            const referralFee = totalRevenue * (commissionRate / 100);
+
+            // Estimated VAT deduction from selling price (Gross to Net approximation)
+            // VAT = Selling Price * (VAT Rate / (100 + VAT Rate)) for VAT-inclusive UK pricing
+            const vatAmount = vatRate > 0 ? sellingPrice - (sellingPrice / (1 + (vatRate / 100))) : 0;
+
+            // Net payout from marketplace
+            const netPayout = totalRevenue - referralFee - vatAmount;
+
+            // Total cash outflow for seller (COGS + Actual Shipping + Other Costs)
+            const totalOutflow = itemCost + shippingCost + otherCosts;
+
+            // Net Profit
+            const netProfit = netPayout - totalOutflow;
+
+            // Profit Margin (%) = (Net Profit / Total Revenue) * 100
+            const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+
+            // ROI (%) = (Net Profit / Total Outflow) * 100
+            const roi = totalOutflow > 0 ? (netProfit / totalOutflow) * 100 : 0;
+
+            // Update DOM
+            netProfitDisplay.textContent = formatGBP(netProfit);
+            netProfitDisplay.className = `text-4xl font-black my-1 ${netProfit >= 0 ? 'text-emerald-400' : 'text-red-500'}`;
+            
+            marginDisplay.textContent = profitMargin.toFixed(1) + '%';
+            roiDisplay.textContent = roi.toFixed(1) + '%';
+
+            totalRevenueEl.textContent = formatGBP(totalRevenue);
+            referralFeeEl.textContent = '-' + formatGBP(referralFee);
+            vatAmountEl.textContent = '-' + formatGBP(vatAmount);
+            netPayoutEl.textContent = formatGBP(netPayout);
+            totalOutflowEl.textContent = '-' + formatGBP(totalOutflow);
+        }
+
+        // Event Listeners
+        [sellingPriceInput, itemCostInput, shippingChargedInput, shippingCostInput, commissionRateInput, otherCostsInput, vatRateInput].forEach(element => {
+            element.addEventListener('input', calculateFees);
+        });
+
+        // Initial calculation on load
+        calculateFees();
+    </script>
+</body>
+</html>
