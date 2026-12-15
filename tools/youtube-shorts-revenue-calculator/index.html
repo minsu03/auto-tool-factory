@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Shorts Revenue Calculator | Estimate Creator Earnings</title>
+    <meta name="description" content="Calculate your estimated YouTube Shorts revenue instantly based on views and realistic RPM rates. Free tool for creators to project daily, monthly, and yearly earnings.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="YouTube Shorts Revenue Calculator">
+    <meta property="og:description" content="Estimate your YouTube Shorts earnings based on views and RPM rates.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js for lightweight reactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 h-full flex flex-col font-sans antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                All Tools
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="bg-red-500/10 text-red-500 text-xs px-2.5 py-1 rounded-full font-semibold border border-red-500/20">Creator Economy</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Tool Wrapper -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8 md:py-12" x-data="shortsCalculator()">
+        
+        <!-- Hero Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-white">
+                YouTube Shorts Revenue <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-rose-400">Calculator</span>
+            </h1>
+            <p class="text-slate-400 text-sm md:text-base">
+                Estimate your potential YouTube Partner Program earnings from Shorts based on monthly views and regional RPM (Revenue Per Mille) rates.
+            </p>
+        </div>
+
+        <!-- Calculator Interface -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Controls (7 Cols) -->
+            <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+                <h2 class="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    Configure Metrics
+                </h2>
+
+                <!-- Monthly Views Input -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="monthlyViews" class="text-sm font-medium text-slate-300">Monthly Shorts Views</label>
+                        <span class="text-red-400 font-bold text-sm" x-text="formatNumber(views)"></span>
+                    </div>
+                    <input 
+                        type="range" 
+                        id="monthlyViews"
+                        min="10000" 
+                        max="50000000" 
+                        step="10000" 
+                        x-model.number="views" 
+                        class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-red-600">
+                    <div class="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>10K</span>
+                        <span>10M</span>
+                        <span>50M+</span>
+                    </div>
+                    <!-- Direct Numeric Input for Precision -->
+                    <div class="mt-3">
+                        <input 
+                            type="number" 
+                            x-model.number="views" 
+                            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500 transition-colors"
+                            placeholder="Enter exact views">
+                    </div>
+                </div>
+
+                <!-- Region / RPM Preset Selector -->
+                <div class="mb-6">
+                    <label class="text-sm font-medium text-slate-300 block mb-2">Target Region & Audience Tier</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <template x-for="region in regions" :key="region.name">
+                            <button 
+                                @click="selectedRegion = region"
+                                :class="selectedRegion.name === region.name ? 'border-red-500 bg-red-500/10 text-white' : 'border-slate-800 bg-slate-950/50 text-slate-400 hover:border-slate-700'"
+                                class="border rounded-xl p-3 text-left transition-all flex flex-col justify-between">
+                                <span class="text-xs font-semibold" x-text="region.name"></span>
+                                <span class="text-xs text-slate-500 mt-1" x-text="region.desc"></span>
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Custom RPM Slider -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="customRpm" class="text-sm font-medium text-slate-300">Estimated RPM (Per 1,000 Views)</label>
+                        <span class="text-emerald-400 font-bold text-sm" x-text="formatCurrency(rpm)"></span>
+                    </div>
+                    <input 
+                        type="range" 
+                        id="customRpm"
+                        min="0.01" 
+                        max="0.10" 
+                        step="0.005" 
+                        x-model.number="rpm" 
+                        class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+                    <div class="flex justify-between text-xs text-slate-500 mt-1">
+                        <span>$0.01 (Low)</span>
+                        <span>$0.05 (Avg)</span>
+                        <span>$0.10 (High)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Display Card (5 Cols) -->
+            <div class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-900/90 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-6">Estimated Payout</h2>
+                    
+                    <!-- Daily Breakdown -->
+                    <div class="mb-6 pb-6 border-b border-slate-800/80">
+                        <span class="text-xs text-slate-500 block mb-1">Estimated Daily Revenue</span>
+                        <div class="text-2xl font-bold text-white" x-text="formatCurrency(dailyRevenue)"></div>
+                    </div>
+
+                    <!-- Monthly Breakdown (Primary) -->
+                    <div class="mb-6 pb-6 border-b border-slate-800/80">
+                        <span class="text-xs text-slate-500 block mb-1">Estimated Monthly Revenue</span>
+                        <div class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300" x-text="formatCurrency(monthlyRevenue)"></div>
+                    </div>
+
+                    <!-- Yearly Breakdown -->
+                    <div>
+                        <span class="text-xs text-slate-500 block mb-1">Estimated Yearly Revenue (Run Rate)</span>
+                        <div class="text-2xl font-bold text-white" x-text="formatCurrency(yearlyRevenue)"></div>
+                    </div>
+                </div>
+
+                <!-- Creator Disclaimer Note -->
+                <div class="mt-8 pt-4 border-t border-slate-800/50 text-[11px] text-slate-500 leading-relaxed">
+                    * Note: Calculations assume standard 45% creator revenue share allocated after the Creator Pool distribution model. Actual earnings vary based on viewer demographics, niche, and ad engagement.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-12 w-full bg-slate-900/40 border border-dashed border-slate-800 rounded-2xl p-6 text-center text-slate-600 text-xs">
+            Advertisement Space
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="max-w-3xl mx-auto mt-16 text-slate-300 space-y-8">
+            <div>
+                <h2 class="text-2xl font-bold text-white mb-4">How to Use the YouTube Shorts Revenue Calculator</h2>
+                <p class="leading-relaxed text-sm text-slate-400">
+                    Estimating income from short-form video content can be tricky due to fluctuating RPM (Revenue Per Mille) rates. This calculator helps content creators project their potential earnings under the YouTube Partner Program (YPP). Simply adjust the slider to match your average monthly view count, select your primary viewer region tier, or manually fine-tune your RPM rate. The tool instantly calculates estimated daily, monthly, and annual earnings so you can plan your monetization strategy effectively.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-3">Key Features</h3>
+                <ul class="list-disc list-inside space-y-2 text-sm text-slate-400">
+                    <li><strong class="text-white">Real-Time Calculations:</strong> Instantly updates projections as you slide views or change RPM parameters.</li>
+                    <li><strong class="text-white">Geographic RPM Tiers:</strong> Preloaded with typical RPM benchmarks for Tier 1 regions (US, UK, CA) versus developing markets.</li>
+                    <li><strong class="text-white">Creator Pool Model Aware:</strong> Takes into account the unique monetization mechanics of YouTube Shorts ad revenue distribution.</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-3">Frequently Asked Questions</h3>
+                <div class="space-y-4 text-sm">
+                    <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl">
+                        <h4 class="font-semibold text-white mb-1">What is a good RPM for YouTube Shorts?</h4>
+                        <p class="text-slate-400">Typically, YouTube Shorts RPM ranges from $0.01 to $0.06, significantly lower than traditional long-form videos. High-paying niches (like finance and tech) targeting Tier-1 countries can occasionally push toward the higher end.</p>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl">
+                        <h4 class="font-semibold text-white mb-1">How does YouTube calculate Shorts revenue?</h4>
+                        <p class="text-slate-400">All revenue generated from ads viewed between Shorts in the Feed is pooled together. YouTube allocates a portion to creators based on their share of total views in each country, after which creators receive a 45% net share.</p>
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl">
+                        <h4 class="font-semibold text-white mb-1">What are the eligibility requirements for Shorts monetization?</h4>
+                        <p class="text-slate-400">Creators need at least 1,000 subscribers and 10 million valid public Shorts views within 90 days, or 1,000 subscribers with 4,000 valid public long-form watch hours over the past year.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-6 mt-12 bg-slate-950 text-center text-xs text-slate-500">
+        <p>&copy; <span x-text="new Date().getFullYear()"></span> YouTube Shorts Revenue Calculator. Built for independent creators.</p>
+    </footer>
+
+    <!-- Client-side Logic -->
+    <script>
+        function shortsCalculator() {
+            return {
+                views: 1000000,
+                rpm: 0.03,
+                regions: [
+                    { name: 'Tier 1 (US, UK, CA, AU)', rpm: 0.04, desc: 'High advertiser demand & purchasing power' },
+                    { name: 'Tier 2 (Western Europe)', rpm: 0.025, desc: 'Moderate RPMs across major European markets' },
+                    { name: 'Tier 3 (LATAM, Eastern EU)', rpm: 0.015, desc: 'Developing creator ecosystems' },
+                    { name: 'Tier 4 (Global / Mixed)', rpm: 0.01, desc: 'Massive volume, lower localized ad spend' }
+                ],
+                selectedRegion: { name: 'Tier 1 (US, UK, CA, AU)', rpm: 0.04, desc: 'High advertiser demand & purchasing power' },
+                
+                init() {
+                    // Watch region changes to update default RPM suggestion
+                    this.$watch('selectedRegion', (val) => {
+                        this.rpm = val.rpm;
+                    });
+                },
+
+                get monthlyRevenue() {
+                    return (this.views / 1000) * this.rpm;
+                },
+
+                get dailyRevenue() {
+                    return this.monthlyRevenue / 30;
+                },
+
+                get yearlyRevenue() {
+                    return this.monthlyRevenue * 12;
+                },
+
+                formatNumber(val) {
+                    return new Intl.NumberFormat().format(Math.round(val));
+                },
+
+                formatCurrency(val) {
+                    return new Intl.NumberFormat('en-US', {
+                        style: 'currency',
+                        currency: 'USD',
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }).format(val);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
