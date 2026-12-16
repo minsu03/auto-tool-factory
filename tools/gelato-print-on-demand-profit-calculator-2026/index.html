@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelato Print on Demand Profit Calculator (2026)</title>
+    <meta name="description" content="Calculate your exact net profit, profit margin, and break-even pricing for Etsy and Shopify stores using Gelato print-on-demand fulfillment with up-to-date 2026 fee structures.">
+    <meta property="OG:title" content="Gelato Print on Demand Profit Calculator (2026)">
+    <meta property="OG:description" content="Instantly calculate your POD margins, fees, and net profit for Gelato, Etsy, and Shopify.">
+    <meta property="OG:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gelato: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-sm font-semibold text-slate-600 hover:text-gelato-600 transition flex items-center gap-1">
+                <span>←</span> All Tools
+            </a>
+            <span class="text-xs font-medium uppercase tracking-wider px-2.5 py-1 bg-gelato-50 text-gelato-700 rounded-full">2026 Edition</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tool Title -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">Gelato Print on Demand Profit Calculator</h1>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm md:text-base">Calculate accurate net margins, transaction fees, and break-even targets for your Etsy and Shopify storefronts using Gelato fulfillment.</p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+            
+            <!-- Input Form Column -->
+            <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                
+                <!-- Platform Selector -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Sales Platform</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="btn-etsy" onclick="setPlatform('etsy')" class="py-2.5 px-4 rounded-xl border-2 font-medium text-sm transition flex items-center justify-center gap-2 border-gelato-600 bg-gelato-50 text-gelato-700">
+                            Etsy Store
+                        </button>
+                        <button type="button" id="btn-shopify" onclick="setPlatform('shopify')" class="py-2.5 px-4 rounded-xl border-2 font-medium text-sm transition flex items-center justify-center gap-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300">
+                            Shopify Store
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Retail Price -->
+                    <div>
+                        <label for="retail-price" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Retail Sale Price ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex itemsord text-slate-400">$</span>
+                            <input type="number" id="retail-price" value="29.99" step="0.01" min="0" oninput="calculate()" class="w-full pl-8 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-medium focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Shipping Charged to Customer -->
+                    <div>
+                        <label for="shipping-charged" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Shipping Charged ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                            <input type="number" id="shipping-charged" value="4.99" step="0.01" min="0" oninput="calculate()" class="w-full pl-8 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-medium focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Gelato Base Cost -->
+                    <div>
+                        <label for="gelato-cost" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Gelato Production Cost ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                            <input type="number" id="gelato-cost" value="11.50" step="0.01" min="0" oninput="calculate()" class="w-full pl-8 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-medium focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Gelato Shipping Cost -->
+                    <div>
+                        <label for="gelato-shipping" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Gelato Shipping Cost ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                            <input type="number" id="gelato-shipping" value="5.20" step="0.01" min="0" oninput="calculate()" class="w-full pl-8 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-medium focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Fee Customization Accordion/Toggles -->
+                <div class="border-t border-slate-100 pt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Marketplace & Payment Fees (2026 Standards)</span>
+                        <span id="platform-fee-label" class="text-xs text-gelato-700 font-medium">Etsy (6.5% + 3% + 25¢ + 20¢)</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="fee-pct" class="block text-xs text-slate-500 mb-1">Variable Fee (%)</label>
+                            <input type="number" id="fee-pct" value="9.5" step="0.1" min="0" oninput="calculate()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-medium text-sm focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                        </div>
+                        <div>
+                            <label for="fee-fixed" class="block text-xs text-slate-500 mb-1">Fixed Fee per Order ($)</label>
+                            <input type="number" id="fee-fixed" value="0.45" step="0.01" min="0" oninput="calculate()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-medium text-sm focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advertising / Optional Costs -->
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <div>
+                        <label for="ad-spend" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Est. Ad Spend / Sale ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">$</span>
+                            <input type="number" id="ad-spend" value="0.00" step="0.01" min="0" oninput="calculate()" class="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-medium text-sm focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="tax-rate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Sales Tax / VAT (%)</label>
+                        <input type="number" id="tax-rate" value="0.0" step="0.1" min="0" oninput="calculate()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-medium text-sm focus:ring-2 focus:ring-gelato-500 focus:bg-white outline-none transition">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Results Output Column -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                
+                <!-- Main Profit Card -->
+                <div class="bg-slate-900 text-white p-6 md:p-8 rounded-2xl shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-gelato-600 opacity-20 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">Net Profit Per Item</div>
+                        <div id="res-net-profit" class="text-4xl md:text-5xl font-black text-gelato-400 tracking-tight">$0.00</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 my-6 pt-6 border-t border-slate-800">
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-slate-400 font-medium">Profit Margin</div>
+                            <div id="res-margin" class="text-2xl font-bold text-white">0.0%</div>
+                        </div>
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-slate-400 font-medium">Break-Even Price</div>
+                            <div id="res-breakeven" class="text-2xl font-bold text-white">$0.00</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/80 rounded-xl p-3 text-xs text-slate-300 flex items-center justify-between">
+                        <span>Total Revenue (Item + Shipping):</span>
+                        <span id="res-total-rev" class="font-bold text-white">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Breakdown Itemized List -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 border-b border-slate-100 pb-2">Cost Breakdown</h3>
+                    
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Gelato Production + Shipping:</span>
+                        <span id="breakdown-gelato" class="font-semibold text-slate-800">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Platform & Processing Fees:</span>
+                        <span id="breakdown-fees" class="font-semibold text-slate-800">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Advertising & Taxes:</span>
+                        <span id="breakdown-extras" class="font-semibold text-slate-800">$0.00</span>
+                    </div>
+                    <div class="border-t border-slate-100 pt-2 flex justify-between text-sm">
+                        <span class="font-bold text-slate-700">Total Expenses:</span>
+                        <span id="breakdown-total-exp" class="font-bold text-rose-600">$0.00</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-12 w-full bg-slate-100 border border-slate-200 rounded-2xl p-6 text-center text-slate-400 text-sm">
+            Advertisement / Sponsor Space
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="bg-white rounded-2xl p-6 md:p-10 border border-slate-200 space-y-6 text-slate-600 text-sm md:text-base leading-relaxed">
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Mastering Print-on-Demand Unit Economics with Gelato</h2>
+            <p>Running a successful print-on-demand (POD) store on Etsy or Shopify requires precise tracking of production overheads, marketplace commissions, and shipping expenses. Gelato offers global localized fulfillment, reducing shipping distances and delivery times, but calculating exact profitability per listing can become complex when factoring in tiered marketplace commissions and payment gateway transaction fees.</p>
+
+            <h3 class="text-lg font-bold text-slate-900 pt-2">How to Use the Calculator</h3>
+            <p>Select your sales channel (Etsy or Shopify) to automatically populate standard baseline transaction rates for 2026. Input your retail price, the shipping fee charged to your customer, Gelato's base production cost, and your Gelato shipping fee. The tool updates instantly, displaying your exact net profit, overall profit margin percentage, and the minimum break-even retail price required to avoid losses.</p>
+
+            <h3 class="text-lg font-bold text-slate-900 pt-2">Key Features</h3>
+            <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Dynamic Platform Switching:</strong> Instantly toggle between Etsy and Shopify standard fee metrics.</li>
+                <li><strong>Break-Even Analysis:</strong> Instantly determine the precise retail price where net profit equals zero.</li>
+                <li><strong>Itemized Cost Breakdown:</strong> Clearly separate fulfillment costs, platform fees, and advertising overhead.</li>
+                <li><strong>Real-Time Calculations:</strong> Fully client-side JavaScript ensures instant feedback as you modify inputs.</li>
+            </ul>
+
+            <h3 class="text-lg font-bold text-slate-900 pt-2">Frequently Asked Questions</h3>
+            
+            <div class="space-y-4 pt-2">
+                <div>
+                    <h4 class="font-bold text-slate-800">What are the standard 2026 Etsy fees included in this tool?</h4>
+                    <p class="text-slate-600 mt-1">Etsy charges a 6.5% transaction fee on the total order amount (item price plus shipping charged), alongside a $0.20 listing renewal fee. Payment processing varies by country, typically averaging 3% + $0.25 per transaction. Combined variable fees default to roughly 9.5%.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800">How does Gelato shipping impact my profit margin?</h4>
+                    <p class="text-slate-600 mt-1">Gelato calculates shipping based on the destination country and product type. If you charge your customer a flat shipping rate that is lower than Gelato's actual shipping charge, the difference eats into your net profit unless factored into your base retail price.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800">Why is break-even pricing important for print-on-demand?</h4>
+                    <p class="text-slate-600 mt-1">The break-even retail price tells you the absolute minimum you must charge to cover production, fulfillment, and marketplace fees without losing money—vital when running promotional discounts or sales.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Gelato Print on Demand Profit Calculator. Designed for Etsy & Shopify Sellers.</p>
+    </footer>
+
+    <!-- Calculator Logic Script -->
+    <script>
+        let currentPlatform = 'etsy';
+
+        function setPlatform(platform) {
+            currentPlatform = platform;
+            const etsyBtn = document.getElementById('btn-etsy');
+            const shopifyBtn = document.getElementById('btn-shopify');
+            const feePctInput = document.getElementById('fee-pct');
+            const feeFixedInput = document.getElementById('fee-fixed');
+            const feeLabel = document.getElementById('platform-fee-label');
+
+            if (platform === 'etsy') {
+                etsyBtn.className = "py-2.5 px-4 rounded-xl border-2 font-medium text-sm transition flex items-center justify-center gap-2 border-gelato-600 bg-gelato-50 text-gelato-700";
+                shopifyBtn.className = "py-2.5 px-4 rounded-xl border-2 font-medium text-sm transition flex items-center justify-center gap-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300";
+                
+                feePctInput.value = 9.5; // 6.5% transaction + 3% payment processing
+                feeFixedInput.value = 0.45; // $0.20 listing + $0.25 payment fixed
+                feeLabel.textContent = "Etsy (6.5% + 3% + 25¢ + 20¢)";
+            } else {
+                shopifyBtn.className = "py-2.5 px-4 rounded-xl border-2 font-medium text-sm transition flex items-center justify-center gap-2 border-gelato-600 bg-gelato-50 text-gelato-700";
+                etsyBtn.className = "py-2.5 px-4 rounded-xl border-2 font-medium text-sm transition flex items-center justify-center gap-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300";
+                
+                feePctInput.value = 2.9; // Standard Shopify Payments rate
+                feeFixedInput.value = 0.30;
+                feeLabel.textContent = "Shopify (2.9% + 30¢)";
+            }
+            calculate();
+        }
+
+        function calculate() {
+            // Get input values
+            const retailPrice = parseFloat(document.getElementById('retail-price').value) || 0;
+            const shippingCharged = parseFloat(document.getElementById('shipping-charged').value) || 0;
+            const gelatoCost = parseFloat(document.getElementById('gelato-cost').value) || 0;
+            const gelatoShipping = parseFloat(document.getElementById('gelato-shipping').value) || 0;
+            const feePct = (parseFloat(document.getElementById('fee-pct').value) || 0) / 100;
+            const feeFixed = parseFloat(document.getElementById('fee-fixed').value) || 0;
+            const adSpend = parseFloat(document.getElementById('ad-spend').value) || 0;
+            const taxRate = (parseFloat(document.getElementById('tax-rate').value) || 0) / 100;
+
+            const totalRevenue = retailPrice + shippingCharged;
+            
+            // Platform fees typically apply to total order value (item + shipping) on Etsy
+            const platformFees = (totalRevenue * feePct) + feeFixed;
+            const productionExpenses = gelatoCost + gelatoShipping;
+            const taxes = retailPrice * taxRate;
+            
+            const totalExpenses = productionExpenses + platformFees + adSpend + taxes;
+            const netProfit = totalRevenue - totalExpenses;
+            
+            // Profit margin based on total revenue
+            const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+
+            // Break-even retail price calculation:
+            // Revenue = Retail + ShippingCharged
+            // Expenses = GelatoCost + GelatoShipping + (Retail + ShippingCharged)*FeePct + FeeFixed + AdSpend + Retail*TaxRate
+            // Setting NetProfit = 0 -> TotalRevenue = TotalExpenses
+            // Retail + ShippingCharged = GelatoCost + GelatoShipping + FeeFixed + AdSpend + (Retail + ShippingCharged)*FeePct + Retail*TaxRate
+            // Solving for Retail (assuming ShippingCharged remains constant or is part of revenue calculation):
+            // Let's calculate break-even retail price assuming shipping charged stays constant:
+            // Retail * (1 - FeePct - TaxRate) + ShippingCharged = GelatoCost + GelatoShipping + ShippingCharged * FeePct + FeeFixed + AdSpend
+            
+            let breakEvenRetail = 0;
+            const denom = (1 - feePct - taxRate);
+            if (denom > 0) {
+                const numerator = productionExpenses + (shippingCharged * feePct) + feeFixed + adSpend - shippingCharged;
+                breakEvenRetail = Math.max(0, numerator / denom);
+            }
+
+            // Update DOM
+            document.getElementById('res-net-profit').textContent = (netProfit < hline = "-") ? `-$${Math.abs(netProfit).toFixed(2)}` : `$${netProfit.toFixed(2)}`;
+            if (netProfit < 0) {
+                document.getElementById('res-net-profit').className = "text-4xl md:text-5xl font-black text-rose-400 tracking-tight";
+            } else {
+                document.getElementById('res-net-profit').className = "text-4xl md:text-5xl font-black text-gelato-400 tracking-tight";
+            }
+
+            document.getElementById('res-margin').textContent = `${profitMargin.toFixed(1)}%`;
+            document.getElementById('res-breakeven').textContent = `$${breakEvenRetail.toFixed(2)}`;
+            document.getElementById('res-total-rev').textContent = `$${totalRevenue.toFixed(2)}`;
+
+            document.getElementById('breakdown-gelato').textContent = `$${productionExpenses.toFixed(2)}`;
+            document.getElementById('breakdown-fees').textContent = `$${platformFees.toFixed(2)}`;
+            document.getElementById('breakdown-extras').textContent = `$${(adSpend + taxes).toFixed(2)}`;
+            document.getElementById('breakdown-total-exp').textContent = `$${totalExpenses.toFixed(2)}`;
+        }
+
+        // Run initial calculation on load
+        window.onload = calculate;
+    </script>
+</body>
+</html>
