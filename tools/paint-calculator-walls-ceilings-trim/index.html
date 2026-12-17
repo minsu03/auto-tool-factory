@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Paint Calculator - Estimate Gallons for Walls, Ceilings & Trim</title>
+    <meta name="description" content="Free room paint calculator. Instantly estimate exact gallons and cans needed for walls, ceilings, and trim based on precise room dimensions, doors, and windows.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Room Paint Calculator - Estimate Gallons for Walls, Ceilings & Trim">
+    <meta property="og:description" content="Calculate paint coverage for walls, ceilings, and trim instantly. Free, accurate, and easy to use.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors">
+                <span>←</span> All Tools
+            </a>
+            <span class="text-xs font-semibold tracking-wider text-slate-400 uppercase">Micro Web Tool</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 w-full flex-grow">
+        
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Room Paint Calculator</h1>
+            <p class="text-base text-slate-600">Accurately calculate how much paint you need for walls, ceilings, and trim. Factors in doors, windows, and multiple coats instantly.</p>
+        </div>
+
+        <!-- Interactive Calculator Tool Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Inputs Section (7 Cols) -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <h2 class="text-xl font-bold text-slate-800 mb-6 pb-2 border-b border-slate-100 flex items-center justify-between">
+                    <span>Room Dimensions & Openings</span>
+                    <button id="reset-btn" class="text-xs font-normal text-indigo-600 hover:text-indigo-800 underline">Reset Defaults</button>
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Unit Selector -->
+                    <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <label class="text-sm font-medium text-slate-700">Measurement Unit:</label>
+                        <div class="flex gap-2">
+                            <button type="button" id="unit-ft" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition-all" onclick="setUnit('ft')">Feet / Inches</button>
+                            <button type="button" id="unit-m" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 transition-all" onclick="setUnit('m')">Meters</button>
+                        </div>
+                    </div>
+
+                    <!-- Room Size Inputs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" id="label-length">Length (ft)</label>
+                            <input type="number" id="length" min="1" step="0.5" value="12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-800 font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" id="label-width">Width (ft)</label>
+                            <input type="number" id="width" min="1" step="0.5" value="10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-800 font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1" id="label-height">Height (ft)</label>
+                            <input type="number" id="height" min="1" step="0.5" value="9" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-800 font-medium">
+                        </div>
+                    </div>
+
+                    <!-- Openings (Doors & Windows) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Number of Doors</label>
+                            <input type="number" id="doors" min="0" step="1" value="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-800 font-medium">
+                            <span class="text-[11px] text-slate-400 mt-1 block">Standard door = 21 sq ft</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Number of Windows</label>
+                            <input type="number" id="windows" min="0" step="1" value="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-800 font-medium">
+                            <span class="text-[11px] text-slate-400 mt-1 block">Standard window = 15 sq ft</span>
+                        </div>
+                    </div>
+
+                    <!-- Project Specifications (Coats & Coverage) -->
+                    <div class="border-t border-slate-100 pt-6 space-y-4">
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Paint & Application Settings</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Wall Coats</label>
+                                <select id="wall-coats" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white text-slate-800 font-medium">
+                                    <option value="1">1 Coat</option>
+                                    <option value="2" selected>2 Coats (Standard)</option>
+                                    <option value="3">3 Coats</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Paint Ceiling?</label>
+                                <select id="paint-ceiling" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white text-slate-800 font-medium">
+                                    <option value="yes" selected>Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Paint Trim?</label>
+                                <select id="paint-trim" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all bg-white text-slate-800 font-medium">
+                                    <option value="yes" selected>Yes</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Wall Coverage (sq ft/gal)</label>
+                                <input type="number" id="coverage" min="200" max="600" step="10" value="375" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-800 font-medium">
+                                <span class="text-[11px] text-slate-400 mt-1 block">Standard range: 350 - 400 sq ft</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Trim Perimeter (Linear ft)</label>
+                                <input type="number" id="trim-linear" min="0" step="1" value="44" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-800 font-medium">
+                                <span class="text-[11px] text-slate-400 mt-1 block">Auto-calculated from room perimeter</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Main Result Card -->
+                <div class="bg-indigo-900 text-white rounded-2xl shadow-lg p-6 sm:p-8 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-indigo-800 rounded-full opacity-50 pointer-events-none"></div>
+                    
+                    <h3 class="text-sm font-semibold uppercase tracking-widest text-indigo-300 mb-2">Total Paint Estimate</h3>
+                    
+                    <div class="flex items-baseline gap-2 mb-6">
+                        <span id="res-total-gallons" class="text-5xl font-black tracking-tight">0.0</span>
+                        <span class="text-xl font-medium text-indigo-200">Gallons total</span>
+                    </div>
+
+                    <!-- Breakdown list -->
+                    <div class="space-y-3 border-t border-indigo-800/80 pt-5 text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-indigo-200">Walls Paint Needed:</span>
+                            <span id="res-wall-gallons" class="font-bold">0.0 gal (0 cans)</span>
+                        </div>
+                        <div class="flex justify-between items-center" id="row-ceiling-res">
+                            <span class="text-indigo-200">Ceiling Paint Needed:</span>
+                            <span id="res-ceiling-gallons" class="font-bold">0.0 gal (0 cans)</span>
+                        </div>
+                        <div class="flex justify-between items-center" id="row-trim-res">
+                            <span class="text-indigo-200">Trim Paint Needed:</span>
+                            <span id="res-trim-gallons" class="font-bold">0.0 gal (0 cans)</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-indigo-800/80 text-xs text-indigo-300 flex items-center justify-between">
+                        <span>Recommended Purchase:</span>
+                        <span id="res-cans-text" class="font-semibold text-white">0 Gallon Cans + 0 Quart Cans</span>
+                    </div>
+                </div>
+
+                <!-- Surface Area Breakdown Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                    <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4">Surface Area Breakdown</h4>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Gross Wall Area:</span>
+                            <span id="res-gross-walls" class="font-semibold text-slate-800">0 sq ft</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Openings (Doors/Windows):</span>
+                            <span id="res-openings" class="font-semibold text-slate-800">-0 sq ft</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-100">
+                            <span class="text-slate-600">Net Wall Paint Area:</span>
+                            <span id="res-net-walls" class="font-semibold text-indigo-600">0 sq ft</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-slate-100" id="row-ceiling-area">
+                            <span class="text-slate-600">Ceiling Area:</span>
+                            <span id="res-ceiling-area" class="font-semibold text-slate-800">0 sq ft</span>
+                        </div>
+                        <div class="flex justify-between py-1.5" id="row-trim-area">
+                            <span class="text-slate-600">Trim Area (Est.):</span>
+                            <span id="res-trim-area" class="font-semibold text-slate-800">0 sq ft</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-12 w-full bg-slate-200/60 border border-slate-300/60 rounded-2xl p-6 text-center text-slate-500 text-sm">
+            Advertisement / Sponsor Space
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-10 space-y-8 text-slate-600 leading-relaxed">
+            
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 tracking-tight mb-3">How to Use the Room Paint Calculator</h2>
+                <p>
+                    Estimating paint for a room has never been easier. Simply input your room's length, width, and height into the calculator above. Enter the number of doors and windows so the tool can automatically subtract their square footage from the gross wall area. Choose your preferred number of coats (two coats are standard for optimal coverage), and select whether you are painting the ceiling and trim. The tool instantly computes exact gallon requirements, individual paint cans to buy, and detailed surface area breakdowns.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Key Features</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-sm">
+                        <li><strong>Multi-Surface Support:</strong> Calculate walls, ceilings, and trim independently.</li>
+                        <li><strong>Precise Deductions:</strong> Accounts for standard door and window square footage.</li>
+                        <li><strong>Unit Flexibility:</strong> Toggle seamlessly between Imperial (Feet/Inches) and Metric (Meters).</li>
+                        <li><strong>Smart Can Rounding:</strong> Suggests exact gallon and quart combinations to prevent overbuying.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Standard Paint Coverage Rules</h3>
+                    <p class="text-sm">
+                        Most high-quality latex wall paints cover approximately 350 to 400 square feet per gallon. Ceilings typically require standard flat ceiling paint at a similar coverage rate, while trim paint is calculated using linear footage estimates (assuming standard 3 to 4-inch baseboards and moldings).
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-100">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions (FAQ)</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-slate-800 text-sm mb-1">Should I buy extra paint for touch-ups?</h4>
+                        <p class="text-sm">Yes, our calculator rounds up fractional requirements into sensible retail can sizes, but it is always wise to keep about half a quart to a full gallon extra stored in an airtight container for future touch-ups.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-800 text-sm mb-1">How many coats of paint do I actually need?</h4>
+                        <p class="text-sm">Two coats are standard for most interior painting projects, especially when changing wall colors or covering lighter shades over darker primers. One coat may suffice only if refreshing the exact same color.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-800 text-sm mb-1">How are doors and windows factored into the wall area?</h4>
+                        <p class="text-sm">Standard interior doors are estimated at roughly 21 square feet (3ft x 7ft) and standard windows at roughly 15 square feet (3ft x 5ft). These totals are automatically subtracted from your gross wall perimeter area.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400">
+        <p>&copy; <span id="current-year"></span> Room Paint Calculator. Client-side utility for estimation purposes.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let currentUnit = 'ft';
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        function setUnit(unit) {
+            currentUnit = unit;
+            const btnFt = document.getElementById('unit-ft');
+            const btnM = document.getElementById('unit-m');
+            const lenLabel = document.getElementById('label-length');
+            const widLabel = document.getElementById('label-width');
+            const hgtLabel = document.getElementById('label-height');
+
+            const lenInput = document.getElementById('length');
+            const widInput = document.getElementById('width');
+            const hgtInput = document.getElementById('height');
+
+            if (unit === 'ft') {
+                btnFt.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition-all";
+                btnM.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 transition-all";
+                
+                lenLabel.textContent = "Length (ft)";
+                widLabel.textContent = "Width (ft)";
+                hgtLabel.textContent = "Height (ft)";
+
+                // Convert meters to ft roughly if switched
+                lenInput.value = (parseFloat(lenInput.value) * 3.28084).toFixed(1);
+                widInput.value = (parseFloat(widInput.value) * 3.28084).toFixed(1);
+                hgtInput.value = (parseFloat(hgtInput.value) * 3.28084).toFixed(1);
+            } else {
+                btnM.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition-all";
+                btnFt.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 transition-all";
+                
+                lenLabel.textContent = "Length (m)";
+                widLabel.textContent = "Width (m)";
+                hgtLabel.textContent = "Height (m)";
+
+                // Convert ft to meters roughly if switched
+                lenInput.value = (parseFloat(lenInput.value) / 3.28084).toFixed(1);
+                widInput.value = (parseFloat(widInput.value) / 3.28084).toFixed(1);
+                hgtInput.value = (parseFloat(hgtInput.value) / 3.28084).toFixed(1);
+            }
+            calculatePaint();
+        }
+
+        // Auto-update trim linear feet when length/width change unless user manually overrode
+        let manualTrimOverride = false;
+        document.getElementById('trim-linear').addEventListener('input', () => {
+            manualTrimOverride = true;
+        });
+
+        function calculatePaint() {
+            let length = parseFloat(document.getElementById('length').value) || 0;
+            let width = parseFloat(document.getElementById('width').value) || 0;
+            let height = parseFloat(document.getElementById('height').value) || 0;
+
+            // Convert to feet internally for calculation if unit is meters
+            let multiplier = currentUnit === 'm' ? 3.28084 : 1.0;
+            let lenFt = length * multiplier;
+            let widFt = width * multiplier;
+            let hgtFt = height * multiplier;
+
+            let doors = parseInt(document.getElementById('doors').value) || 0;
+            let windows = parseInt(document.getElementById('windows').value) || 0;
+            let wallCoats = parseInt(document.getElementById('wall-coats').value) || 2;
+            let paintCeiling = document.getElementById('paint-ceiling').value === 'yes';
+            let paintTrim = document.getElementById('paint-trim').value === 'yes';
+            let coverage = parseFloat(document.getElementById('coverage').value) || 350;
+
+            // Perimeter & Areas in sq ft
+            let perimeterFt = 2 * (lenFt + widFt);
+            if (!manualTrimOverride) {
+                document.getElementById('trim-linear').value = currentUnit === 'm' ? (perimeterFt / 3.28084).toFixed(0) : perimeterFt.toFixed(0);
+            }
+            let trimLinearFt = parseFloat(document.getElementById('trim-linear').value) || perimeterFt;
+            if (currentUnit === 'm') trimLinearFt *= 3.28084;
+
+            let grossWallArea = perimeterFt * hgtFt;
+            let openingsArea = (doors * 21) + (windows * 15); // standard door 21 sqft, window 15 sqft
+            let netWallArea = Math.max(0, grossWallArea - openingsArea);
+            let totalWallPaintArea = netWallArea * wallCoats;
+
+            let ceilingArea = lenFt * widFt;
+            let ceilingPaintArea = paintCeiling ? ceilingArea : 0; // 1 coat standard for ceiling unless specified, let's assume 1 standard coat or same coats as wall? Usually 1-2 coats ceiling paint. Let's calculate 1 coat ceiling.
+
+            // Trim area calculation (approx 0.33 sq ft per linear foot for standard 4-inch baseboard/trim)
+            let trimArea = trimLinearFt * 0.33 * wallCoats;
+            let trimPaintArea = paintTrim ? trimArea : 0;
+
+            // Gallons needed (Coverage default ~350-400 sq ft per gal)
+            let wallGallons = totalWallPaintArea / coverage;
+            let ceilingGallons = ceilingPaintArea / coverage; // ceiling paint coverage ~350 sqft/gal
+            let trimGallons = trimPaintArea / 350; // trim paint
+
+            let totalGallons = wallGallons + ceilingGallons + trimGallons;
+
+            // Display areas
+            document.getElementById('res-gross-walls').textContent = `${grossWallArea.toFixed(1)} sq ft`;
+            document.getElementById('res-openings').textContent = `-${openingsArea.toFixed(1)} sq ft`;
+            document.getElementById('res-net-walls').textContent = `${netWallArea.toFixed(1)} sq ft`;
+            document.getElementById('res-ceiling-area').textContent = `${ceilingArea.toFixed(1)} sq ft`;
+            document.getElementById('res-trim-area').textContent = `${(trimLinearFt * 0.33).toFixed(1)} sq ft`;
+
+            // Toggle visibility of rows
+            document.getElementById('row-ceiling-res').style.display = paintCeiling ? 'flex' : 'none';
+            document.getElementById('row-ceiling-area').style.display = paintCeiling ? 'flex' : 'none';
+            document.getElementById('row-trim-res').style.display = paintTrim ? 'flex' : 'none';
+            document.getElementById('row-trim-area').style.display = paintTrim ? 'flex' : 'none';
+
+            // Gallon counts & Cans breakdown
+            document.getElementById('res-total-gallons').textContent = totalGallons.toFixed(1);
+            
+            let wallCanInfo = getCanBreakdown(wallGallons);
+            let ceilingCanInfo = paintCeiling ? getCanBreakdown(ceilingGallons) : {g:0, q:0};
+            let trimCanInfo = paintTrim ? getCanBreakdown(trimGallons) : {g:0, q:0};
+
+            document.getElementById('res-wall-gallons').textContent = `${wallGallons.toFixed(2)} gal (${wallCanInfo.text})` ;
+            document.getElementById('res-ceiling-gallons').textContent = paintCeiling ? `${ceilingGallons.toFixed(2)} gal (${ceilingCanInfo.text})` : 'N/A';
+            document.getElementById('res-trim-gallons').textContent = paintTrim ? `${trimGallons.toFixed(2)} gal (${trimCanInfo.text})` : 'N/A';
+
+            let totalCansG = wallCanInfo.g + ceilingCanInfo.g + trimCanInfo.g;
+            let totalCansQ = wallCanInfo.q + ceilingCanInfo.q + trimCanInfo.q;
+            if (totalCansQ >= 4) {
+                totalCansG += Math.floor(totalCansQ / 4);
+                totalCansQ = totalCansQ % 4;
+            }
+            document.getElementById('res-cans-text').textContent = `${totalCansG} Gallon Can(s) + ${totalCansQ} Quart Can(s)`;
+        }
+
+        function getCanBreakdown(gallons) {
+            if (gallons <= 0) return { g: 0, q: 0, text: '0 cans' };
+            let fullGallons = Math.floor(gallons);
+            let remainder = gallons - fullGallons;
+            let quarts = 0;
+            if (remainder > 0 && remainder <= 0.25) {
+                quarts = 1;
+            } else if (remainder > 0.25 && remainder <= 0.50) {
+                quarts = 2;
+            } else if (remainder > 0.50 && remainder <= 0.75) {
+                quarts = 3;
+            } else if (remainder > 0.75) {
+                fullGallons += 1;
+            }
+
+            let textArr = [];
+            if (fullGallons > 0) textArr.push(`${fullGallons} gal`);
+            if (quarts > 0) textArr.push(`${quarts} qt`);
+            return { g: fullGallons, q: quarts, text: textArr.join(' + ') || '1 qt' };
+        }
+
+        // Reset button
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            currentUnit = 'ft';
+            document.getElementById('unit-ft').className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition-all";
+            document.getElementById('unit-m').className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 transition-all";
+            document.getElementById('label-length').textContent = "Length (ft)";
+            document.getElementById('label-width').textContent = "Width (ft)";
+            document.getElementById('label-height').textContent = "Height (ft)";
+            
+            document.getElementById('length').value = 12;
+            document.getElementById('width').value = 10;
+            document.getElementById('height').value = 9;
+            document.getElementById('doors').value = 1;
+            document.getElementById('windows').value = 2;
+            document.getElementById('wall-coats').value = 2;
+            document.getElementById('paint-ceiling').value = 'yes';
+            document.getElementById('paint-trim').value = 'yes';
+            document.getElementById('coverage').value = 375;
+            manualTrimOverride = false;
+            
+            calculatePaint();
+        });
+
+        // Event listeners for live calculation
+        const allInputs = document.querySelectorAll('input, select');
+        allInputs.forEach(input => {
+            input.addEventListener('input', calculatePaint);
+            input.addEventListener('change', calculatePaint);
+        });
+
+        // Initial calculation on load
+        window.addEventListener('DOMContentLoaded', calculatePaint);
+    </script>
+
+</body>
+</html>
