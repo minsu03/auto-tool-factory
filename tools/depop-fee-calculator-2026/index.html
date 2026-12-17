@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depop Fee Calculator 2026 | Calculate Net Profit & Margins</title>
+    <meta name="description" content="Free 2026 Depop Fee Calculator. Instantly calculate Depop selling fees, payment processing fees, boosted item costs, and exact net profit for your listings.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Depop Fee Calculator 2026 | Calculate Net Profit & Margins">
+    <meta property="og:description" content="Instantly calculate Depop marketplace fees, processing fees, and net profit with the updated 2026 fee structures.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/depop-fee-calculator-2026">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        depopRed: '#FF2200',
+                        depopDark: '#121212',
+                        depopLight: '#F9F8F6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-depopLight text-depopDark font-sans antialiased min-h-full flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full bg-white border-b border-gray-200 py-3 px-6 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <a href="/" class="text-sm font-semibold text-gray-600 hover:text-depopRed transition flex items-center gap-2">
+                &larr; All Tools
+            </a>
+            <span class="text-xs font-bold uppercase tracking-wider bg-depopRed/10 text-depopRed px-2.5 py-1 rounded-full">
+                2026 Updated Fee Structure
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tool Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-depopDark mb-2">
+                Depop Fee Calculator <span class="text-depopRed">2026</span>
+            </h1>
+            <p class="text-gray-600 text-sm sm:text-base max-w-xl mx-auto">
+                Accurately calculate your Depop selling fees, payment processing charges, net earnings, and overall profit margin instantly.
+            </p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Form Section (7 Cols) -->
+            <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-200">
+                <h2 class="text-lg font-bold text-depopDark mb-5 pb-3 border-b border-gray-100 flex items-center justify-between">
+                    <span>Item & Pricing Details</span>
+                    <button id="resetBtn" type="button" class="text-xs text-gray-400 hover:text-depopRed font-normal transition">Reset</button>
+                </h2>
+
+                <div class="space-y-4">
+                    <!-- Listing Price -->
+                    <div>
+                        <label for="listingPrice" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1">Item Listing Price ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 font-medium">$</span>
+                            <input type="number" id="listingPrice" step="0.01" min="0" value="25.00" 
+                                class="w-full pl-8 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-depopRed focus:border-depopRed outline-none font-semibold text-depopDark transition">
+                        </div>
+                    </div>
+
+                    <!-- Shipping Charged to Buyer -->
+                    <div>
+                        <label for="shippingCharged" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1">Shipping Charged to Buyer ($)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 font-medium">$</span>
+                            <input type="number" id="shippingCharged" step="0.01" min="0" value="5.00" 
+                                class="w-full pl-8 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-depopRed focus:border-depopRed outline-none font-semibold text-depopDark transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Item Cost -->
+                        <div>
+                            <label for="itemCost" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1">Item Cost / COGS ($)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 font-medium">$</span>
+                                <input type="number" id="itemCost" step="0.01" min="0" value="5.00" 
+                                    class="w-full pl-8 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-depopRed focus:border-depopRed outline-none font-semibold text-depopDark transition">
+                            </div>
+                        </div>
+
+                        <!-- Actual Shipping Cost -->
+                        <div>
+                            <label for="shippingCost" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1">Actual Shipping Paid ($)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 font-medium">$</span>
+                                <input type="number" id="shippingCost" step="0.01" min="0" value="5.00" 
+                                    class="w-full pl-8 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl focus:ring-2 focus:ring-depopRed focus:border-depopRed outline-none font-semibold text-depopDark transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Boosted Item Toggle & Percentage -->
+                    <div class="pt-2 border-t border-gray-100">
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="isBoosted" class="text-xs font-semibold uppercase tracking-wider text-gray-600 flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="isBoosted" class="w-4 h-4 text-depopRed rounded border-gray-300 focus:ring-depopRed">
+                                Boosted Listing
+                            </label>
+                            <span id="boostRateDisplay" class="text-xs font-bold text-depopRed bg-depopRed/10 px-2 py-0.5 rounded">8% fee</span>
+                        </div>
+                        <div id="boostContainer" class="hidden transition-all">
+                            <select id="boostPercentage" class="w-full py-2 px-3 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-depopRed focus:border-depopRed outline-none">
+                                <option value="8" selected>Standard Boost (8%)</option>
+                                <option value="10">High Visibility Boost (10%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (5 Cols) -->
+            <div class="lg:col-span-5 bg-depopDark text-white p-6 sm:p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4 pb-2 border-b border-gray-800">
+                        Profit Breakdown (2026)
+                    </h2>
+
+                    <!-- Net Profit Highlight -->
+                    <div class="bg-white/5 p-4 rounded-xl border border-white/10 mb-6 text-center">
+                        <span class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Net Payout / Profit</span>
+                        <span id="netProfitDisplay" class="text-4xl font-black text-emerald-400">$0.00</span>
+                        <div class="mt-2 flex items-center justify-center gap-2">
+                            <span class="text-xs text-gray-400">Margin:</span>
+                            <span id="profitMarginDisplay" class="text-sm font-bold text-white bg-white/10 px-2.5 py-0.5 rounded-full">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Fee Breakdown List -->
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between items-center text-gray-300">
+                            <span>Total Buyer Payment:</span>
+                            <span id="totalBuyerPayment" class="font-semibold text-white">$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-gray-300">
+                            <span>Depop Selling Fee (10%):</span>
+                            <span id="sellingFeeDisplay" class="font-semibold text-red-450 text-red-400">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-gray-300">
+                            <span>Payment Processing (~3.3% + $0.45):</span>
+                            <span id="processingFeeDisplay" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                        <div id="boostFeeRow" class="hidden justify-between items-center text-gray-300">
+                            <span>Boosted Listing Fee:</span>
+                            <span id="boostFeeDisplay" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-gray-300 pt-2 border-t border-gray-800">
+                            <span>Total Deductions:</span>
+                            <span id="totalFeesDisplay" class="font-semibold text-red-400">-$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-gray-800 text-center">
+                    <p class="text-[11px] text-gray-400">
+                        Calculations use Depop's standard marketplace fee structure including payment gateway standards.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- AD_SLOT -->
+    <div class="max-w-5xl mx-auto px-4 my-6 w-full">
+        <div class="w-full bg-gray-100 border border-dashed border-gray-300 rounded-xl p-4 text-center text-xs text-gray-400 uppercase tracking-widest">
+            Advertisement Space
+        </div>
+    </div>
+
+    <!-- SEO Content & FAQ Section -->
+    <section class="bg-white border-t border-gray-200 py-12 px-4">
+        <div class="max-w-4xl mx-auto space-y-8">
+            
+            <div>
+                <h2 class="text-2xl font-bold text-depopDark mb-3">Understanding the 2026 Depop Fee Structure</h2>
+                <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                    Selling vintage, streetwear, and second-hand fashion on Depop requires precision pricing to ensure profitability. The platform operates on a marketplace model where sellers pay a standard marketplace percentage on the total item price plus shipping charged to the buyer, alongside secure payment processing fees. Furthermore, sellers who leverage Depop’s optional Boosted Items feature incur an additional promotional percentage when items sell through a boosted click.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-depopLight p-5 rounded-xl border border-gray-200">
+                    <h3 class="font-bold text-depopDark mb-2 text-sm uppercase tracking-wider">How to Use This Tool</h3>
+                    <ol class="text-sm text-gray-600 space-y-1.5 list-decimal list-inside">
+                        <li>Enter your target item listing price.</li>
+                        <li>Input any shipping fees charged directly to the buyer.</li>
+                        <li>Enter your item cost (COGS) and actual shipping expenses paid.</li>
+                        <li>Toggle "Boosted Listing" if applicable to include promotion rates. View profit instantly.</li>
+                    </ol>
+                </div>
+                
+                <div class="bg-depopLight p-5 rounded-xl border border-gray-200">
+                    <h3 class="font-bold text-depopDark mb-2 text-sm uppercase tracking-wider">Key Features</h3>
+                    <ul class="text-sm text-gray-600 space-y-1.5 list-disc list-inside">
+                        <li>Real-time client-side calculations with zero lag.</li>
+                        <li>Accurate payment gateway processing integration.</li>
+                        <li>Net profit &amp; margin percentage tracking.</li>
+                        <li>Optional 8% or 10% Depop Boost calculation.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="pt-6 border-t border-gray-100">
+                <h3 class="text-xl font-bold text-depopDark mb-4">Frequently Asked Questions</h3>
+                <div class="space-y-4 text-sm">
+                    <div class="bg-gray-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-depopDark mb-1">What are the standard Depop selling fees?</h4>
+                        <p class="text-gray-600">Depop charges a standard marketplace selling fee of 10% on the total transaction amount (including the listing price and shipping charged to the buyer).</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-depopDark mb-1">How does payment processing work on Depop?</h4>
+                        <p class="text-gray-600">Payment processing fees cover secure checkout methods (like Depop Payments or PayPal). This is typically structured around 3.3% plus $0.45 per transaction.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl">
+                        <h4 class="font-semibold text-depopDark mb-1">Are boosted listing fees refundable if an item is returned?</h4>
+                        <p class="text-gray-600">Boosted listing fees follow Depop’s standard refund and cancellation policies. Check current Depop Seller Hub guidelines for precise return fee handling.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 px-4 text-center text-xs text-gray-500">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Depop Fee Calculator. Independent tool for informational use.</p>
+            <p class="text-gray-400">Not officially affiliated with Depop Ltd.</p>
+        </div>
+    </footer>
+
+    <!-- Client-Side Calculation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const listingPriceInput = document.getElementById('listingPrice');
+            const shippingChargedInput = document.getElementById('shippingCharged');
+            const itemCostInput = document.getElementById('itemCost');
+            const shippingCostInput = document.getElementById('shippingCost');
+            
+            const isBoostedCheckbox = document.getElementById('isBoosted');
+            const boostContainer = document.getElementById('boostContainer');
+            const boostPercentageSelect = document.getElementById('boostPercentage');
+            const boostFeeRow = document.getElementById('boostFeeRow');
+            const boostFeeDisplay = document.getElementById('boostFeeDisplay');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Results UI Elements
+            const netProfitDisplay = document.getElementById('netProfitDisplay');
+            const profitMarginDisplay = document.getElementById('profitMarginDisplay');
+            const totalBuyerPayment = document.getElementById('totalBuyerPayment');
+            const sellingFeeDisplay = document.getElementById('sellingFeeDisplay');
+            const processingFeeDisplay = document.getElementById('processingFeeDisplay');
+            const totalFeesDisplay = document.getElementById('totalFeesDisplay');
+
+            // Toggle Boost Section Visibility
+            isBoostedCheckbox.addEventListener('change', () => {
+                if (isBoostedCheckbox.checked) {
+                    boostContainer.classList.remove('hidden');
+                } else {
+                    boostContainer.classList.add('hidden');
+                }
+                calculateFees();
+            });
+
+            boostPercentageSelect.addEventListener('change', calculateFees);
+
+            // Inputs event listeners
+            [listingPriceInput, shippingChargedInput, itemCostInput, shippingCostInput].forEach(input => {
+                input.addEventListener('input', calculateFees);
+            });
+
+            // Reset Form
+            resetBtn.addEventListener('click', () => {
+                listingPriceInput.value = '25.00';
+                shippingChargedInput.value = '5.00';
+                itemCostInput.value = '5.00';
+                shippingCostInput.value = '5.00';
+                isBoostedCheckbox.checked = false;
+                boostContainer.classList.add('hidden');
+                boostPercentageSelect.value = '8';
+                calculateFees();
+            });
+
+            function calculateFees() {
+                const listingPrice = parseFloat(listingPriceInput.value) || 0;
+                const shippingCharged = parseFloat(shippingChargedInput.value) || 0;
+                const itemCost = parseFloat(itemCostInput.value) || 0;
+                const shippingCost = parseFloat(shippingCostInput.value) || 0;
+
+                const totalRevenue = listingPrice + shippingCharged;
+
+                // Depop Marketplace Fee (10% of total buyer payment)
+                const sellingFee = totalRevenue * 0.10;
+
+                // Payment Processing Fee (~3.3% + $0.45)
+                const processingFee = (totalRevenue * 0.033) + 0.45;
+
+                // Boost Fee (if enabled)
+                let boostFee = 0;
+                if (isBoostedCheckbox.checked) {
+                    const boostRate = parseFloat(boostPercentageSelect.value) / 100;
+                    boostFee = totalRevenue * boostRate;
+                    boostFeeRow.style.display = 'flex';
+                    boostFeeDisplay.textContent = `-$${boostFee.toFixed(2)}`;
+                } else {
+                    boostFeeRow.style.display = 'none';
+                }
+
+                const totalFees = sellingFee + processingFee + boostFee;
+                
+                // Net Payout from Depop = Total Revenue - Total Fees
+                const netPayout = totalRevenue - totalFees;
+
+                // Net Profit = Net Payout - Item Cost - Actual Shipping Cost paid out of pocket
+                const netProfit = netPayout - itemCost - shippingCost;
+
+                // Profit Margin = (Net Profit / Total Revenue) * 100 (or on Listing Price depending on preference, here using Total Revenue)
+                let profitMargin = 0;
+                if (totalRevenue > 0) {
+                    profitMargin = (netProfit / totalRevenue) * 100;
+                }
+
+                // Update UI
+                totalBuyerPayment.textContent = `$${totalRevenue.toFixed(2)}`;
+                sellingFeeDisplay.textContent = `-$${sellingFee.toFixed(2)}`;
+                processingFeeDisplay.textContent = `-$${processingFee.toFixed(2)}`;
+                totalFeesDisplay.textContent = `-$${totalFees.toFixed(2)}`;
+                
+                netProfitDisplay.textContent = `$${netProfit.toFixed(2)}`;
+                if (netProfit < 0) {
+                    netProfitDisplay.classList.remove('text-emerald-400');
+                    netProfitDisplay.classList.add('text-red-400');
+                } else {
+                    netProfitDisplay.classList.remove('text-red-400');
+                    netProfitDisplay.classList.add('text-emerald-400');
+                }
+
+                profitMarginDisplay.textContent = `${profitMargin.toFixed(1)}%`;
+            }
+
+            // Initial calculation on load
+            calculateFees();
+        });
+    </script>
+</body>
+</html>
+</html>
