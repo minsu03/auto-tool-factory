@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flooring Cost Calculator Per Square Foot - Free Estimate Tool</title>
+    <meta name="description" content="Calculate total flooring costs instantly. Input room dimensions, waste percentage, and cost per sq ft to get an accurate estimate for hardwood, tile, carpet, and more.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Flooring Cost Calculator Per Square Foot">
+    <meta property="og:description" content="Instantly estimate your flooring material costs including waste factor and total square footage.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons for nice UI accents -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between font-sans antialiased">
+
+    <!-- Top Bar / Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="inline-flex items-center text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4 mr-1.5"></i> All Tools
+            </a>
+            <span class="text-xs font-semibold tracking-wide uppercase px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-full">Utility Tool</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-5xl mx-auto px-4 py-8 w-full">
+        
+        <!-- Hero Section -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Flooring Cost Calculator
+            </h1>
+            <p class="text-base text-slate-600">
+                Easily calculate your exact flooring requirements, account for cuts and waste, and estimate your total project material cost in seconds.
+            </p>
+        </div>
+
+        <!-- Calculator Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Form Section (7 cols) -->
+            <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-900 mb-5 flex items-center">
+                    <i data-lucide="ruler" class="w-5 h-5 mr-2 text-indigo-600"></i> Room Dimensions & Pricing
+                </h2>
+
+                <div class="space-y-5">
+                    <!-- Unit Selector -->
+                    <div class="flex bg-slate-100 p-1 rounded-xl">
+                        <button type="button" id="unit-ft" onclick="setUnit('ft')" class="flex-1 py-2 text-sm font-medium rounded-lg bg-white text-slate-900 shadow-sm transition-all">Feet & Inches</button>
+                        <button type="button" id="unit-m" onclick="setUnit('m')" class="flex-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">Meters</button>
+                    </div>
+
+                    <!-- Length & Width Inputs -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1" id="label-length">Room Length</label>
+                            <div class="relative">
+                                <input type="number" id="length" min="0" step="any" value="15" oninput="calculate()"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all font-medium text-slate-900">
+                                <span id="unit-label-l" class="absolute right-3 top-2.5 text-sm text-slate-400 font-medium">ft</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1" id="label-width">Room Width</label>
+                            <div class="relative">
+                                <input type="number" id="width" min="0" step="any" value="12" oninput="calculate()"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all font-medium text-slate-900">
+                                <span id="unit-label-w" class="absolute right-3 top-2.5 text-sm text-slate-400 font-medium">ft</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cost per Sq Ft -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Cost per Square Foot ($)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-2.5 text-sm text-slate-400 font-medium">$</span>
+                            <input type="number" id="costPerSqFt" min="0" step="0.01" value="4.50" oninput="calculate()"
+                                class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all font-medium text-slate-900">
+                        </div>
+                    </div>
+
+                    <!-- Waste Factor Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-sm font-medium text-slate-700">Waste / Overage Factor</label>
+                            <span id="waste-val" class="text-sm font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">10%</span>
+                        </div>
+                        <input type="range" id="waste" min="0" max="25" step="1" value="10" oninput="updateWasteLabel(); calculate();"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        <p class="text-xs text-slate-500 mt-1">Recommended: 5%–10% for standard layouts, 15% for diagonal or complex rooms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Results Section (5 cols) -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col justify-between">
+                <div>
+                    <h2 class="text-base font-semibold text-indigo-300 uppercase tracking-wider mb-6 flex items-center">
+                        <i data-lucide="calculator" class="w-4 h-4 mr-2"></i> Estimation Summary
+                    </h2>
+
+                    <!-- Total Estimated Cost Highlight -->
+                    <div class="mb-6 pb-6 border-b border-slate-800">
+                        <span class="text-xs uppercase font-medium text-slate-400">Total Estimated Cost</span>
+                        <div id="res-total-cost" class="text-4xl sm:text-5xl font-black text-white tracking-tight mt-1">$950.40</div>
+                    </div>
+
+                    <!-- Metric Breakdown -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-slate-300">Base Room Area</span>
+                            <span id="res-base-area" class="text-sm font-bold text-white">180.00 sq ft</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-slate-300">Waste Material (<span id="res-waste-pct">10</span>%)</span>
+                            <span id="res-waste-area" class="text-sm font-bold text-white">18.00 sq ft</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+                            <span class="text-sm font-medium text-indigo-300">Total Purchase Area</span>
+                            <span id="res-total-area" class="text-base font-extrabold text-indigo-300">198.00 sq ft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 text-xs text-slate-400 border-t border-slate-800/60 flex items-center justify-between">
+                    <span>*Values rounded for accuracy</span>
+                    <button onclick="window.print()" class="hover:text-white transition-colors underline">Print Summary</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-12 border-t border-slate-200"></div>
+
+        <!-- SEO Content & FAQ Section -->
+        <section class="max-w-3xl mx-auto text-slate-600 space-y-8">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-3">How to Use the Flooring Cost Calculator</h2>
+                <p class="leading-relaxed">
+                    Estimating flooring materials doesn't have to be guesswork. Simply select your measurement unit (Feet or Meters), enter your room's length and width, and input the expected price per square foot provided by your supplier. Adjust the waste factor slider according to your room layout complexity to ensure you buy enough material to cover cuts, mistakes, and pattern matching without overspending.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Key Features</h3>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong class="text-slate-800">Instant Calculation:</strong> Results update dynamically as you type or slide values.</li>
+                    <li><strong class="text-slate-800">Waste Factor Integration:</strong> Automatically calculates extra material required for trimming and fitting.</li>
+                    <li><strong class="text-slate-800">Unit Flexibility:</strong> Seamlessly switch between standard imperial measurements (feet) and metric (meters).</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Frequently Asked Questions</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-slate-900">1. What is a standard waste factor for flooring?</h4>
+                        <p class="text-sm mt-1">A 10% waste factor is standard for most rectangular rooms and simple installations. If your room has diagonal layouts, multiple angles, or irregular shapes, a 15% to 20% waste factor is recommended.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900">2. Does this calculator include installation labor costs?</h4>
+                        <p class="text-sm mt-1">This tool focuses strictly on material costs. If professional installation is required, you should factor in separate contractor fees per square foot.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900">3. How do I measure an L-shaped room?</h4>
+                        <p class="text-sm mt-1">To measure irregular rooms, divide the space into two or more distinct rectangular sections, calculate the square footage of each section separately, and add them together before entering the total.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
+        <p>&copy; <span id="current-year"></span> Flooring Cost Calculator. Client-side utility tool.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        let currentUnit = 'ft';
+
+        function setUnit(unit) {
+            currentUnit = unit;
+            const btnFt = document.getElementById('unit-ft');
+            const btnM = document.getElementById('unit-m');
+            const lblL = document.getElementById('unit-label-l');
+            const lblW = document.getElementById('unit-label-w');
+
+            if (unit === 'ft') {
+                btnFt.className = "flex-1 py-2 text-sm font-medium rounded-lg bg-white text-slate-900 shadow-sm transition-all";
+                btnM.className = "flex-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+                lblL.textContent = 'ft';
+                lblW.textContent = 'ft';
+            } else {
+                btnM.className = "flex-1 py-2 text-sm font-medium rounded-lg bg-white text-slate-900 shadow-sm transition-all";
+                btnFt.className = "flex-1 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+                lblL.textContent = 'm';
+                lblW.textContent = 'm';
+            }
+            calculate();
+        }
+
+        function updateWasteLabel() {
+            const wasteVal = document.getElementById('waste').value;
+            document.getElementById('waste-val').textContent = wasteVal + '%';
+            document.getElementById('res-waste-pct').textContent = wasteVal;
+        }
+
+        function calculate() {
+            let length = parseFloat(document.getElementById('length').value) || 0;
+            let width = parseFloat(document.getElementById('width').value) || 0;
+            let costPerSqFt = parseFloat(document.getElementById('costPerSqFt').value) || 0;
+            let wastePct = parseFloat(document.getElementById('waste').value) || 0;
+
+            let baseAreaSqFt = 0;
+
+            if (currentUnit === 'ft') {
+                baseAreaSqFt = length * width;
+            } else {
+                // Convert square meters to square feet (1 sq meter = 10.7639 sq ft)
+                const baseAreaSqM = length * width;
+                baseAreaSqFt = baseAreaSqM * 10.7639;
+            }
+
+            const wasteAreaSqFt = baseAreaSqFt * (wastePct / 100);
+            const totalAreaSqFt = baseAreaSqFt + wasteAreaSqFt;
+            const totalCost = totalAreaSqFt * costPerSqFt;
+
+            // Update DOM output
+            document.getElementById('res-base-area').textContent = baseAreaSqFt.toFixed(2) + ' sq ft';
+            document.getElementById('res-waste-area').textContent = wasteAreaSqFt.toFixed(2) + ' sq ft';
+            document.getElementById('res-total-area').textContent = totalAreaSqFt.toFixed(2) + ' sq ft';
+            document.getElementById('res-total-cost').textContent = '$' + totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Initial calculation on load
+        calculate();
+    </script>
+</body>
+</html>
