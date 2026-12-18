@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Shop Seller Fee Calculator Malaysia (2026) | Net Profit & Payout</title>
+    <meta name="description" content="Calculate your exact TikTok Shop Malaysia net payout, marketplace commission, transaction fees, and net profit instantly with our free 2026 seller calculator.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="TikTok Shop Seller Fee Calculator Malaysia (2026)">
+    <meta property="og:description" content="Instantly calculate TikTok Shop Malaysia commissions, transaction fees, net revenue, and profit margins for e-commerce sellers.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tiktok: {
+                            dark: '#010101',
+                            pink: '#fe2c55',
+                            cyan: '#25f4ee',
+                            gray: '#121212'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full bg-slate-950 text-slate-100 flex flex-col font-sans antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-slate-400 hover:text-white transition flex items-center gap-2">
+                <span>←</span> All Tools
+            </a>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-400 border border-pink-500/20">
+                    Malaysia 2026 Updated
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+        <!-- Hero Title -->
+        <div class="text-v mb-8 text-center max-w-2xl mx-auto">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+                TikTok Shop Seller Fee Calculator <span class="text-pink-500">Malaysia</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base">
+                Accurately estimate your marketplace commissions, payment fees, net payouts, and true profit margins for your TikTok Shop business.
+            </p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Input Form Section (7 Cols) -->
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-lg font-semibold text-white mb-5 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Order & Product Details
+                </h2>
+
+                <div class="space-y-4">
+                    <!-- Selling Price -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Item Selling Price (RM)</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-semibold">RM</div>
+                            <input type="number" id="sellingPrice" value="79.90" min="0" step="0.10" class="block w-full pl-12 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 text-lg font-semibold transition">
+                        </div>
+                    </div>
+
+                    <!-- Shipping Charged to Buyer -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Shipping Fee Charged to Buyer (RM)</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-semibold">RM</div>
+                            <input type="number" id="shippingCharged" value="5.00" min="0" step="0.10" class="block w-full pl-12 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Item Cost & Packaging -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Item Cost / COGS (RM)</label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-semibold">RM</div>
+                                <input type="number" id="itemCost" value="25.00" min="0" step="0.10" class="block w-full pl-12 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Packaging / Extras (RM)</label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-semibold">RM</div>
+                                <input type="number" id="packagingCost" value="1.50" min="0" step="0.10" class="block w-full pl-12 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Category & Commission -->
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Product Category (Marketplace Commission)</label>
+                        <select id="categoryRate" class="block w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition text-sm">
+                            <option value="4.32">Standard Category (4.32% incl. SST)</option>
+                            <option value="3.24">Electronics & Appliances (3.24% incl. SST)</option>
+                            <option value="2.16">Groceries & Essentials Promo Tier (2.16% incl. SST)</option>
+                            <option value="0.00">Custom Commission Rate (0%)</option>
+                        </select>
+                        <p class="text-xs text-slate-500 mt-1">Rates reflect typical TikTok Shop Malaysia commission structures including 8% SST.</p>
+                    </div>
+
+                    <!-- Payment Gateway Transaction Fee -->
+                    <div class="pt-2 border-t border-slate-800">
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider">Payment Gateway Fee (%)</label>
+                            <span class="text-xs text-slate-400">Standard ~2.12% incl. SST</span>
+                        </div>
+                        <input type="number" id="txFeePercent" value="2.12" min="0" max="10" step="0.01" class="block w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition">
+                    </div>
+
+                    <!-- Vouchers & Ads per item (Optional) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Seller Voucher Subsidy (RM)</label>
+                            <input type="number" id="sellerVoucher" value="0.00" min="0" step="0.10" class="block w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Est. Ad Spend / Unit (RM)</label>
+                            <input type="number" id="adSpend" value="5.00" min="0" step="0.10" class="block w-full px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Results Section (5 Cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Net Payout Card -->
+                <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Estimated Net Payout</h2>
+                    <div class="text-3xl sm:text-4xl font-black text-white mb-1" id="resNetPayout">RM 0.00</div>
+                    <p class="text-xs text-slate-400 mb-6">Amount deposited into your seller wallet after platform deductions.</p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800/80">
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase">Net Profit / Unit</div>
+                            <div class="text-lg font-bold text-emerald-400" id="resNetProfit">RM 0.00</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase">Profit Margin</div>
+                            <div class="text-lg font-bold text-cyan-400" id="resProfitMargin">0.00%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fee Breakdown Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Revenue & Fee Breakdown</h3>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Gross Revenue (Price + Shipping)</span>
+                            <span class="font-medium text-white" id="resGrossRevenue">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400 pl-3 text-xs">
+                            <span>• Selling Price</span>
+                            <span id="outPrice">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400 pl-3 text-xs">
+                            <span>• Shipping Charged</span>
+                            <span id="outShipping">RM 0.00</span>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-800/80 flex justify-between text-pink-400">
+                            <span>Total Platform Deductions</span>
+                            <span class="font-medium" id="resTotalDeductions">-RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400 pl-3 text-xs">
+                            <span>• Marketplace Commission</span>
+                            <span id="outCommFee">RM 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400 pl-3 text-xs">
+                            <span>• Transaction Fee (~2.12%)</span>
+                            <span id="outTxFee">RM 0.00</span>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-800/80 flex justify-between text-slate-300">
+                            <span>Total Cost (COGS + Pack + Ads)</span>
+                            <span class="font-medium text-amber-400" id="resTotalCosts">-RM 0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- AD_SLOT -->
+    <div class="max-w-6xl mx-auto px-4 w-full my-8">
+        <div class="bg-slate-900/40 border border-slate-800/60 rounded-xl p-4 text-center text-xs text-slate-600">
+            Advertisement Space
+        </div>
+    </div>
+
+    <!-- SEO & Informational Section -->
+    <section class="bg-slate-900 border-t border-slate-800 mt-12 py-12">
+        <div class="max-w-4xl mx-auto px-4 space-y-8 text-slate-300 text-sm leading-relaxed">
+            
+            <div>
+                <h2 class="text-xl font-bold text-white mb-3">About the TikTok Shop Malaysia Fee Calculator (2026)</h2>
+                <p>
+                    Selling on TikTok Shop Malaysia requires clear visibility into marketplace fees, payment gateway charges, and fulfillment costs. Following recent updates, TikTok Shop applies standard commission fees depending on the product category alongside payment processing fees. Our calculator helps local vendors, live-streamers, and e-commerce entrepreneurs accurately compute their net earnings per order before committing to advertising budgets or promotional campaigns.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                    <h3 class="font-semibold text-white mb-2 flex items-center gap-2">
+                        <span class="text-pink-500">⚡</span> How to Use
+                    </h3>
+                    <ul class="space-y-2 text-xs text-slate-400 list-disc list-inside">
+                        <li>Enter your target item selling price in Malaysian Ringgit (RM).</li>
+                        <li>Input any shipping fees collected from the customer.</li>
+                        <li>Add your item cost (COGS), packaging materials, and optional voucher/ad costs.</li>
+                        <li>Select the appropriate product category to apply correct commission fees (inclusive of SST).</li>
+                        <li>Review your instant net payout, platform deductions, and profit margin.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+                    <h3 class="font-semibold text-white mb-2 flex items-center gap-2">
+                        <span class="text-pink-500">✨</span> Key Features
+                    </h3>
+                    <ul class="space-y-2 text-xs text-slate-400 list-disc list-inside">
+                        <li>Instant calculations on input changes with zero page reloads.</li>
+                        <li>Pre-configured category commission tiers factoring in standard Malaysian SST.</li>
+                        <li>Granular breakdown separating platform fees, transaction fees, and operating costs.</li>
+                        <li>Accurate net profit margin analytics for healthy pricing strategies.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="pt-6 border-t border-slate-800">
+                <h3 class="text-lg font-bold text-white mb-4">Frequently Asked Questions (FAQ)</h3>
+                
+                <div class="space-y-4">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <h4 class="font-semibold text-white text-xs uppercase tracking-wide mb-1">1. What is the current TikTok Shop commission fee in Malaysia?</h4>
+                        <p class="text-xs text-slate-400">TikTok Shop Malaysia charges marketplace commission fees ranging from approximately 2.16% to 4.32% (inclusive of standard SST) depending on your product category, alongside a standard payment gateway transaction fee of around 2.12%.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <h4 class="font-semibold text-white text-xs uppercase tracking-wide mb-1">2. How is the Net Payout calculated?</h4>
+                        <p class="text-xs text-slate-400">Net payout is calculated by taking your gross order revenue (Selling Price + Shipping Charged) and subtracting all marketplace commissions, payment gateway fees, and seller-funded vouchers.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <h4 class="font-semibold text-white text-xs uppercase tracking-wide mb-1">3. Does this calculator include SST?</h4>
+                        <p class="text-xs text-slate-400">Yes, the preset commission and transaction rates in this tool factor in applicable Sales and Service Tax (SST) rates currently levied on digital and platform services in Malaysia.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p>© 2026 TikTok Shop Seller Fee Calculator Malaysia. Client-side utility tool.</p>
+    </footer>
+
+    <!-- Calculator Logic Script -->
+    <script>
+        function calculateFees() {
+            // Get inputs
+            const sellingPrice = parseFloat(document.getElementById('sellingPrice').value) || 0;
+            const shippingCharged = parseFloat(document.getElementById('shippingCharged').value) || 0;
+            const itemCost = parseFloat(document.getElementById('itemCost').value) || 0;
+            const packagingCost = parseFloat(document.getElementById('packagingCost').value) || 0;
+            const categoryRate = parseFloat(document.getElementById('categoryRate').value) || 0;
+            const txFeePercent = parseFloat(document.getElementById('txFeePercent').value) || 0;
+            const sellerVoucher = parseFloat(document.getElementById('sellerVoucher').value) || 0;
+            const adSpend = parseFloat(document.getElementById('adSpend').value) || 0;
+
+            // Calculations
+            const grossRevenue = sellingPrice + shippingCharged;
+            
+            // Fees are generally calculated based on item price + shipping charged (GMV)
+            const commissionFee = grossRevenue * (categoryRate / 100);
+            const transactionFee = grossRevenue * (txFeePercent / 100);
+            const totalDeductions = commissionFee + transactionFee + sellerVoucher;
+
+            const netPayout = grossRevenue - totalDeductions;
+            const totalCosts = itemCost + packagingCost + adSpend;
+            const netProfit = netPayout - totalCosts;
+            
+            const profitMargin = sellingPrice > 0 ? (netProfit / sellingPrice) * 100 : 0;
+
+            // Update UI
+            document.getElementById('resNetPayout').textContent = `RM ${netPayout.toFixed(2)}`;
+            document.getElementById('resNetProfit').textContent = `RM ${netProfit.toFixed(2)}`;
+            document.getElementById('resProfitMargin').textContent = `${profitMargin.toFixed(2)}%`;
+
+            document.getElementById('resGrossRevenue').textContent = `RM ${grossRevenue.toFixed(2)}`;
+            document.getElementById('outPrice').textContent = `RM ${sellingPrice.toFixed(2)}`;
+            document.getElementById('outShipping').textContent = `RM ${shippingCharged.toFixed(2)}`;
+
+            document.getElementById('resTotalDeductions').textContent = `-RM ${totalDeductions.toFixed(2)}`;
+            document.getElementById('outCommFee').textContent = `RM ${commissionFee.toFixed(2)}`;
+            document.getElementById('outTxFee').textContent = `RM ${transactionFee.toFixed(2)}`;
+
+            document.getElementById('resTotalCosts').textContent = `-RM ${totalCosts.toFixed(2)}`;
+
+            // Dynamic color for net profit & margin
+            const profitEl = document.getElementById('resNetProfit');
+            if (netProfit < 0) {
+                profitEl.classList.remove('text-emerald-400');
+                profitEl.classList.add('text-rose-400');
+            } else {
+                profitEl.classList.remove('text-rose-400');
+                profitEl.classList.add('text-emerald-400');
+            }
+        }
+
+        // Attach event listeners to all inputs
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateFees);
+            input.addEventListener('change', calculateFees);
+        });
+
+        // Run on initial load
+        window.addEventListener('DOMContentLoaded', calculateFees);
+    </script>
+</body>
+</html>
+</html>
