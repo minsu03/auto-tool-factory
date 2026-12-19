@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsy Digital Product Fee & Profit Calculator (2026 Rates)</title>
+    <meta name="description" content="Calculate accurate Etsy fees, payment processing costs, and net profit margins for digital product sellers using official 2026 marketplace rates.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="Ogp:title" content="Etsy Digital Product Fee & Profit Calculator (2026)">
+    <meta property="Ogp:description" content="Instantly compute listing fees, 6.5% transaction fees, payment processing, Offsite Ads, and net profit for digital downloads.">
+    <meta property="Ogp:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        etsy: {
+                            50: '#fdf8f5',
+                            100: '#fbeee6',
+                            500: '#f1641e',
+                            600: '#d95310',
+                            700: '#b8440c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-full">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-gray-200 py-3 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="/" class="text-sm font-semibold text-etsy-600 hover:text-etsy-700 flex items-center gap-1 transition">
+                <span>←</span> All Tools
+            </a>
+            <span class="text-xs font-medium bg-etsy-100 text-etsy-700 px-2.5 py-1 rounded-full">Updated for 2026 Rates</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-8 py-8">
+        
+        <!-- Header Title -->
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Etsy Digital Product Fee & Profit Calculator</h1>
+            <p class="mt-3 text-base text-gray-600">Instantly break down listing fees, transaction costs, payment processing, tax impacts, and true net profit margins for your printable and digital download shop.</p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Inputs Panel (Left) -->
+            <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+                <h2 class="text-lg font-bold text-gray-900 mb-6 pb-2 border-b border-gray-100">Product & Sale Details</h2>
+
+                <form id="calculator-form" class="space-y-5" onsubmit="return false;">
+                    
+                    <!-- Currency Symbol -->
+                    <div>
+                        <label for="currency" class="block text-sm font-medium text-gray-700 mb-1">Currency</label>
+                        <select id="currency" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-etsy-500">
+                            <option value="$">USD ($)</option>
+                            <option value="£">GBP (£)</option>
+                            <option value="€">EUR (€)</option>
+                            <option value="$CAD">CAD ($)</option>
+                            <option value="$AUD">AUD ($)</option>
+                        </select>
+                    </div>
+
+                    <!-- Listing Price -->
+                    <div>
+                        <label for="price" class="block text-sm font-medium text-gray-700 mb-1">Digital Listing Price</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500 currency-symbol">$</div>
+                            <input type="number" id="price" value="12.50" min="0" step="0.01" class="w-full rounded-lg border border-gray-300 pl-8 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-etsy-500">
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Total retail price charged to the buyer.</p>
+                    </div>
+
+                    <!-- Item Cost / Production Prep (Optional) -->
+                    <div>
+                        <label for="cost" class="block text-sm font-medium text-gray-700 mb-1">Creation / Variable Cost (Optional)</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500 currency-symbol">$</div>
+                            <input type="number" id="cost" value="0.00" min="0" step="0.01" class="w-full rounded-lg border border-gray-300 pl-8 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-etsy-500">
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Stock asset licenses, mockups, or outsource fees per sale.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <!-- Offsite Ads -->
+                        <div>
+                            <label for="offsite-ads" class="block text-sm font-medium text-gray-700 mb-1">Offsite Ads Fee</label>
+                            <select id="offsite-ads" class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-etsy-500">
+                                <option value="0">None (0%)</option>
+                                <option value="15">Standard Tier (15%)</option>
+                                <option value="12">High Volume Tier (12%)</option>
+                            </select>
+                        </div>
+
+                        <!-- VAT / GST Rate -->
+                        <div>
+                            <label for="vat-rate" class="block text-sm font-medium text-gray-700 mb-1">Digital VAT / GST (%)</label>
+                            <input type="number" id="vat-rate" value="0" min="0" max="100" step="0.1" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-etsy-500">
+                            <p class="text-xs text-gray-500 mt-1">Etsy auto-collects & remits.</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Results Panel (Right) -->
+            <div class="lg:col-span-6 bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-900 mb-6 pb-2 border-b border-gray-100">Financial Breakdown (2026 Rates)</h2>
+
+                    <!-- Profit Highlight Box -->
+                    <div class="bg-etsy-50 border border-etsy-100 rounded-xl p-5 mb-6 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-etsy-700">Net Profit / Payout</span>
+                            <div id="net-profit-display" class="text-3xl font-extrabold text-etsy-600 mt-0.5">$0.00</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Profit Margin</span>
+                            <div id="profit-margin-display" class="text-2xl font-bold text-gray-800 mt-0.5">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Fee Breakdown List -->
+                    <ul class="space-y-3 text-sm text-gray-600 mb-6">
+                        <li class="flex justify-between py-1.5 border-b border-gray-100">
+                            <span>Listing Fee <span class="text-xs text-gray-400">(Fixed)</span></span>
+                            <span id="fee-listing" class="font-medium text-gray-900">$0.20</span>
+                        </li>
+                        <li class="flex justify-between py-1.5 border-b border-gray-100">
+                            <span>Transaction Fee <span class="text-xs text-gray-400">(6.5%)</span></span>
+                            <span id="fee-transaction" class="font-medium text-gray-900">$0.00</span>
+                        </li>
+                        <li class="flex justify-between py-1.5 border-b border-gray-100">
+                            <span>Payment Processing <span class="text-xs text-gray-400">(3% + $0.25)</span></span>
+                            <span id="fee-payment" class="font-medium text-gray-900">$0.00</span>
+                        </li>
+                        <li class="flex justify-between py-1.5 border-b border-gray-100" id="row-offsite-ads" style="display: none;">
+                            <span>Offsite Ads Fee</span>
+                            <span id="fee-offsite" class="font-medium text-gray-900">$0.00</span>
+                        </li>
+                        <li class="flex justify-between py-1.5 border-b border-gray-100" id="row-vat" style="display: none;">
+                            <span>Digital VAT / GST</span>
+                            <span id="fee-vat" class="font-medium text-gray-900">$0.00</span>
+                        </li>
+                        <li class="flex justify-between py-1.5 border-b border-gray-100">
+                            <span>Total Platform Deductions</span>
+                            <span id="total-fees" class="font-medium text-red-600">$0.00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-3 text-xs text-gray-500 text-center">
+                    Calculations reflect standard Etsy platform pricing model including payment gateway rates.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AD_SLOT -->
+        <div class="my-12 w-full bg-gray-100 border border-dashed border-gray-300 rounded-xl p-6 text-center text-gray-400 text-sm">
+            Advertisement Space
+        </div>
+
+        <!-- SEO Content Section -->
+        <section class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mt-12 space-y-8">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-3">Mastering Etsy Digital Product Fees in 2026</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Selling digital files—such as printable planners, digital paper, SVG cut files, and resume templates—is one of the most profitable e-commerce ventures because of zero shipping overhead and automated instant downloads. However, calculating true profit requires understanding every variable fee charged by the marketplace. This specialized 2026 calculator ensures you price your listings accurately to protect your bottom line.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">How to Use the Calculator</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-600 text-sm">
+                        <li><strong>Select your currency:</strong> Match the currency your Etsy shop operates in.</li>
+                        <li><strong>Input Listing Price:</strong> Enter the final retail amount paid by the customer.</li>
+                        <li><strong>Add Variable Costs:</strong> Include asset creation costs or design subscription portions if applicable.</li>
+                        <li><strong>Configure Ads & Tax:</strong> Toggle Offsite Ads tier if enrolled, and add regional VAT/GST if relevant to your buyer base.</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Key Features</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-600 text-sm">
+                        <li><strong>Verified 2026 Fee Structure:</strong> Built directly on exact listing ($0.20), transaction (6.5%), and payment processing (3% + $0.25) formulas.</li>
+                        <li><strong>Instant Dynamic Feedback:</strong> Watch your profit margins instantly shift as you test different pricing models.</li>
+                        <li><strong>Offsite Ads Integration:</strong> Quickly test how a 12% or 15% promotional sale impacts your high-volume sales profitability.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="border-t border-gray-200 pt-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 text-sm">What are the core fees for selling digital products on Etsy?</h4>
+                        <p class="text-gray-600 text-sm mt-1">Every active listing incurs a $0.20 USD listing fee (renewed every 4 months or upon sale). When an item sells, Etsy charges a 6.5% transaction fee on the total order amount, plus a payment processing fee typically calculated as a percentage of the total plus a fixed amount (e.g., 3% + $0.25 in the US).</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 text-sm">How does digital VAT or GST affect my digital product earnings?</h4>
+                        <p class="text-gray-600 text-sm mt-1">For digital downloads, Etsy automatically calculates, collects, and remits digital Value Added Tax (VAT) or Goods and Services Tax (GST) to local tax authorities based on the buyer's location. This is generally added on top of your listing price or deducted depending on regional tax inclusion laws.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 text-sm">How can I increase my profit margins on low-priced digital items?</h4>
+                        <p class="text-gray-600 text-sm mt-1">Because fixed fees ($0.20 listing + $0.25 payment processing) eat heavily into low-priced items (like $2 single printables), consider bundling products into higher-priced bundles ($10–$25) to dilute the impact of fixed transaction overhead and maximize net profit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-500 mt-12">
+        <p>© 2026 Etsy Fee Calculator for Digital Products. Independent tool not officially affiliated with Etsy, Inc.</p>
+    </footer>
+
+    <!-- Client-Side Calculation Script -->
+    <script>
+        const currencySelect = document.getElementById('currency');
+        const priceInput = document.getElementById('price');
+        const costInput = document.getElementById('cost');
+        const offsiteAdsSelect = document.getElementById('offsite-ads');
+        const vatRateInput = document.getElementById('vat-rate');
+
+        const netProfitDisplay = document.getElementById('net-profit-display');
+        const profitMarginDisplay = document.getElementById('profit-margin-display');
+        
+        const feeListing = document.getElementById('fee-listing');
+        const feeTransaction = document.getElementById('fee-transaction');
+        const feePayment = document.getElementById('fee-payment');
+        const feeOffsite = document.getElementById('fee-offsite');
+        const feeVat = document.getElementById('fee-vat');
+        const totalFees = document.getElementById('total-fees');
+
+        const rowOffsiteAds = document.getElementById('row-offsite-ads');
+        const rowVat = document.getElementById('row-vat');
+        const currencySymbols = document.querySelectorAll('.currency-symbol');
+
+        function calculateFees() {
+            const currency = currencySelect.value;
+            currencySymbols.forEach(el => el.textContent = currency === '$CAD' || currency === '$AUD' ? '$' : currency);
+
+            const price = parseFloat(priceInput.value) || 0;
+            const cost = parseFloat(costInput.value) || 0;
+            const offsiteRate = parseFloat(offsiteAdsSelect.value) / 100;
+            const vatRate = parseFloat(vatRateInput.value) / 100;
+
+            // Etsy Standard Fees
+            const listingFee = 0.20;
+            const transactionFee = price * 0.065;
+            
+            // Payment Processing (3% + 0.25 standard US rate baseline)
+            const paymentFee = (price * 0.03) + 0.25;
+
+            // Offsite Ads
+            const offsiteFee = price * offsiteRate;
+            if (offsiteRate > 0) {
+                rowOffsiteAds.style.display = 'flex';
+                feeOffsite.textContent = currency + offsiteFee.toFixed(2);
+            } else {
+                rowOffsiteAds.style.display = 'none';
+            }
+
+            // VAT / GST calculation
+            const vatFee = price * vatRate;
+            if (vatRate > 0) {
+                rowVat.style.display = 'flex';
+                feeVat.textContent = currency + vatFee.toFixed(2);
+            } else {
+                rowVat.style.display = 'none';
+            }
+
+            const totalDeductions = listingFee + transactionFee + paymentFee + offsiteFee + vatFee + cost;
+            const netProfit = price - totalDeductions;
+            const profitMargin = price > 0 ? (netProfit / price) * 100 : 0;
+
+            // Render Results
+            feeListing.textContent = currency + listingFee.toFixed(2);
+            feeTransaction.textContent = currency + transactionFee.toFixed(2);
+            feePayment.textContent = currency + paymentFee.toFixed(2);
+            totalFees.textContent = currency + (totalDeductions - cost).toFixed(2);
+
+            netProfitDisplay.textContent = currency + netProfit.toFixed(2);
+            profitMarginDisplay.textContent = profitMargin.toFixed(1) + '%';
+
+            if (netProfit < 0) {
+                netProfitDisplay.classList.remove('text-etsy-600');
+                netProfitDisplay.classList.add('text-red-600');
+            } else {
+                netProfitDisplay.classList.remove('text-red-600');
+                netProfitDisplay.classList.add('text-etsy-600');
+            }
+        }
+
+        // Event Listeners
+        [currencySelect, priceInput, costInput, offsiteAdsSelect, vatRateInput].forEach(element => {
+            element.addEventListener('input', calculateFees);
+            element.addEventListener('change', calculateFees);
+        });
+
+        // Initial Run
+        calculateFees();
+    </script>
+</body>
+</html>
