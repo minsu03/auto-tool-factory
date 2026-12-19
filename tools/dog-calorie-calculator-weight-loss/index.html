@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Calorie Calculator for Weight Loss & Maintenance | Vet-Approved RER Formula</title>
+    <meta name="description" content="Calculate your dog's exact daily caloric needs for safe weight loss, weight maintenance, or puppy growth using the latest veterinary RER formulas.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Dog Calorie Calculator for Weight Loss & Maintenance">
+    <meta property="og:description" content="Determine precise daily kcal intake and treat limits for your dog with our interactive veterinary-based calculator.">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf4f0',
+                            100: '#fbe8e1',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Top Bar Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="text-sm font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                All Tools
+            </a>
+            <span class="text-xs font-medium uppercase tracking-wider bg-brand-50 text-brand-700 px-2.5 py-1 rounded-full">Pet Care Suite</span>
+        </div>
+    </header>
+
+    <!-- Main Tool Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">Dog Calorie Calculator & Weight Loss Planner</h1>
+            <p class="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">Calculate precise daily kilocalories (kcal) for your dog using the clinical RER formula to support safe weight loss, healthy maintenance, or puppy growth.</p>
+        </div>
+
+        <!-- Calculator Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            
+            <!-- Input Form Card -->
+            <div class="md:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    Dog Profile
+                </h2>
+
+                <!-- Unit Toggle -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Unit System</label>
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+                        <button type="button" id="unitLbs" onclick="setUnits('lbs')" class="py-2 text-xs font-bold rounded-lg transition bg-white text-slate-900 shadow-sm">Pounds (lbs)</button>
+                        <button type="button" id="unitKg" onclick="setUnits('kg')" class="py-2 text-xs font-bold rounded-lg transition text-slate-600 hover:text-slate-900">Kilograms (kg)</button>
+                    </div>
+                </div>
+
+                <!-- Weight Input -->
+                <div>
+                    <label id="weightLabel" for="dogWeight" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Current Weight (lbs)</label>
+                    <input type="number" id="dogWeight" value="50" min="1" max="300" step="0.5" oninput="calculate()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-slate-900 font-medium">
+                </div>
+
+                <!-- Goal Select -->
+                <div>
+                    <label for="dogGoal" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Primary Goal & Life Stage</label>
+                    <select id="dogGoal" onchange="calculate()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-slate-900 font-medium bg-white">
+                        <option value="weight_loss">Weight Loss (Safe deficit - 1.0 RER)</option>
+                        <option value="adult_neutered" selected>Adult Normal / Neutered (1.6 RER)</option>
+                        <option value="adult_intact">Adult Active / Intact (1.8 RER)</option>
+                        <option value="weight_gain">Weight Gain / Underweight (2.0 RER)</option>
+                        <option value="puppy_4m">Puppy (Under 4 Months) (3.0 RER)</option>
+                        <option value="puppy_4to12m">Puppy (4 to 12 Months) (2.0 RER)</option>
+                        <option value="senior">Senior / Low Activity (1.4 RER)</option>
+                    </select>
+                </div>
+
+                <!-- Target Weight Loss (Conditional) -->
+                <div id="targetWeightContainer" class="hidden pt-2 border-t border-slate-100">
+                    <label id="targetWeightLabel" for="targetWeight" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Target Goal Weight (lbs)</label>
+                    <input type="number" id="targetWeight" value="42" min="1" max="300" step="0.5" oninput="calculate()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent text-slate-900 font-medium">
+                    <p class="text-xs text-slate-500 mt-1">Used to estimate total weight to lose and timeframe.</p>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="md:col-span-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Daily Calorie Target
+                </h2>
+
+                <!-- Big Result Number -->
+                <div class="bg-brand-50 rounded-2xl p-6 text-center border border-brand-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-700 block mb-1">Recommended Intake</span>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span id="resultCalories" class="text-5xl font-extrabold text-brand-600">0</span>
+                        <span class="text-lg font-semibold text-brand-700">kcal / day</span>
+                    </div>
+                    <p id="rerSubtext" class="text-xs text-slate-600 mt-2">Based on Resting Energy Requirement (RER)</p>
+                </div>
+
+                <!-- Breakdown / Extra Metrics -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                        <span class="text-xs font-semibold text-slate-500 block mb-1">Max Daily Treats (10%)</span>
+                        <span id="resultTreats" class="text-xl font-bold text-slate-900">0</span>
+                        <span class="text-xs text-slate-500"> kcal</span>
+                    </div>
+                    <div id="weightLossMetrics" class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                        <span id="lossMetricTitle" class="text-xs font-semibold text-slate-500 block mb-1">Est. Weekly Loss</span>
+                        <span id="resultLossEst" class="text-xl font-bold text-slate-900">0.5</span>
+                        <span id="lossMetricUnit" class="text-xs text-slate-500"> lbs/week</span>
+                    </div>
+                </div>
+
+                <!-- Summary advice banner -->
+                <div id="adviceBanner" class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 leading-relaxed">
+                    <strong>Tip:</strong> Always measure food using standard measuring cups or a digital food scale for accuracy during weight loss regimens.
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- AD_SLOT -->
+    <div class="max-w-4xl mx-auto px-4 my-6">
+        <div class="w-full bg-slate-100 border border-dashed border-slate-300 rounded-2xl p-4 text-center text-xs text-slate-400">
+            Advertisement / Sponsor Space
+        </div>
+    </div>
+
+    <!-- SEO & FAQ Section -->
+    <section class="max-w-4xl mx-auto px-4 py-8 border-t border-slate-200 space-y-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 mb-3">How to Use This Calculator</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Input your dog's current weight and select their accurate life stage or goal. For weight loss regimens, input your dog's ideal target weight to view estimated weekly progress. The algorithm calculates Resting Energy Requirement (RER) using the clinical formula <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono">70 × (weight_in_kg)^0.75</code> and multiplies it by the appropriate veterinary activity factor.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 mb-3">Key Features</h3>
+                <ul class="text-slate-600 text-sm space-y-2 list-disc list-inside">
+                    <li>Supports both Imperial (lbs) and Metric (kg) weights seamlessly.</li>
+                    <li>Built-in 10% rule calculation for healthy treat and snack limits.</li>
+                    <li>Tailored multipliers for weight loss, maintenance, seniors, and growing puppies.</li>
+                    <li>Instant client-side calculation with zero page reloads.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="space-y-4 pt-4 border-t border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions</h3>
+            
+            <div class="space-y-3">
+                <details class="bg-white border border-slate-200 rounded-xl p-4 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer text-sm flex justify-between items-center">
+                        How is a dog's daily calorie requirement calculated?
+                        <span class="transition group-open:rotate-180 text-slate-400">▼</span>
+                    </summary>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Veterinarians use the Resting Energy Requirement (RER) formula as a baseline, which is 70 multiplied by your dog's weight in kilograms raised to the power of 0.75. This baseline is then multiplied by an activity factor ranging from 1.0 for weight loss up to 3.0 for rapidly growing puppies.
+                    </p>
+                </details>
+
+                <details class="bg-white border border-slate-200 rounded-xl p-4 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer text-sm flex justify-between items-center">
+                        What is the 10% rule for dog treats?
+                        <span class="transition group-open:rotate-180 text-slate-400">▼</span>
+                    </summary>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        To maintain a balanced and complete diet, no more than 10% of your dog's total daily calories should come from treats, chews, or table scraps. If your dog consumes 500 kcal a day, up to 50 kcal can be allocated to treats, provided their main food is reduced accordingly.
+                    </p>
+                </details>
+
+                <details class="bg-white border border-slate-200 rounded-xl p-4 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer text-sm flex justify-between items-center">
+                        How fast should my dog lose weight safely?
+                        <span class="transition group-open:rotate-180 text-slate-400">▼</span>
+                    </summary>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        A safe and sustainable weight loss rate for dogs is generally between 1% and 2% of their total body weight per week. Rapid weight loss can lead to muscle wasting and dangerous metabolic issues, so always consult your veterinarian before starting a strict diet.
+                    </p>
+                </details>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto px-4">
+            <p>Disclaimer: This tool is for informational and educational purposes only. Always consult a licensed veterinarian for personalized dietary guidance and health plans for your pet.</p>
+        </div>
+    </footer>
+
+    <!-- Client-side Calculation Logic -->
+    <script>
+        let currentUnit = 'lbs';
+
+        function setUnits(unit) {
+            currentUnit = unit;
+            const weightInput = document.getElementById('dogWeight');
+            const targetWeightInput = document.getElementById('targetWeight');
+            const weightLabel = document.getElementById('weightLabel');
+            const targetWeightLabel = document.getElementById('targetWeightLabel');
+
+            let currentVal = parseFloat(weightInput.value) || 0;
+            let targetVal = parseFloat(targetWeightInput.value) || 0;
+
+            if (unit === 'kg') {
+                document.getElementById('unitKg').className = "py-2 text-xs font-bold rounded-lg transition bg-white text-slate-900 shadow-sm";
+                document.getElementById('unitLbs').className = "py-2 text-xs font-bold rounded-lg transition text-slate-600 hover:text-slate-900";
+                weightLabel.textContent = "Current Weight (kg)";
+                targetWeightLabel.textContent = "Target Goal Weight (kg)";
+                if (currentVal > 0) weightInput.value = (currentVal / 2.20462).toFixed(1);
+                if (targetVal > 0) targetWeightInput.value = (targetVal / 2.20462).toFixed(1);
+            } else {
+                document.getElementById('unitLbs').className = "py-2 text-xs font-bold rounded-lg transition bg-white text-slate-900 shadow-sm";
+                document.getElementById('unitKg').className = "py-2 text-xs font-bold rounded-lg transition text-slate-600 hover:text-slate-900";
+                weightLabel.textContent = "Current Weight (lbs)";
+                targetWeightLabel.textContent = "Target Goal Weight (lbs)";
+                if (currentVal > 0) weightInput.value = (currentVal * 2.20462).toFixed(1);
+                if (targetVal > 0) targetWeightInput.value = (targetVal * 2.20462).toFixed(1);
+            }
+            calculate();
+        }
+
+        function calculate() {
+            let weightInput = parseFloat(document.getElementById('dogWeight').value) || 0;
+            const goal = document.getElementById('dogGoal').value;
+            const targetContainer = document.getElementById('targetWeightContainer');
+            const weightLossMetrics = document.getElementById('weightLossMetrics');
+            const adviceBanner = document.getElementById('adviceBanner');
+
+            // Handle target weight visibility & metrics display
+            if (goal === 'weight_loss') {
+                targetContainer.classList.remove('hidden');
+                weightLossMetrics.style.display = 'block';
+            } else {
+                targetContainer.classList.add('hidden');
+                weightLossMetrics.style.display = 'none';
+            }
+
+            // Convert weight to kg for standard RER calculation
+            let weightInKg = currentUnit === 'lbs' ? weightInput / 2.20462 : weightInput;
+
+            if (weightInKg <= 0) {
+                document.getElementById('resultCalories').textContent = '0';
+                document.getElementById('resultTreats').textContent = '0';
+                return;
+            }
+
+            // RER Formula: 70 * (weight_in_kg)^0.75
+            let rer = 70 * Math.pow(weightInKg, 0.75);
+
+            // Multipliers
+            let multiplier = 1.6; // default adult neutered
+            switch (goal) {
+                case 'weight_loss':
+                    multiplier = 1.0;
+                    break;
+                case 'adult_neutered':
+                    multiplier = 1.6;
+                    break;
+                case 'adult_intact':
+                    multiplier = 1.8;
+                    break;
+                case 'weight_gain':
+                    multiplier = 2.0;
+                    break;
+                case 'puppy_4m':
+                    multiplier = 3.0;
+                    break;
+                case 'puppy_4to12m':
+                    multiplier = 2.0;
+                    break;
+                case 'senior':
+                    multiplier = 1.4;
+                    break;
+            }
+
+            let dailyCalories = Math.round(rer * multiplier);
+            let maxTreats = Math.round(dailyCalories * 0.10);
+
+            document.getElementById('resultCalories').textContent = dailyCalories;
+            document.getElementById('resultTreats').textContent = maxTreats;
+
+            // If weight loss, estimate duration / weekly loss
+            if (goal === 'weight_loss') {
+                let targetInput = parseFloat(document.getElementById('targetWeight').value) || weightInput;
+                let diff = weightInput - targetInput;
+                if (diff > 0) {
+                    // Safe weight loss: 1% to 2% per week, let's estimate 1.25% per week
+                    let weeklyLoss = weightInput * 0.0125;
+                    let unitLabel = currentUnit === 'lbs' ? ' lbs/week' : ' kg/week';
+                    document.getElementById('resultLossEst').textContent = weeklyLoss.toFixed(1);
+                    document.getElementById('lossMetricUnit').textContent = unitLabel;
+                    document.getElementById('lossMetricTitle').textContent = 'Est. Weekly Loss';
+                    
+                    let weeksToGoal = Math.ceil(diff / weeklyLoss);
+                    adviceBanner.innerHTML = `<strong>Weight Loss Plan:</strong> To safely lose ${diff.toFixed(1)} ${currentUnit}, aim for ~${weeklyLoss.toFixed(1)} ${currentUnit} per week. Estimated time to goal: <strong>${weeksToGoal} weeks</strong>.`;
+                } else {
+                    document.getElementById('resultLossEst').textContent = '0.0';
+                    adviceBanner.innerHTML = `<strong>Note:</strong> Your target weight is equal to or higher than your current weight. Please adjust your target goal weight.`;
+                }
+            } else if (goal.startsWith('puppy')) {
+                adviceBanner.innerHTML = `<strong>Puppy Growth Tip:</strong> Puppies have high energy demands. Split their daily calories into 3 to 4 meals until 6 months of age.`;
+            } else {
+                adviceBanner.innerHTML = `<strong>Maintenance Tip:</strong> Monitor your dog's body condition score (BCS) monthly and adjust intake by 5-10% if weight fluctuates.`;
+            }
+        }
+
+        // Run calculation on initial load
+        window.onload = calculate;
+    </script>
+</body>
+</html>
